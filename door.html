@@ -1,110 +1,370 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طب پلی | فهرست بازی‌ها</title>
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <title>طب پلی | طب، علم سلامتی</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #2c5e1a;
-            --secondary-color: #d4af37;
-            --bg-color: #f4f1ea;
-            --accent-gold: #ffd700;
+            --primary-color: #2e7d32;
+            --accent-color: #ffd700;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --font-family: 'Vazirmatn', sans-serif;
+            --font-size: 16px;
         }
-        body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg-color); margin: 0; padding: 0; text-align: center; }
-        
-        header { background: var(--primary-color); color: var(--secondary-color); padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .bismillah { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
-        .branding { font-size: 1.1rem; }
 
-        /* استایل جدید صندوقچه طلایی */
-        #treasure-chest {
-            background: linear-gradient(145deg, #ffffff, #f0f0f0);
-            margin: 20px auto;
-            width: 85%;
-            max-width: 400px;
-            padding: 15px;
-            border-radius: 15px;
-            border: 2px solid var(--secondary-color);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        body.dark-mode {
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-color: #f4f4f4;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            font-size: var(--font-size);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .bismillah {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .branding {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Chest/Score UI */
+        .score-container {
             display: flex;
+            justify-content: center;
             align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            background: rgba(0,0,0,0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .chest-icon {
+            font-size: 1.4rem;
+        }
+
+        .points-text {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* Controls Bar */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
             justify-content: center;
             gap: 15px;
+            padding: 15px;
+            background: var(--card-bg);
+            border-bottom: 1px solid #ddd;
         }
-        .coin-icon { font-size: 2.5rem; }
-        .score-text { text-align: right; }
-        .score-label { font-size: 0.8rem; color: #666; display: block; }
-        .score-value { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); }
 
-        .game-list { display: grid; grid-template-columns: 1fr; gap: 15px; padding: 20px; max-width: 500px; margin: 0 auto; }
+        select, input, button {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-family: inherit;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 15px auto;
+            padding: 0 15px;
+        }
+
+        #gameSearch {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 20px;
+            padding: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
         .game-card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
+            background: var(--card-bg);
+            border-radius: 15px;
             text-decoration: none;
-            color: var(--primary-color);
-            font-weight: bold;
-            font-size: 1.2rem;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: 0.3s;
-            display: block;
-            border: 1px solid #eee;
+            text-align: center;
         }
-        .game-card:hover { transform: scale(1.02); border-color: var(--secondary-color); }
 
-        footer { margin-top: 40px; padding: 20px; font-size: 0.8rem; color: #888; }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .game-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .game-card .title {
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 480px) {
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+                gap: 10px;
+            }
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="bismillah">بسم الله الرحمن الرحیم</div>
-    <div class="branding">طب پلی | انتخاب بازی</div>
+    <span class="bismillah">بسم الله الرحمن الرحیم</span>
+    <h1 id="headerTitle">طب پلی</h1>
+    <div class="branding" id="subTitle">طب، علم سلامتی؛ فعال‌سازی دانشنامه جامع</div>
+    
+    <div class="score-container">
+        <span class="chest-icon">🎁</span>
+        <span class="points-text" id="pointsDisplay">امتیاز: ۰</span>
+    </div>
 </header>
 
-<!-- بخش نمایش صندوقچه -->
-<div id="treasure-chest">
-    <div class="coin-icon">💰</div>
-    <div class="score-text">
-        <span class="score-label">صندوقچه طلایی شما:</span>
-        <span class="score-value" id="total-coins">۰</span>
-    </div>
+<div class="controls-bar">
+    <select id="langSelect" onchange="updateSettings()">
+        <option value="fa">فارسی</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+    </select>
+
+    <select id="fontSelect" onchange="updateSettings()">
+        <option value="medium">اندازه متن: متوسط</option>
+        <option value="small">اندازه متن: کوچک</option>
+        <option value="large">اندازه متن: بزرگ</option>
+    </select>
+
+    <select id="themeSelect" onchange="updateSettings()">
+        <option value="light">تم روشن</option>
+        <option value="dark">تم تاریک</option>
+    </select>
+
+    <button id="soundBtn" onclick="toggleSound()">🔊 صدا: روشن</button>
 </div>
 
-<div class="game-list">
-    <!-- لینک‌ها به بازی‌های اصلاح‌شده -->
-    <a href="game1.html" class="game-card">بازی ۱: اصول چهارگانه</a>
-    <a href="game2.html" class="game-card">بازی ۲: اعضای بدن</a>
-    <a href="game3.html" class="game-card">بازی ۳: مزاج‌ها</a>
-    <a href="game4.html" class="game-card">بازی ۴: غذا و اثر</a>
-    <a href="game5.html" class="game-card">بازی ۵: خلط‌ها</a>
-    <a href="game6.html" class="game-card">بازی ۶: دانشنامه مزاج</a>
-    <a href="game100.html" class="game-card">بازی ۱۰۰: آزمون نهایی</a>
+<div class="search-container">
+    <input type="text" id="gameSearch" placeholder="جستجوی بازی..." onkeyup="filterGames()">
 </div>
+
+<main class="games-grid" id="gamesGrid"></main>
 
 <footer>
-    طب، علم سلامتی؛ فعال‌سازی دانشنامه جامع
+    <div id="footerLinks">
+        <a href="https://eitaa.com/pazashke" style="color: inherit;">ایتا</a> | 
+        <a href="mailto:saiedtaheri53@gmail.com" style="color: inherit;">تماس با ما</a>
+    </div>
+    <p id="footerText">© ۲۰۲۶ طب پلی - تمامی حقوق محفوظ است</p>
 </footer>
 
 <script>
-    // تابع برای خواندن امتیازات از localStorage
-    function updateScoreDisplay() {
-        // خواندن مقدار از حافظه مرورگر
-        const points = localStorage.getItem('tibbplay_points');
-        const displayElement = document.getElementById('total-coins');
-        
-        if (points) {
-            displayElement.textContent = parseInt(points, 10) + " سکه";
-        } else {
-            displayElement.textContent = "۰ سکه";
+    // 1. Gate Guard Logic
+    (function() {
+        if (!localStorage.getItem('tibb_entered_through_door')) {
+            localStorage.setItem('tibb_entered_through_door', 'true');
+            window.location.href = 'index.html';
         }
+    })();
+
+    // 2. Internationalization (i18n)
+    const i18n = {
+        fa: {
+            title: "طب پلی",
+            sub: "طب، علم سلامتی؛ فعال‌سازی دانشنامه جامع",
+            search: "جستجوی بازی...",
+            soundOn: "🔊 صدا: روشن",
+            soundOff: "🔇 صدا: قطع",
+            footer: "© ۲۰۲۶ طب پلی - تمامی حقوق محفوظ است",
+            lang: "فارسی",
+            points: "امتیاز",
+            gamePrefix: "بازی تخصصی شماره "
+        },
+        en: {
+            title: "Tibb Play",
+            sub: "Tibb, Health Science; Activating Comprehensive Encyclopedia",
+            search: "Search games...",
+            soundOn: "🔊 Sound: On",
+            soundOff: "🔇 Sound: Off",
+            footer: "© 2026 Tibb Play - All rights reserved",
+            lang: "English",
+            points: "Points",
+            gamePrefix: "Specialized Game "
+        },
+        ar: {
+            title: "طب پلی",
+            sub: "الطب، علم الصحة؛ تفعيل الموسوعة الشاملة",
+            search: "بحث عن الألعاب...",
+            soundOn: "🔊 الصوت: يعمل",
+            soundOff: "🔇 الصوت: متوقف",
+            footer: "© 2026 طب پلی - جميع الحقوق محفوظة",
+            lang: "العربية",
+            points: "نقاط",
+            gamePrefix: "لعبة متخصصة رقم "
+        }
+    };
+
+    // 3. Game Database
+    const games = [
+        { id: 1, icon: '⚖️', title: 'توازن عناصر' },
+        { id: 2, icon: '🌡️', title: 'دم و حرارت' },
+        { id: 3, icon: '🔥', title: 'قدرت آتش' },
+        { id: 4, icon: '🌍', title: 'عناصر زمین' },
+        { id: 5, icon: '☯️', title: 'تعادل روحی' },
+        { id: 6, icon: '🧬', title: 'ژن و سلامت' },
+        // ... add more as needed
+    ];
+    // Generate generic games 7-100
+    for(let i=7; i<=100; i++) {
+        games.push({ id: i, icon: '🌿', title: `بازی تخصصی ${i}` });
     }
 
-    // اجرای تابع به محض لود شدن صفحه
-    window.onload = updateScoreDisplay;
-</script>
+    // 4. State Management
+    let currentLang = 'fa';
+    let isSoundOn = true;
 
+    function renderGames() {
+        const grid = document.getElementById('gamesGrid');
+        const searchTerm = document.getElementById('gameSearch').value.toLowerCase();
+        grid.innerHTML = '';
+
+        games.forEach(game => {
+            const localizedTitle = i18n[currentLang].gamePrefix + game.id;
+            // In real app, we'd use game.title if it's in i18n, but for simplicity:
+            const displayTitle = game.id <= 6 ? game.title : localizedTitle;
+
+            if (displayTitle.toLowerCase().includes(searchTerm)) {
+                const card = document.createElement('a');
+                card.className = 'game-card';
+                card.href = `game${game.id}.html`;
+                card.innerHTML = `
+                    <div class="icon">${game.icon}</div>
+                    <div class="title">${displayTitle}</div>
+                `;
+                grid.appendChild(card);
+            }
+        });
+    }
+
+    function filterGames() {
+        renderGames();
+    }
+
+    function updateSettings() {
+        currentLang = document.getElementById('langSelect').value;
+        const theme = document.getElementById('themeSelect').value;
+        const fontSize = document.getElementById('fontSelect').value;
+
+        // Apply Theme
+        if (theme === 'dark') document.body.classList.add('dark-mode');
+        else document.body.classList.remove('dark-mode');
+
+        // Apply Font Size
+        const sizeMap = { small: '14px', medium: '16px', large: '20px' };
+        document.documentElement.style.setProperty('--font-size', sizeMap[fontSize]);
+
+        // Apply Language UI
+        document.getElementById('headerTitle').textContent = i18n[currentLang].title;
+        document.getElementById('subTitle').textContent = i18n[currentLang].sub;
+        document.getElementById('gameSearch').placeholder = i18n[currentLang].search;
+        document.getElementById('footerText').textContent = i18n[currentLang].footer;
+        
+        // Update Points Label
+        updatePointsUI();
+
+        // Save to localStorage
+        localStorage.setItem('userLang', currentLang);
+        localStorage.setItem('userTheme', theme);
+        localStorage.setItem('userFontSize', fontSize);
+        
+        renderGames();
+    }
+
+    function toggleSound() {
+        isSoundOn = !isSoundOn;
+        const btn = document.getElementById('soundBtn');
+        btn.textContent = isSoundOn ? i18n[currentLang].soundOn : i18n[currentLang].soundOff;
+        localStorage.setItem('sound', isSoundOn ? 'on' : 'off');
+    }
+
+    function updatePointsUI() {
+        const points = localStorage.getItem('tibbplay_points') || 0;
+        document.getElementById('pointsDisplay').textContent = `${i18n[currentLang].points}: ${points}`;
+    }
+
+    function loadSettings() {
+        currentLang = localStorage.getItem('userLang') || 'fa';
+        const theme = localStorage.getItem('userTheme') || 'light';
+        const fontSize = localStorage.getItem('userFontSize') || 'medium';
+        isSoundOn = localStorage.getItem('sound') !== 'off';
+
+        document.getElementById('langSelect').value = currentLang;
+        document.getElementById('themeSelect').value = theme;
+        document.getElementById('fontSelect').value = fontSize;
+        
+        updateSettings(); // This applies theme, lang, and font
+        
+        // Reset sound button text specifically
+        const btn = document.getElementById('soundBtn');
+        btn.textContent = isSoundOn ? i18n[currentLang].soundOn : i18n[currentLang].soundOff;
+    }
+
+    window.onload = () => {
+        loadSettings();
+        updatePointsUI();
+        renderGames();
+    };
+</script>
 </body>
 </html>
