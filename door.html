@@ -63,6 +63,7 @@
             width: fit-content;
             margin-left: auto;
             margin-right: auto;
+            direction: rtl;
         }
 
         .chest-icon { font-size: 1.4rem; }
@@ -142,6 +143,11 @@
         <span class="points-text" id="pointsDisplay">امتیاز: ۰</span>
     </div>
 </header>
+
+<!-- تگ صوتی مخفی برای مدیریت صدا -->
+<audio id="bgAudio" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
 
 <div class="controls-bar">
     <select id="langSelect" onchange="updateSettings()">
@@ -226,14 +232,11 @@
     const icons = { 1: '⚖️', 2: '🌡️', 3: '🔥', 4: '🌍', 5: '☯️', 6: '🧬', 100: '📚' };
     
     for (let i = 1; i <= 100; i++) {
-        games.push({
-            id: i,
-            icon: icons[i] || '🌿'
-        });
+        games.push({ id: i, icon: icons[i] || '🌿' });
     }
 
     let currentLang = 'fa';
-    let isSoundOn = true;
+    let isSoundOn = false;
 
     function renderGames() {
         const grid = document.getElementById('gamesGrid');
@@ -242,29 +245,21 @@
         grid.innerHTML = '';
 
         games.forEach(game => {
-            let displayTitle = "";
-            if (langData.specialTitles && langData.specialTitles[game.id]) {
-                displayTitle = langData.specialTitles[game.id];
-            } else {
-                displayTitle = `${game.id}. ${langData.gamePrefix}${game.id}`;
-            }
+            let displayTitle = langData.specialTitles && langData.specialTitles[game.id] ? 
+                               langData.specialTitles[game.id] : 
+                               `${game.id}. ${langData.gamePrefix}${game.id}`;
 
             if (displayTitle.toLowerCase().includes(searchTerm)) {
                 const card = document.createElement('a');
                 card.className = 'game-card';
                 card.href = `game${game.id}.html`;
-                card.innerHTML = `
-                    <div class="icon">${game.icon}</div>
-                    <div class="title">${displayTitle}</div>
-                `;
+                card.innerHTML = `<div class="icon">${game.icon}</div><div class="title">${displayTitle}</div>`;
                 grid.appendChild(card);
             }
         });
     }
 
-    function filterGames() {
-        renderGames();
-    }
+    function filterGames() { renderGames(); }
 
     function updateSettings() {
         currentLang = document.getElementById('langSelect').value;
@@ -272,19 +267,15 @@
         const fontSize = document.getElementById('fontSelect').value;
         const langData = i18n[currentLang];
 
-        // Set text direction
         document.documentElement.setAttribute('dir', langData.dir);
         document.documentElement.setAttribute('lang', currentLang);
 
-        // Apply Theme
         if (theme === 'dark') document.body.classList.add('dark-mode');
         else document.body.classList.remove('dark-mode');
 
-        // Apply Font Size
         const sizeMap = { small: '14px', medium: '16px', large: '20px' };
         document.documentElement.style.setProperty('--font-size', sizeMap[fontSize]);
 
-        // Apply Language UI
         document.getElementById('headerTitle').textContent = langData.title;
         document.getElementById('subTitle').textContent = langData.sub;
         document.getElementById('gameSearch').placeholder = langData.search;
@@ -292,7 +283,6 @@
         
         updatePointsUI();
 
-        // Save to localStorage
         localStorage.setItem('userLang', currentLang);
         localStorage.setItem('userTheme', theme);
         localStorage.setItem('userFontSize', fontSize);
@@ -302,23 +292,48 @@
 
     function toggleSound() {
         isSoundOn = !isSoundOn;
+        const audio = document.getElementById('bgAudio');
         const langData = i18n[currentLang];
         const btn = document.getElementById('soundBtn');
-        btn.textContent = isSoundOn ? langData.soundOn : langData.soundOff;
-        localStorage.setItem('sound', isSoundOn ? 'on' : 'off');
+
+        if (isSoundOn) {
+            audio.play().catch(e => console.log("Audio play blocked by browser:", e));
+            btn.textContent = langData.soundOn;
+            localStorage.setItem('sound', 'on');
+        } else {
+            audio.pause();
+            btn.textContent = langData.soundOff;
+            localStorage.setItem('sound', 'off');
+        }
     }
 
     function updatePointsUI() {
-        const points = localStorage.getItem('tibbplay_points') || 0;
+        const rawPoints = localStorage.getItem('tibbplay_points');
+        let totalPoints = 0;
+
+        try {
+            if (rawPoints) {
+                // اگر امتیاز به صورت JSON ذخیره شده بود (مثل تصویر ارسالی شما)
+                if (rawPoints.startsWith('{')) {
+                    const parsed = JSON.parse(rawPoints);
+                    totalPoints = parsed.total || 0;
+                } else {
+                    totalPoints = parseInt(rawPoints) || 0;
+                }
+            }
+        } catch (e) {
+            totalPoints = 0;
+        }
+
         const langData = i18n[currentLang];
-        document.getElementById('pointsDisplay').textContent = `${langData.points}: ${points}`;
+        document.getElementById('pointsDisplay').textContent = `${langData.points}: ${totalPoints}`;
     }
 
     function loadSettings() {
         currentLang = localStorage.getItem('userLang') || 'fa';
         const theme = localStorage.getItem('userTheme') || 'light';
         const fontSize = localStorage.getItem('userFontSize') || 'medium';
-        isSoundOn = localStorage.getItem('sound') !== 'off';
+        const soundState = localStorage.getItem('sound');
 
         document.getElementById('langSelect').value = currentLang;
         document.getElementById('themeSelect').value = theme;
@@ -328,7 +343,17 @@
         
         const langData = i18n[currentLang];
         const btn = document.getElementById('soundBtn');
-        btn.textContent = isSoundOn ? langData.soundOn : langData.soundOff;
+        const audio = document.getElementById('bgAudio');
+
+        if (soundState === 'on') {
+            isSoundOn = true;
+            btn.textContent = langData.soundOn;
+            audio.play().catch(e => {});
+        } else {
+            isSoundOn = false;
+            btn.textContent = langData.soundOff;
+            audio.pause();
+        }
     }
 
     window.onload = () => {
