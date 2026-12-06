@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>طب پلی | طب، علم سلامتی</title>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap" rel="stylesheet">
@@ -51,7 +51,6 @@
             opacity: 0.9;
         }
 
-        /* Chest/Score UI */
         .score-container {
             display: flex;
             justify-content: center;
@@ -66,21 +65,14 @@
             margin-right: auto;
         }
 
-        .chest-icon {
-            font-size: 1.4rem;
-        }
+        .chest-icon { font-size: 1.4rem; }
+        .points-text { font-weight: bold; color: var(--accent-color); }
 
-        .points-text {
-            font-weight: bold;
-            color: var(--accent-color);
-        }
-
-        /* Controls Bar */
         .controls-bar {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            gap: 10px;
             padding: 15px;
             background: var(--card-bg);
             border-bottom: 1px solid #ddd;
@@ -102,12 +94,8 @@
             padding: 0 15px;
         }
 
-        #gameSearch {
-            width: 100%;
-            box-sizing: border-box;
-        }
+        #gameSearch { width: 100%; box-sizing: border-box; }
 
-        /* Games Grid */
         .games-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -131,40 +119,21 @@
             text-align: center;
         }
 
-        .game-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-        }
+        .game-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .game-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .game-card .title { font-weight: bold; font-size: 0.95rem; }
 
-        .game-card .icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .game-card .title {
-            font-weight: bold;
-            font-size: 0.95rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            font-size: 0.85rem;
-            opacity: 0.7;
-        }
+        footer { text-align: center; padding: 30px; font-size: 0.85rem; opacity: 0.7; }
 
         @media (max-width: 480px) {
-            .games-grid {
-                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-                gap: 10px;
-            }
+            .games-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
         }
     </style>
 </head>
 <body>
 
 <header>
-    <span class="bismillah">بسم الله الرحمن الرحیم</span>
+    <span class="bismillah" id="bismillahText">بسم الله الرحمن الرحیم</span>
     <h1 id="headerTitle">طب پلی</h1>
     <div class="branding" id="subTitle">طب، علم سلامتی؛ فعال‌سازی دانشنامه جامع</div>
     
@@ -179,6 +148,8 @@
         <option value="fa">فارسی</option>
         <option value="en">English</option>
         <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="zh">中文</option>
     </select>
 
     <select id="fontSelect" onchange="updateSettings()">
@@ -210,7 +181,7 @@
 </footer>
 
 <script>
-    // 1. Gate Guard Logic
+    // Gate Guard
     (function() {
         if (!localStorage.getItem('tibb_entered_through_door')) {
             localStorage.setItem('tibb_entered_through_door', 'true');
@@ -218,71 +189,65 @@
         }
     })();
 
-    // 2. Internationalization (i18n)
     const i18n = {
         fa: {
-            title: "طب پلی",
-            sub: "طب، علم سلامتی؛ فعال‌سازی دانشنامه جامع",
-            search: "جستجوی بازی...",
-            soundOn: "🔊 صدا: روشن",
-            soundOff: "🔇 صدا: قطع",
-            footer: "© ۲۰۲۶ طب پلی - تمامی حقوق محفوظ است",
-            lang: "فارسی",
-            points: "امتیاز",
-            gamePrefix: "بازی تخصصی شماره "
+            title: "طب پلی", sub: "طب، علم سلامتی؛ فعال‌سازی دانشنامه جامع", search: "جستجوی بازی...",
+            soundOn: "🔊 صدا: روشن", soundOff: "🔇 صدا: قطع", footer: "© ۲۰۲۶ طب پلی - تمامی حقوق محفوظ است",
+            points: "امتیاز", gamePrefix: "بازی شماره ", dir: "rtl",
+            specialTitles: { 1: "1. توازن عناصر", 2: "2. دم و حرارت", 3: "3. قدرت آتش", 4: "4. عناصر زمین", 5: "5. تعادل روحی", 6: "6. ژن و سلامت", 100: "100. دانشنامه جامع" }
         },
         en: {
-            title: "Tibb Play",
-            sub: "Tibb, Health Science; Activating Comprehensive Encyclopedia",
-            search: "Search games...",
-            soundOn: "🔊 Sound: On",
-            soundOff: "🔇 Sound: Off",
-            footer: "© 2026 Tibb Play - All rights reserved",
-            lang: "English",
-            points: "Points",
-            gamePrefix: "Specialized Game "
+            title: "Tibb Play", sub: "Tibb, Health Science; Activating Comprehensive Encyclopedia", search: "Search games...",
+            soundOn: "🔊 Sound: On", soundOff: "🔇 Sound: Off", footer: "© 2026 Tibb Play - All rights reserved",
+            points: "Points", gamePrefix: "Game ", dir: "ltr",
+            specialTitles: { 1: "1. Element Balance", 2: "2. Heat & Blood", 3: "3. Fire Power", 4: "4. Earth Elements", 5: "5. Soul Balance", 6: "6. Gene & Health", 100: "100. Encyclopedia" }
         },
         ar: {
-            title: "طب پلی",
-            sub: "الطب، علم الصحة؛ تفعيل الموسوعة الشاملة",
-            search: "بحث عن الألعاب...",
-            soundOn: "🔊 الصوت: يعمل",
-            soundOff: "🔇 الصوت: متوقف",
-            footer: "© 2026 طب پلی - جميع الحقوق محفوظة",
-            lang: "العربية",
-            points: "نقاط",
-            gamePrefix: "لعبة متخصصة رقم "
+            title: "طب پلی", sub: "الطب، علم الصحة؛ تفعيل الموسوعة الشاملة", search: "بحث عن الألعاب...",
+            soundOn: "🔊 الصوت: يعمل", soundOff: "🔇 الصوت: متوقف", footer: "© 2026 طب پلی - جميع الحقوق محفوظة",
+            points: "نقاط", gamePrefix: "لعبة رقم ", dir: "rtl",
+            specialTitles: { 1: "1. توازن العناصر", 2: "2. الحرارة والدم", 3: "3. قوة النار", 4: "4. عناصر الأرض", 5: "5. التوازن الروحي", 6: "6. الجينات والصحة", 100: "100. الموسوعة الشاملة" }
+        },
+        hi: {
+            title: "तिब्ब प्ले", sub: "तिब्ब, स्वास्थ्य विज्ञान", search: "खेल खोजें...",
+            soundOn: "🔊 ध्वनि: चालू", soundOff: "🔇 ध्वनि: बंद", footer: "© 2026 तिब्ब प्ले",
+            points: "अंक", gamePrefix: "खेल संख्या ", dir: "ltr",
+            specialTitles: { 1: "1. तत्व संतुलन", 2: "2. गर्मी और रक्त", 3: "3. अग्नि शक्ति", 4: "4. पृथ्वी तत्व", 5: "5. आत्मा संतुलन", 6: "6. जीन और स्वास्थ्य", 100: "100. विश्वकोश" }
+        },
+        zh: {
+            title: "蒂b 游戏", sub: "蒂b，健康科学", search: "搜索游戏...",
+            soundOn: "🔊 声音: 开启", soundOff: "🔇 声音: 关闭", footer: "© 2026 蒂b 游戏",
+            points: "分", gamePrefix: "游戏 ", dir: "ltr",
+            specialTitles: { 1: "1. 元素平衡", 2: "2. 热血与温度", 3: "3. 火焰力量", 4: "4. 大地元素", 5: "5. 精神平衡", 6: "6. 基因与健康", 100: "100. 综合百科" }
         }
     };
 
-    // 3. Game Database
-    const games = [
-        { id: 1, icon: '⚖️', title: 'توازن عناصر' },
-        { id: 2, icon: '🌡️', title: 'دم و حرارت' },
-        { id: 3, icon: '🔥', title: 'قدرت آتش' },
-        { id: 4, icon: '🌍', title: 'عناصر زمین' },
-        { id: 5, icon: '☯️', title: 'تعادل روحی' },
-        { id: 6, icon: '🧬', title: 'ژن و سلامت' },
-        // ... add more as needed
-    ];
-    // Generate generic games 7-100
-    for(let i=7; i<=100; i++) {
-        games.push({ id: i, icon: '🌿', title: `بازی تخصصی ${i}` });
+    const games = [];
+    const icons = { 1: '⚖️', 2: '🌡️', 3: '🔥', 4: '🌍', 5: '☯️', 6: '🧬', 100: '📚' };
+    
+    for (let i = 1; i <= 100; i++) {
+        games.push({
+            id: i,
+            icon: icons[i] || '🌿'
+        });
     }
 
-    // 4. State Management
     let currentLang = 'fa';
     let isSoundOn = true;
 
     function renderGames() {
         const grid = document.getElementById('gamesGrid');
         const searchTerm = document.getElementById('gameSearch').value.toLowerCase();
+        const langData = i18n[currentLang];
         grid.innerHTML = '';
 
         games.forEach(game => {
-            const localizedTitle = i18n[currentLang].gamePrefix + game.id;
-            // In real app, we'd use game.title if it's in i18n, but for simplicity:
-            const displayTitle = game.id <= 6 ? game.title : localizedTitle;
+            let displayTitle = "";
+            if (langData.specialTitles && langData.specialTitles[game.id]) {
+                displayTitle = langData.specialTitles[game.id];
+            } else {
+                displayTitle = `${game.id}. ${langData.gamePrefix}${game.id}`;
+            }
 
             if (displayTitle.toLowerCase().includes(searchTerm)) {
                 const card = document.createElement('a');
@@ -305,6 +270,11 @@
         currentLang = document.getElementById('langSelect').value;
         const theme = document.getElementById('themeSelect').value;
         const fontSize = document.getElementById('fontSelect').value;
+        const langData = i18n[currentLang];
+
+        // Set text direction
+        document.documentElement.setAttribute('dir', langData.dir);
+        document.documentElement.setAttribute('lang', currentLang);
 
         // Apply Theme
         if (theme === 'dark') document.body.classList.add('dark-mode');
@@ -315,12 +285,11 @@
         document.documentElement.style.setProperty('--font-size', sizeMap[fontSize]);
 
         // Apply Language UI
-        document.getElementById('headerTitle').textContent = i18n[currentLang].title;
-        document.getElementById('subTitle').textContent = i18n[currentLang].sub;
-        document.getElementById('gameSearch').placeholder = i18n[currentLang].search;
-        document.getElementById('footerText').textContent = i18n[currentLang].footer;
+        document.getElementById('headerTitle').textContent = langData.title;
+        document.getElementById('subTitle').textContent = langData.sub;
+        document.getElementById('gameSearch').placeholder = langData.search;
+        document.getElementById('footerText').textContent = langData.footer;
         
-        // Update Points Label
         updatePointsUI();
 
         // Save to localStorage
@@ -333,14 +302,16 @@
 
     function toggleSound() {
         isSoundOn = !isSoundOn;
+        const langData = i18n[currentLang];
         const btn = document.getElementById('soundBtn');
-        btn.textContent = isSoundOn ? i18n[currentLang].soundOn : i18n[currentLang].soundOff;
+        btn.textContent = isSoundOn ? langData.soundOn : langData.soundOff;
         localStorage.setItem('sound', isSoundOn ? 'on' : 'off');
     }
 
     function updatePointsUI() {
         const points = localStorage.getItem('tibbplay_points') || 0;
-        document.getElementById('pointsDisplay').textContent = `${i18n[currentLang].points}: ${points}`;
+        const langData = i18n[currentLang];
+        document.getElementById('pointsDisplay').textContent = `${langData.points}: ${points}`;
     }
 
     function loadSettings() {
@@ -353,11 +324,11 @@
         document.getElementById('themeSelect').value = theme;
         document.getElementById('fontSelect').value = fontSize;
         
-        updateSettings(); // This applies theme, lang, and font
+        updateSettings();
         
-        // Reset sound button text specifically
+        const langData = i18n[currentLang];
         const btn = document.getElementById('soundBtn');
-        btn.textContent = isSoundOn ? i18n[currentLang].soundOn : i18n[currentLang].soundOff;
+        btn.textContent = isSoundOn ? langData.soundOn : langData.soundOff;
     }
 
     window.onload = () => {
