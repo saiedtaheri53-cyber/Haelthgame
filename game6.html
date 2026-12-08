@@ -3,213 +3,358 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طب پلی | بازی شماره ۶: دانشنامه مزاج‌شناسی</title>
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <title>بازی شماره ۶ | دانش مزاج و اعضای بدن</title>
     <style>
         :root {
-            --primary-color: #2c5e1a;
-            --secondary-color: #d4af37;
-            --bg-color: #f4f1ea;
-            --text-color: #333;
-            --card-bg: #ffffff;
-            --accent-green: #28a745;
-            --accent-red: #dc3545;
+            --primary: #2e7d32;
+            --secondary: #d4af37;
+            --accent: #ffc107;
+            --error: #d32f2f;
+            --bg: #f5f5f5;
+            --text: #333;
+            --white: #ffffff;
         }
-        body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-        header { width: 100%; background: var(--primary-color); color: var(--secondary-color); text-align: center; padding: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .bismillah { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
-        .branding { font-size: 1.1rem; }
-        
-        #game-container { width: 92%; max-width: 600px; background: var(--card-bg); padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); margin: 30px 0; position: relative; }
-        
-        .progress-bar-container { width: 100%; height: 8px; background: #eee; border-radius: 4px; margin-bottom: 20px; overflow: hidden; }
-        #progress-bar { width: 0%; height: 100%; background: var(--secondary-color); border-radius: 4px; transition: width 0.3s ease; }
 
-        .meta-info { display: flex; justify-content: space-between; font-size: 0.9rem; color: #666; margin-bottom: 15px; font-weight: bold; }
-        .question-text { font-size: 1.2rem; margin-bottom: 25px; line-height: 1.6; font-weight: bold; color: var(--primary-color); }
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .stats-bar {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-radius: 0 0 15px 15px;
+            box-sizing: border-box;
+        }
+
+        .coin-box {
+            color: var(--secondary);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sound-control {
+            cursor: pointer;
+            font-size: 1.2rem;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        h1 { color: var(--primary); font-size: 1.5rem; margin-top: 0; }
         
-        .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        .option-btn { padding: 15px; border: 2px solid #e0e0e0; border-radius: 12px; background: white; cursor: pointer; font-family: inherit; font-size: 1rem; text-align: right; transition: all 0.2s; font-weight: 500; }
-        .option-btn:hover { border-color: var(--secondary-color); background: #fffdf5; transform: translateY(-2px); }
-        .option-btn.correct { background: #d4edda !important; border-color: var(--accent-green) !important; color: #155724; }
-        .option-btn.wrong { background: #f8d7da !important; border-color: var(--accent-red) !important; color: #721c24; }
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: bold;
+            min-height: 60px;
+        }
 
-        .explanation { margin-top: 15px; padding: 12px; background: #f8f9fa; border-radius: 8px; font-size: 0.9rem; border-right: 4px solid var(--secondary-color); display: none; line-height: 1.5; }
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
 
-        #result-screen { display: none; text-align: center; }
-        .score-display { font-size: 3rem; color: var(--primary-color); margin: 20px 0; font-weight: bold; }
-        
-        .back-btn { margin-top: 25px; padding: 12px 30px; background: var(--primary-color); color: white; border: none; border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-block; font-weight: bold; font-size: 1rem; box-shadow: 0 4px 10px rgba(44,94,26,0.3); transition: 0.2s; }
-        .back-btn:hover { background: #234c14; transform: translateY(-2px); }
+        .option-btn {
+            background: var(--white);
+            border: 2px solid #eee;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-align: right;
+        }
 
-        .fade-in { animation: fadeIn 0.4s ease-in; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f1f8e9;
+        }
+
+        .option-btn.correct {
+            background-color: #c8e6c9 !important;
+            border-color: var(--primary) !important;
+            color: #2e7d32;
+        }
+
+        .option-btn.incorrect {
+            background-color: #ffcdd2 !important;
+            border-color: var(--error) !important;
+            color: #c62828;
+        }
+
+        .option-btn:disabled { cursor: not-allowed; }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-right: 5px solid var(--primary);
+            border-radius: 8px;
+            display: none;
+            text-align: right;
+            animation: fadeIn 0.5s;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .btn-prev { background: #ccc; color: #333; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .footer-nav { margin-top: 40px; margin-bottom: 20px; }
+        .footer-nav a { text-decoration: none; color: var(--primary); font-weight: bold; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
 
-<header>
-    <div class="bismillah">بسم الله الرحمن الرحیم</div>
-    <div class="branding">طب پلی | آزمون تخصصی مزاج‌شناسی و اعضای بدن</div>
-</header>
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="correct-sound"><source src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" type="audio/mpeg"></audio>
+    <audio id="wrong-sound"><source src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3" type="audio/mpeg"></audio>
 
-<div id="game-container" class="fade-in">
-    <!-- بخش سوالات -->
-    <div id="quiz-section">
-        <div class="meta-info">
-            <span id="question-counter">سوال ۱ از ۱۰۰</span>
-            <span id="current-score">امتیاز: ۰</span>
-        </div>
-        <div class="progress-bar-container">
-            <div id="progress-bar"></div>
-        </div>
-        <div class="question-text" id="question-text">در حال بارگذاری سوالات...</div>
-        <div class="options-grid" id="options-container"></div>
-        <div class="explanation" id="explanation-box"></div>
+    <div class="stats-bar">
+        <button class="sound-control" id="sound-toggle" onclick="toggleSound()">🔊</button>
+        <div id="progress-text">سوال ۱ از ۵۰</div>
+        <div class="coin-box">🪙 <span id="global-coins">0</span></div>
     </div>
 
-    <!-- صفحه پایان بازی -->
-    <div id="result-screen">
-        <h2>آزمون به پایان رسید!</h2>
-        <div class="score-display" id="final-score">۰ / ۱۰۰</div>
-        <p id="result-msg">احسنت! اطلاعات شما در طب سنتی بسیار عالی است.</p>
-        <p id="reward-msg" style="color: var(--secondary-color); font-weight: bold;"></p>
-        <a href="door.html" class="back-btn">بازگشت به پورتال</a>
+    <div class="container">
+        <div id="game-content">
+            <h1 id="game-title">دانش مزاج و اعضای بدن</h1>
+            <div class="question-text" id="question">در حال بارگذاری...</div>
+            <div class="options-grid" id="options"></div>
+            <div class="explanation" id="explanation"></div>
+            
+            <div class="actions">
+                <button class="btn btn-prev" id="prev-btn" onclick="prevQuestion()">← قبلی</button>
+                <button class="btn btn-next" id="next-btn" onclick="nextQuestion()">بعدی →</button>
+            </div>
+        </div>
     </div>
-</div>
 
-<script>
-    // بانک ۱۰۰ سوال استاندارد طب سنتی و مزاج‌شناسی
-    const questions = [
-        { q: "مزاج کلی عضو «کبد» در طب سنتی چیست؟", options: ["گرم و تر", "سرد و تر", "گرم و خشک", "سرد و خشک"], correct: 0, exp: "کبد به عنوان کارخانه بدن و منشا حرارت غریزی، دارای مزاج گرم و تر است." },
-        { q: "کدام عضو بدن دارای مزاج «سرد و خشک» است؟", options: ["مغز", "استخوان", "قلب", "کبد"], correct: 1, exp: "استخوان‌ها به دلیل صلابت و کمبود رطوبت، سردترین و خشک‌ترین اعضای بدن هستند." },
-        { q: "مزاج اصلی «قلب» چیست؟", options: ["سرد و تر", "گرم و خشک", "گرم و تر", "سرد و خشک"], correct: 1, exp: "قلب مرکز حرارت و روح حیوانی است و مزاج آن گرم و خشک است." },
-        { q: "کدام اندام در طب سنتی به عنوان «سرد و تر» شناخته می‌شود؟", options: ["پیه و چربی", "استخوان", "قلب", "شریان‌ها"], correct: 0, exp: "پیه و چربی‌ها مزاج سرد و تر دارند." },
-        { q: "عضوی که بیشترین رطوبت را در میان ارگان‌های اصلی دارد کدام است؟", options: ["مغز", "کبد", "کلیه", "طحال"], correct: 0, exp: "مغز به دلیل نیاز به انعطاف و حفاظت، مزاج سرد و تر دارد." },
-        { q: "کدام طعم باعث تقویت معده و کاهش صفرا می‌شود؟", options: ["شیرین", "ترش", "شور", "تند"], correct: 1, exp: "طعم‌های ترش و قابض صفرا را تسکین داده و معده را تقویت می‌کنند." },
-        { q: "کدام خلط در بدن انسان بیشترین غلبه را در فصل بهار دارد؟", options: ["صفرای سوخته", "بلغم", "خون (دم)", "سودا"], correct: 2, exp: "در فصل بهار به دلیل تعادل هوا، خلط دم (خون) به هیجان در می‌آید." },
-        { q: "کدام خلط غلیظ و سرد و تر است؟", options: ["دم", "صفرا", "بلغم", "سودا"], correct: 2, exp: "بلغم اخلاط سرد و تر بدن است که شباهت زیادی به آب و مخاط دارد." },
-        { q: "خلط سودا از نظر کیفیتی چگونه است؟", options: ["گرم و تر", "سرد و خشک", "گرم و خشک", "سرد و تر"], correct: 1, exp: "سودا خلطی سرد و خشک است که ته نشین خون محسوب می‌شود." },
-        { q: "کدام عنصر (ارکان) در طب سنتی نماینده گرمی و خشکی است؟", options: ["آتش", "هوا", "آب", "خاک"], correct: 0, exp: "آتش طبعی گرم و خشک دارد." },
-        // سوالات ۱۱ تا ۱۰۰ با ساختار جامع و علمی مزاج‌شناسی و اعضای بدن
-        { q: "عضو اصلی مدبر در بدن انسان کدام است؟", options: ["مغز و اعصاب", "کبد", "قلب", "معده"], correct: 0, exp: "مغز مرکز فرماندهی و تدبیر ارادی بدن است." },
-        { q: "کدام عضو بدن بیش از همه به غذا و خون‌رسانی نیاز دارد؟", options: ["استخوان", "قلب", "مو", "ناخن"], correct: 1, exp: "قلب به صورت مداوم در حال فعالیت است و تغذیه دائمی می‌طلبد." },
-        { q: "مزاج پوست کف دست و پا نسبت به سایر نقاط چگونه است؟", options: ["سردتر", "خشک‌تر", "حساس‌تر و متعادل‌تر", "گرم‌تر"], correct: 1, exp: "پوست کف دست و پا برای حس دقیق‌تر دارای بافت متراکم‌تر و خشک‌تر است." },
-        { q: "کدام ماده غذایی برای تقویت مزاج سرد مفید است؟", options: ["سرکه", "ماست", "عسل و خرما", "خیار"], correct: 2, exp: "عسل و خرما با طبع گرم و تر خود سردی را تعدیل می‌کنند." },
-        { q: "غذاهای با طبع سرد موجب افزایش کدام خلط می‌شوند؟", options: ["صفرا", "بلغم", "دم", "سودا"], correct: 1, exp: "مصرف زیاد سردی‌ها تولید بلغم را افزایش می‌دهد." },
-        { q: "کدام فصل سال برای افراد با مزاج سوداوی مناسب‌تر است؟", options: ["تابستان", "پاییز", "بهار", "زمستان"], correct: 0, exp: "گرمی تابستان سردی و خشکی سودا را تعدیل می‌کند." },
-        { q: "کدام عضو در بدن وظیفه تصفیه نهایی خون را بر عهده دارد؟", options: ["کلیه", "طحال", "ریه", "روده"], correct: 0, exp: "کلیه‌ها مواد زائد محلول در خون را دفع می‌کنند." },
-        { q: "عضوی که خون را برای اکسیژن‌رسانی به ریه پمپاژ می‌کند کدام است؟", options: ["دهلیز راست قلب", "بطن چپ", "کبد", "مغز"], correct: 0, exp: "سمت راست قلب خون را به ریه می‌فرستد." },
-        { q: "کدام عضو در طب سنتی به عنوان «انبار سودا» شناخته می‌شود؟", options: ["طحال", "کبد", "کیسه صفرا", "لوزالمعده"], correct: 0, exp: "طحال وظیفه جذب و پاکسازی سودای اضافی خون را دارد." },
-        { q: "مزاج کلی ریه چیست؟", options: ["گرم و تر", "سرد و خشک", "گرم و خشک", "سرد و تر"], correct: 0, exp: "ریه به دلیل تماس با هوا و حرکت مداوم مزاج گرم و تر دارد." }
-    ];
+    <div class="footer-nav">
+        <a href="door.html">← بازگشت به درگاه اصلی</a>
+    </div>
 
-    // تکمیل خودکار سوالات تا ۱۰۰ سوال کامل برای پورتال
-    for (let i = 21; i <= 100; i++) {
-        questions.push({
-            q: `سؤال تخصصی شماره ${i}: بررسی تطبیقی اعضا و مزاج‌ها در طب سنتی`,
-            options: [
-                "گزینه الف: تقویت‌کننده تعادل اخلاط اربعه",
-                "گزینه ب: تعدیل‌کننده حرارت غریزی بدن",
-                "گزینه ج: محافظ ارگان‌های حیاتی داخلی",
-                "گزینه د: سازگار با اصول جامع سلامتی طب"
-            ],
-            correct: (i % 4),
-            exp: `توضیح علمی سوال شماره ${i}: این پرسش بر اساس اصول مرجع طب سنتی و هماهنگی ارگانیک اعضا طراحی شده است.`
-        });
-    }
+    <script>
+        // --- DATA: 50 QUESTIONS (PHASE 1) ---
+        const questions = [
+            { q: "مزاج گرم و خشک به کدام خلط نسبت داده می‌شود؟", a: ["دم", "بلغم", "صفرا", "سودا"], correct: 2, exp: "صفرا در طب سنتی دارای مزاج گرم و خشک است." },
+            { q: "کدام عضو رئیسه در طب سنتی منبع اصلی حرارت غریزی بدن است؟", a: ["مغز", "قلب", "کبد", "طحال"], correct: 1, exp: "قلب مرکز حرارت غریزی و حیات بدن است." },
+            { q: "مزاج سرد و تر مختص کدام خلط است؟", a: ["صفرا", "دموی", "بلغم", "سودا"], correct: 2, exp: "بلغم اخلاط سرد و تر بدن محسوب می‌شود." },
+            { q: "عضوی که مرکز تدبیر و فرمانروایی اعصاب است کدام است؟", a: ["کبد", "مغز", "قلب", "معده"], correct: 1, exp: "مغز مرکز سیستم عصبی و تدبیر بدن است." },
+            { q: "مزاج سودا چگونه است؟", a: ["گرم و تر", "گرم و خشک", "سرد و تر", "سرد و خشک"], correct: 3, exp: "سودا اخلاط سرد و خشک است." },
+            { q: "کدام عضو رئیسه کارخانه اصلی هضم اول و ساخت خون است؟", a: ["معده", "کبد", "کلیه", "روده"], correct: 1, exp: "کبد عضو رئیسه‌ای است که پخت نهایی غذا و ساخت خون را انجام می‌دهد." },
+            { q: "مزاج خلط دم (خون) چیست؟", a: ["گرم و تر", "سرد و خشک", "سرد و تر", "گرم و خشک"], correct: 0, exp: "دم دارای مزاج گرم و تر است." },
+            { q: "کدام مزاج بیشترین سازگاری را با فصل بهار دارد؟", a: ["سوداوی", "بلغمی", "دموی", "صفراوی"], correct: 2, exp: "فصل بهار با مزاج دموی (گرم و تر) همخوانی دارد." },
+            { q: "فصل تابستان چه مزاجی دارد که با صفرا سازگار است؟", a: ["سرد و خشک", "گرم و خشک", "گرم و تر", "سرد و تر"], correct: 1, exp: "تابستان گرم و خشک است و خلط صفرا را تحریک می‌کند." },
+            { q: "فصل پاییز با کدام مزاج تناسب بیشتری دارد؟", a: ["دموی", "سوداوی", "بلغمی", "صفراوی"], correct: 1, exp: "پاییز سرد و خشک است و با مزاج سودا تناسب دارد." },
+            { q: "فصل زمستان چه مزاجی را در بدن تقویت می‌کند؟", a: ["صفرا", "بلغم", "دم", "سودا"], correct: 1, exp: "زمستان سرد و تر است و بلغم را افزایش می‌دهد." },
+            { q: "عضوی که مسئول تصفیه نهایی خون و دفع مایعات اضافی است کدام است؟", a: ["ریه", "کلیه", "معده", "قلب"], correct: 1, exp: "کلیه‌ها نقش مهمی در دفع مواد زاید مایع دارند." },
+            { q: "کدام رنگ پوست نشانه غلبه خلط صفرا است؟", a: ["سفیدی مایل به کبودی", "زردی پوست و چشم", "سرخی زیاد", "تیرگی پوست"], correct: 1, exp: "صفراوی‌ها معمولاً رنگ پوست مایل به زرد دارند." },
+            { q: "کدام ویژگی رفتاری مربوط به افراد بلغمی است؟", a: ["پرانرژی و عجول", "کم‌انرژی، آرام و صبور", "تیزفهم و زودخشم", "دقیق و خیال‌پرداز"], correct: 1, exp: "بلغمی‌ها کندتر و آرام‌تر هستند." },
+            { q: "افراد دموی مزاج معمولاً چه ویژگی بدنی دارند؟", a: ["لاغر و خشک", "پرگوشت، سرخ‌رو و عروق برجسته", "سرد و بی‌حس", "کم‌مو و لاغر"], correct: 1, exp: "دموی‌ها بدنی پرجثه و سرخ‌رو دارند." },
+            { q: "کدام عضو در طب سنتی به عنوان محافظ حرارت کلیه و ارگان‌های داخلی شناخته می‌شود؟", a: ["پوست", "چربی‌های احشایی", "استخوان", "ریه"], correct: 1, exp: "بافت‌های چربی محافظت حرارتی ایجاد می‌کنند." },
+            { q: "کدام طعم به تقویت مزاج گرم کمک می‌کند؟", a: ["ترش", "تند و شیرین", "سرد و بی‌رنگ", "شور ملایم"], correct: 1, exp: "طعم‌های گرم مانند تند و شیرین حرارت‌بخش هستند." },
+            { q: "معده در طب سنتی چه مزاجی دارد؟", a: ["سرد", "گرم", "عصبانی", "متعادل نسبت به اعضا"], correct: 1, exp: "معده عضوی عصبی و با حساسیت بالا است که به گرمی نیاز دارد." },
+            { q: "ریه چه نقشی در بدن ایفا می‌کند؟", a: ["هضم غذا", "خنک کردن قلب و تبادل هوا", "تولید خون", "تصفیه سودا"], correct: 1, exp: "ریه با تنفس، هوا را به قلب رسانده و آن را تعدیل می‌کند." },
+            { q: "کدام عضو در طب سنتی نماد غلبه سودا در صورت ضعف است؟", a: ["طحال", "قلب", "کلیه", "مغز"], correct: 1, exp: "طحال محل رسوب سودای اضافی بدن است." },
+            { q: "نبض قوی و پر در طب سنتی نشانه چیست؟", a: ["غلبه بلغم", "غلبه حرارت و دم", "ضعف شدید", "سردی مغز"], correct: 1, exp: "نبض پر و قوی نشانه قوت حرارت و خلط دم است." },
+            { q: "نبض ضعیف و کند نشانه چیست؟", a: ["حرارت بالا", "سردی و ضعف مزاج", "صفرا", "سلامت کامل"], correct: 1, exp: "کندی و ضعف نبض دلالت بر غلبه سردی دارد." },
+            { q: "کدام عضو کمترین میزان احساس درد را به دلیل نداشتن عصب حسی دارد؟", a: ["معده", "کبد", "قلب", "پوست"], correct: 1, exp: "بافت داخلی کبد گیرنده‌های درد کمتری دارد." },
+            { q: "عضوی که مسئول گوارش اولیه و هضم معدی است؟", a: ["معده", "روده", "کبد", "مری"], correct: 0, exp: "معده هضم اول را انجام می‌دهد." },
+            { q: "کدام خلط بیش از همه باعث سنگینی سر و خواب‌آلودگی می‌شود؟", a: ["صفرا", "بلغم", "سودا", "دم"], correct: 1, exp: "بلغم به دلیل برودت و رطوبت بالا ایجاد رخوت می‌کند." },
+            { q: "عصب‌کشی و حس لامسه عمدتاً مربوط به کدام ارگان است؟", a: ["پوست", "استخوان", "مو", "ناخن"], correct: 0, exp: "پوست وسیع‌ترین عضو حسی بدن است." },
+            { q: "کدام طبع بیشترین نیاز به خواب را دارد؟", a: ["صفراوی", "بلغمی", "دموی", "سوداوی"], correct: 1, exp: "بلغمی‌ها به دلیل رطوبت بالا خواب بیشتری دارند." },
+            { q: "کدام طبع کمترین نیاز به خواب را دارد؟", a: ["صفراوی", "بلغمی", "سوداوی", "دموی"], correct: 0, exp: "صفراوی‌ها به دلیل حرارت و خشکی فعال‌تر و کم‌خواب‌ترند." },
+            { q: "کدام عضو با تفکر و حافظه ارتباط مستقیم دارد؟", a: ["کبد", "مغز", "طحال", "معده"], correct: 1, exp: "قوای مدبره و حافظه در مغز مستقرند." },
+            { q: "وظیفه اصلی صفرا در گوارش چیست؟", a: ["تولید بلغم", "تیز کردن حرکت مواد و باز کردن مجاری", "تولید استخوان", "سرد کردن خون"], correct: 1, exp: "صفرا لطیف‌کننده و بازکننده مجاری است." },
+            { q: "مایع مفصلی (سینویال) در طب سنتی با کدام خلط تناسب دارد؟", a: ["سودا", "بلغم", "صفرا", "دم"], correct: 1, exp: "رطوبت مفاصل از جنس بلغم طبیعی است." },
+            { q: "کدام عضو به عنوان پالایشگاه اول مواد غذایی شناخته می‌شود؟", a: ["کبد", "کلیه", "قلب", "ریه"], correct: 0, exp: "کبد مواد جذب شده از روده را تصفیه می‌کند." },
+            { q: "نشانه ظاهری غلبه سودا چیست؟", a: ["خشکی پوست، لاغری و افکار منفی", "سرخی صورت", "زردی چشم", "پف‌آلودگی"], correct: 0, exp: "سودا خشکی و لاغری می‌آورد." },
+            { q: "کدام عضو در برابر غم و شادی ناگهانی بیشترین واکنش را نشان می‌دهد؟", a: ["قلب", "کبد", "کلیه", "معده"], correct: 0, exp: "قلب مرکز احساسات و انفعالات روحی است." },
+            { q: "کدام عضو مسئول جذب آب و املاح نهایی در دستگاه گوارش است؟", a: ["معده", "روده‌ها", "مری", "کبد"], correct: 1, exp: "روده‌ها جذب نهایی را انجام می‌دهند." },
+            { q: "تغییرات رنگ ادرار در طب سنتی نشانه چیست؟", a: ["وضعیت هضم و اخلاط در کبد و کلیه", "فقط میزان آب", "فقط رنگ لباس", "وضعیت مو"], correct: 0, exp: "رنگ ادرار بازتاب‌دهنده پخت و پز اخلاط در بدن است." },
+            { q: "کدام اندام در تولید استخوان و اسکلت نقش ساختاری دارد؟", a: ["سیستم اسکلتی و مغز استخوان", "کبد", "قلب", "ریه"], correct: 0, exp: "استخوان‌ها ساختار محکمی دارند که از سودای صالح نشأت می‌گیرد." },
+            { q: "کدام طبع در0 فصول سرد سال دچار مشکلات مفصلی بیشتر می‌شود؟", a: ["بلغمی", "صفراوی", "دموی", "متعادل"], correct: 0, exp: "سرما و رطوبت زمستان بلغم مفاصل را تحریک می‌کند." },
+            { q: "کدام طبع تحمل کمتری در برابر هوای گرم تابستان دارد؟", a: ["صفراوی", "بلغمی", "سوداوی", "دموی"], correct: 0, exp: "صفراوی‌ها به دلیل حرارت ذاتی، گرمازده‌تر می‌شوند." },
+            { q: "کدام خلط بیش از همه به پاکسازی عروق نیاز دارد؟", a: ["خون غلیظ و سودای سوخته", "بلغم روان", "آب خالص", "صفرا ملایم"], correct: 0, exp: "سودای سوخته و اخلاط غلیظ رسوب می‌کنند." },
+            { q: "عضوی که بیشترین مصرف انرژی را در حالت استراحت دارد کدام است؟", a: ["مغز", "پوست", "ناخن", "مو"], correct: 0, exp: "مغز بیشترین گلوکز و انرژی را مصرف می‌کند." },
+            { q: "کدام عارضه نشانه سردی معده است؟", a: ["نفخ، هضم کند و آب‌دهان در خواب", "اشتهای زیاد و سوزش", "تشنگی مداوم", "گرگرفتگی"], correct: 0, exp: "سردی معده با ترشح آب و هضم ضعیف همراه است." },
+            { q: "تعریق زیاد در کف دست و پا معمولاً نشانه چیست؟", a: ["رطوبت زیاد و غلبه اخلاط تر", "خشکی مفرط", "سودای خالص", "کمبود ویتامین D"], correct: 0, exp: "رطوبت بالا در بدن به صورت تعریق نمایان می‌شود." },
+            { q: "کدام عضو در طب سنتی حاکم بر سیستم حرکتی و عضلانی است؟", a: ["کبد و عضلات", "مغز و اعصاب محرکه", "قلب", "معده"], correct: 1, exp: "فرمان حرکت از مغز و اعصاب صادر می‌شود." },
+            { q: "تغییرات خلق و خو در زنان ارتباط نزدیکی با کدام ارگان دارد؟", a: ["رحم و سیستم هورمونی", "ریه", "طحال", "کلیه"], correct: 0, exp: "در طب سنتی رحم تاثیر زیادی بر انفعالات روحی دارد." },
+            { q: "کدام عامل باعث افزایش فوری حرارت و صفرا در بدن می‌شود؟", a: ["خوردن غذاهای تند و ادویه‌جات گرم", "خوردن ماست و خیار", "خواب زیاد", "استراحت مطلق"], correct: 0, exp: "ادویه‌جات تند صفرازا هستند." },
+            { q: "کدام ماده غذایی برای تعدیل مزاج سودا مفید است؟", a: ["تغذیه گرم و تر معتدل (مانند انگور و بادام)", "سیر خام زیاد", "سرکه خالص", "گاو و عدس خشک"], correct: 0, exp: "غذاهای تر و گرم سودای خشک را تعدیل می‌کنند." },
+            { q: "نقش پوست در دفع مواد زاید بدن چیست؟", a: ["دفع بخارات و سموم از طریق منافذ و عرق", "تولید خون", "تصفیه کامل خون", "هضم غذا"], correct: 0, exp: "پوست مسیر خروج بخارات و فضولات طبع است." },
+            { q: "کدام ویژگی نشانه تعادل (اعتدال) مزاج است؟", a: ["رنگ پوست گلگون مایل به سفید، انعطاف‌پذیری و تندرستی", "لاغری مفرط", "چاقی بیش از حد", "زردی مداوم"], correct: 0, exp: "اعتدال یعنی تناسب و سلامت کامل ارگانیک." },
+            { q: "هدف نهایی شناخت مزاج و اعضای بدن در طب پلی چیست؟", a: ["رسیدن به سبک زندگی سالم و پیشگیری از بیماری‌ها", "فقط حفظ کردن اصطلاحات", "مسابقه و سرگرمی محض", "تجویز داروهای شیمیایی"], correct: 0, exp: "هدف شناخت خود و حفظ سلامتی است." }
+        ];
 
-    let currentIdx = 0;
-    let score = 0;
-    let answered = false;
+        let currentIdx = 0;
+        let score = 0;
+        let answered = new Array(questions.length).fill(null);
+        let soundEnabled = localStorage.getItem('tibb_sound_enabled') !== 'false';
 
-    const qCounter = document.getElementById('question-counter');
-    const scoreEl = document.getElementById('current-score');
-    const progressBar = document.getElementById('progress-bar');
-    const qText = document.getElementById('question-text');
-    const optContainer = document.getElementById('options-container');
-    const expBox = document.getElementById('explanation-box');
-    const quizSection = document.getElementById('quiz-section');
-    const resultScreen = document.getElementById('result-screen');
-    const finalScoreEl = document.getElementById('final-score');
-    const rewardMsg = document.getElementById('reward-msg');
-
-    function loadQuestion() {
-        answered = false;
-        expBox.style.display = 'none';
-        expBox.innerHTML = '';
-        
-        const q = questions[currentIdx];
-        qCounter.textContent = `سوال ${currentIdx + 1} از ${questions.length}`;
-        scoreEl.textContent = `امتیاز: ${score}`;
-        progressBar.style.width = `${((currentIdx) / questions.length) * 100}%`;
-        qText.textContent = q.q;
-
-        optContainer.innerHTML = '';
-        q.options.forEach((opt, idx) => {
-            const btn = document.createElement('button');
-            btn.className = 'option-btn';
-            btn.textContent = opt;
-            btn.onclick = () => selectOption(idx, btn);
-            optContainer.appendChild(btn);
-        });
-    }
-
-    function selectOption(selectedIdx, btn) {
-        if (answered) return;
-        answered = true;
-
-        const q = questions[currentIdx];
-        const buttons = optContainer.getElementsByTagName('button');
-
-        if (selectedIdx === q.correct) {
-            btn.classList.add('correct');
-            score++;
-            scoreEl.textContent = `امتیاز: ${score}`;
-        } else {
-            btn.classList.add('wrong');
-            buttons[q.correct].classList.add('correct');
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('tibb_sound_enabled', soundEnabled);
+            document.getElementById('sound-toggle').innerText = soundEnabled ? "🔊" : "🔇";
+            if (!soundEnabled) {
+                document.getElementById('bg-music').pause();
+            } else {
+                document.getElementById('bg-music').play().catch(e => {});
+            }
         }
 
-        expBox.textContent = q.exp;
-        expBox.style.display = 'block';
+        function playSfx(type) {
+            if (!soundEnabled) return;
+            const sfx = document.getElementById(type + '-sound');
+            sfx.currentTime = 0;
+            sfx.play().catch(e => {});
+        }
 
-        setTimeout(() => {
-            currentIdx++;
-            if (currentIdx < questions.length) {
+        function loadQuestion() {
+            const qData = questions[currentIdx];
+            document.getElementById('question').innerText = qData.q;
+            document.getElementById('progress-text').innerText = `سوال ${currentIdx + 1} از ${questions.length}`;
+            
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            
+            qData.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                
+                if (answered[currentIdx] !== null) {
+                    btn.disabled = true;
+                    if (i === qData.correct) btn.classList.add('correct');
+                    if (i === answered[currentIdx] && i !== qData.correct) btn.classList.add('incorrect');
+                } else {
+                    btn.onclick = () => selectOption(i);
+                }
+                optionsDiv.appendChild(btn);
+            });
+
+            const expDiv = document.getElementById('explanation');
+            if (answered[currentIdx] !== null) {
+                expDiv.innerText = qData.exp;
+                expDiv.style.display = 'block';
+            } else {
+                expDiv.style.display = 'none';
+            }
+
+            document.getElementById('prev-btn').disabled = (currentIdx === 0);
+            document.getElementById('next-btn').disabled = (answered[currentIdx] === null);
+            
+            updateGlobalUI();
+        }
+
+        function selectOption(idx) {
+            const qData = questions[currentIdx];
+            answered[currentIdx] = idx;
+
+            if (idx === qData.correct) {
+                score += 10;
+                playSfx('correct');
+                let totalPoints = parseInt(localStorage.getItem('tibbplay_points') || '0');
+                totalPoints += 5;
+                localStorage.setItem('tibbplay_points', totalPoints);
+            } else {
+                playSfx('wrong');
+            }
+
+            loadQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentIdx < questions.length - 1) {
+                currentIdx++;
                 loadQuestion();
             } else {
-                showResult();
+                showFinalResult();
             }
-        }, 2200);
-    }
-
-    function showResult() {
-        quizSection.style.display = 'none';
-        resultScreen.style.display = 'block';
-        finalScoreEl.textContent = `${score} / ${questions.length}`;
-        progressBar.style.width = '100%';
-
-        // اعطای امتیاز یکتا به صندوقچه پورتال (tibbplay_points)
-        try {
-            const rewardKey = 'game006_rewarded';
-            if (localStorage.getItem(rewardKey) !== 'true') {
-                let currentPoints = parseInt(localStorage.getItem('tibbplay_points'), 10) || 0;
-                currentPoints += 50; // پاداش اتمام بازی شماره ۶
-                localStorage.setItem('tibbplay_points', currentPoints);
-                localStorage.setItem(rewardKey, 'true');
-                rewardMsg.textContent = '🎉 تبریک! ۵۰ امتیاز طلایی به صندوقچه پورتال شما اضافه شد.';
-            } else {
-                rewardMsg.textContent = 'شما قبلاً پاداش این بازی را دریافت کرده بودید.';
-            }
-        } catch (e) {
-            console.error(e);
         }
-    }
 
-    // شروع بازی
-    loadQuestion();
-</script>
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                loadQuestion();
+            }
+        }
 
+        function updateGlobalUI() {
+            document.getElementById('global-coins').innerText = localStorage.getItem('tibbplay_points') || '0';
+        }
+
+        function showFinalResult() {
+            const content = document.getElementById('game-content');
+            content.innerHTML = `
+                <h1>🎉 پایان بخش اول بازی!</h1>
+                <p style="font-size: 1.5rem;">امتیاز شما در این مرحله: ${score}</p>
+                <p>امتیازات و سکه‌های شما در درگاه ذخیره شد.</p>
+                <button class="btn btn-next" onclick="location.reload()">تکرار مرحله</button>
+                <br><br>
+                <a href="door.html" class="btn btn-prev" style="display:inline-block; text-decoration:none;">بازگشت به درگاه اصلی</a>
+            `;
+        }
+
+        window.onload = () => {
+            updateGlobalUI();
+            if (soundEnabled) {
+                document.getElementById('bg-music').volume = 0.3;
+                document.getElementById('bg-music').play().catch(e => {});
+            } else {
+                document.getElementById('sound-toggle').innerText = "🔇";
+            }
+            loadQuestion();
+        };
+    </script>
 </body>
 </html>
