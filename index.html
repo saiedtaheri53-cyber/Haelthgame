@@ -133,7 +133,7 @@
       background: #e6c547;
     }
 
-    /* صندوقچه امتیازات با پشتیبانی از شیء و تفکیک */
+    /* صندوقچه امتیازات */
     .chest-box {
       display: flex;
       justify-content: space-between;
@@ -205,12 +205,11 @@
     
     <div class="bismillah-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 
-    <!-- دروازه گرافیکی و کوبه با قابلیت پخش فایل صوتی -->
+    <!-- دروازه گرافیکی و کوبه با قابلیت پخش فایل صوتی مرشد -->
     <div class="gate-wrapper">
       <div class="gate-title">دروازه سلامتی و دانشنامه جامع اعضا و مزاج‌ها</div>
       <p style="margin-bottom: 20px; font-size: 0.95rem;">برای ورود به درگاه تخصصی طب سنتی و اسلامی، روی درب یا دکمه زیر کلیک کنید:</p>
       
-      <!-- درب گرافیکی با کوبه -->
       <div class="door-frame" id="doorFrame" title="کوبیدن بر در و ورود">
         <div class="knocker">
           <i class="fa-solid fa-ring"></i>
@@ -245,11 +244,11 @@
       <p id="feedbackMsg" style="color: green; font-size: 0.9rem; margin-top: 5px; display: none;"></p>
     </div>
 
-    <!-- لینک‌های ارتباطی -->
+    <!-- کانال ایتا (بدون ایمیل) -->
     <div class="card" style="text-align: center;">
-      <p>ارتباط با توسعه‌دهنده و کانال رسمی:</p>
-      <a href="https://eitaa.com" target="_blank" style="color: var(--primary); font-weight: bold; text-decoration: none; margin: 0 10px;">
-        <i class="fa-solid fa-paper-plane"></i> کانال ایتا
+      <p>ارتباط با کانال رسمی طب پلی در ایتا:</p>
+      <a href="https://eitaa.com/your_channel_id" target="_blank" style="color: var(--primary); font-weight: bold; text-decoration: none;">
+        <i class="fa-solid fa-paper-plane"></i> پیوستن به کانال ایتا
       </a>
     </div>
 
@@ -260,7 +259,7 @@
   </footer>
 
   <script>
-    // سیستم هوشمند خواندن امتیازات (پشتیبانی از ساختار عدد ساده یا شیء JSON)
+    // سیستم خواندن امن امتیازات و تفکیک
     function updatePointsDisplay() {
       const rawData = localStorage.getItem('tibbplay_points');
       let total = 0;
@@ -268,7 +267,6 @@
 
       if (rawData) {
         try {
-          // بررسی اینکه آیا داده به صورت JSON (مانند {"total":246, "breakdown":{...}}) ذخیره شده است یا خیر
           const parsed = JSON.parse(rawData);
           if (typeof parsed === 'object' && parsed !== null) {
             total = parsed.total || 0;
@@ -280,7 +278,6 @@
             total = Number(rawData) || 0;
           }
         } catch (e) {
-          // اگر عدد ساده باشد
           total = Number(rawData) || 0;
         }
       }
@@ -290,25 +287,24 @@
     }
     updatePointsDisplay();
 
-    // تابع مشترک برای پخش فایل صوتی و انتقال
+    // پخش فایل صوتی واقعی «بسم‌الله الرحمن الرحیم.m4a» هنگام ورود
     function triggerEntry() {
       try {
         const audio = new Audio('بسم‌الله الرحمن الرحیم.m4a');
         audio.volume = 1.0;
         audio.play().catch(err => {
-          console.log("محدودیت پخش خودکار مرورگر:", err);
+          console.log("محدودیت مرورگر در پخش خودکار:", err);
         });
       } catch (e) {
         console.error("خطا در اجرای صوت:", e);
       }
 
-      // مکث کوتاه برای شنیدن طنین زیبای بسم‌الله و سپس ورود به door.html
+      // مکث کوتاه برای شنیدن کامل صوت دلنشین و سپس ورود
       setTimeout(() => {
         window.location.href = 'door.html';
       }, 2500);
     }
 
-    // اتصال رویداد به درب گرافیکی و دکمه ورود
     document.getElementById('doorFrame').addEventListener('click', triggerEntry);
     document.getElementById('enterButton').addEventListener('click', triggerEntry);
 
