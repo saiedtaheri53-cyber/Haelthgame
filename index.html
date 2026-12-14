@@ -131,6 +131,71 @@
       $('#feedbackForm').addEventListener('submit',e=>{e.preventDefault();const message=$('#feedbackMessage').value.trim(),name=$('#feedbackName').value.trim();const status=$('#formStatus');if(!message){status.textContent='لطفاً پیام خود را بنویسید.';$('#feedbackMessage').focus();return;}const entries=readFeedback();entries.push({name,rating,message,timestamp:new Date().toISOString()});if(!safeWrite('tibbplay_feedback',entries)){status.textContent='ذخیره‌سازی در این مرورگر ممکن نیست.';return;}e.currentTarget.reset();setRating(0);status.textContent='';renderFeedback();showToast('نظر شما ثبت شد. سپاسگزاریم 🌿');});
       let toastTimer;function showToast(message){const toast=$('#toast');toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200);}
     })();
-  </script>
+  </<script>
+  // ۱. سیستم امتیازات صندوقچه (بدون تغییر)
+  function updatePointsDisplay() {
+    const rawData = localStorage.getItem('tibbplay_points');
+    let total = 0;
+    let breakdownStr = '';
+
+    if (rawData) {
+      try {
+        const parsed = JSON.parse(rawData);
+        if (typeof parsed === 'object' && parsed !== null) {
+          total = parsed.total || 0;
+          if (parsed.breakdown) {
+            const b = parsed.breakdown;
+            breakdownStr = `بازی‌ها: ${b.games || 0} | حضور روزانه: ${b.daily || 0} | دعوت: ${b.invites || 0}`;
+          }
+        } else {
+          total = Number(rawData) || 0;
+        }
+      } catch (e) {
+        total = Number(rawData) || 0;
+      }
+    }
+    document.getElementById('totalPointsDisplay').textContent = total;
+    document.getElementById('breakdownDisplay').textContent = breakdownStr;
+  }
+  updatePointsDisplay();
+
+  // ۲. تابع ورود با صدای مرشد (اصلاح شده)
+  function triggerEntry() {
+    // پخش فایل صوتی بسم‌الله
+    const audio = new Audio('بسم‌الله الرحمن الرحیم.m4a');
+    audio.play().catch(err => {
+      console.log("Play interrupted or failed, proceeding to door.");
+    });
+
+    // انتظار برای شنیدن صدا و سپس انتقال به درگاه
+    setTimeout(() => {
+      window.location.href = 'door.html';
+    }, 2500); 
+  }
+
+  // اتصال رویدادها به درب و دکمه
+  document.getElementById('doorFrame').addEventListener('click', triggerEntry);
+  document.getElementById('enterButton').addEventListener('click', triggerEntry);
+
+  // ۳. سیستم نظرات (بدون تغییر)
+  document.getElementById('submitFeedback').addEventListener('click', function() {
+    const name = document.getElementById('userName').value.trim();
+    const comment = document.getElementById('userComment').value.trim();
+    if (!comment) {
+      alert('لطفاً متن نظر خود را وارد کنید.');
+      return;
+    }
+    let feedbacks = JSON.parse(localStorage.getItem('tibbplay_feedback') || '[]');
+    feedbacks.push({ name: name || 'کاربر مهمان', comment, date: new Date().toLocaleDateString('fa-IR') });
+    localStorage.setItem('tibbplay_feedback', JSON.stringify(feedbacks));
+    
+    const msg = document.getElementById('feedbackMsg');
+    msg.textContent = 'نظر ارزشمند شما با موفقیت ثبت شد. سپاسگزاریم!';
+    msg.style.display = 'block';
+    document.getElementById('userComment').value = '';
+    document.getElementById('userName').value = '';
+  });
+</script>
+>
 </body>
 </html>
