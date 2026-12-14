@@ -65,14 +65,56 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
       border-top: 4px solid var(--accent);
     }
-    /* دروازه ورود */
-    .door-container {
-      text-align: center;
-      padding: 20px;
+
+    /* استایل گرافیکی درب و کوبه */
+    .gate-wrapper {
       background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
       color: white;
-      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(27, 67, 50, 0.3);
       margin-bottom: 20px;
+    }
+    .gate-title {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+    .door-frame {
+      position: relative;
+      width: 180px;
+      height: 240px;
+      margin: 0 auto 20px auto;
+      background: #3b2314;
+      border: 8px solid var(--accent);
+      border-radius: 100px 100px 10px 10px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.6), 0 5px 15px rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .door-frame:hover {
+      transform: scale(1.03);
+    }
+    .knocker {
+      width: 45px;
+      height: 45px;
+      background: radial-gradient(circle, #f3e5ab 0%, var(--accent) 70%, #997a15 100%);
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #1b4332;
+      font-size: 1.2rem;
+      transition: all 0.2s;
+    }
+    .door-frame:active .knocker {
+      transform: translateY(5px);
     }
     .btn-enter {
       background: var(--accent);
@@ -85,13 +127,13 @@
       cursor: pointer;
       transition: all 0.3s ease;
       box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
-      margin-top: 15px;
     }
     .btn-enter:hover {
       transform: scale(1.05);
       background: #e6c547;
     }
-    /* صندوقچه امتیازات */
+
+    /* صندوقچه امتیازات با پشتیبانی از شیء و تفکیک */
     .chest-box {
       display: flex;
       justify-content: space-between;
@@ -110,6 +152,12 @@
       font-weight: bold;
       color: var(--accent);
     }
+    .breakdown-text {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 5px;
+    }
+
     /* فرم نظردهی */
     .feedback-form input, .feedback-form textarea {
       width: 100%;
@@ -157,10 +205,18 @@
     
     <div class="bismillah-header">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 
-    <!-- دروازه ورود و پخش صوت -->
-    <div class="door-container">
-      <h2>دروازه سلامتی و دانشنامه جامع اعضا و مزاج‌ها</h2>
-      <p>برای ورود به پورتال تخصصی طب سنتی و اسلامی کلیک کنید:</p>
+    <!-- دروازه گرافیکی و کوبه با قابلیت پخش فایل صوتی -->
+    <div class="gate-wrapper">
+      <div class="gate-title">دروازه سلامتی و دانشنامه جامع اعضا و مزاج‌ها</div>
+      <p style="margin-bottom: 20px; font-size: 0.95rem;">برای ورود به درگاه تخصصی طب سنتی و اسلامی، روی درب یا دکمه زیر کلیک کنید:</p>
+      
+      <!-- درب گرافیکی با کوبه -->
+      <div class="door-frame" id="doorFrame" title="کوبیدن بر در و ورود">
+        <div class="knocker">
+          <i class="fa-solid fa-ring"></i>
+        </div>
+      </div>
+
       <button class="btn-enter" id="enterButton">
         <i class="fa-solid fa-door-open"></i> ورود به درگاه سلامتی
       </button>
@@ -172,6 +228,7 @@
         <div class="chest-info">
           <h3><i class="fa-solid fa-treasure-chest"></i> صندوقچه امتیازات شما</h3>
           <p style="margin:0; font-size: 0.85rem; color: #555;">امتیاز کسب‌شده از بازی‌ها و فعالیت‌ها</p>
+          <div class="breakdown-text" id="breakdownDisplay"></div>
         </div>
         <div class="chest-score" id="totalPointsDisplay">0</div>
       </div>
@@ -203,31 +260,57 @@
   </footer>
 
   <script>
-    // مدیریت امتیازات صندوقچه (کلید tibbplay_points)
+    // سیستم هوشمند خواندن امتیازات (پشتیبانی از ساختار عدد ساده یا شیء JSON)
     function updatePointsDisplay() {
-      const points = localStorage.getItem('tibbplay_points') || '0';
-      document.getElementById('totalPointsDisplay').textContent = points;
+      const rawData = localStorage.getItem('tibbplay_points');
+      let total = 0;
+      let breakdownStr = '';
+
+      if (rawData) {
+        try {
+          // بررسی اینکه آیا داده به صورت JSON (مانند {"total":246, "breakdown":{...}}) ذخیره شده است یا خیر
+          const parsed = JSON.parse(rawData);
+          if (typeof parsed === 'object' && parsed !== null) {
+            total = parsed.total || 0;
+            if (parsed.breakdown) {
+              const b = parsed.breakdown;
+              breakdownStr = `بازی‌ها: ${b.games || 0} | حضور روزانه: ${b.daily || 0} | دعوت: ${b.invites || 0}`;
+            }
+          } else {
+            total = Number(rawData) || 0;
+          }
+        } catch (e) {
+          // اگر عدد ساده باشد
+          total = Number(rawData) || 0;
+        }
+      }
+
+      document.getElementById('totalPointsDisplay').textContent = total;
+      document.getElementById('breakdownDisplay').textContent = breakdownStr;
     }
     updatePointsDisplay();
 
-    // رویداد ورود با پخش فایل صوتی واقعی «بسم‌الله الرحمن الرحیم.m4a»
-    document.getElementById('enterButton').addEventListener('click', function() {
+    // تابع مشترک برای پخش فایل صوتی و انتقال
+    function triggerEntry() {
       try {
-        const audio = new Audio('بسم‌الله الرحمن الرحیم.م4ا' || 'بسم‌الله الرحمن الرحیم.m4a');
+        const audio = new Audio('بسم‌الله الرحمن الرحیم.m4a');
         audio.volume = 1.0;
         audio.play().catch(err => {
-          console.log("پخش صوت با محدودیت مرورگر مواجه شد:", err);
+          console.log("محدودیت پخش خودکار مرورگر:", err);
         });
       } catch (e) {
-        console.error("خطا در اجرای فایل صوتی:", e);
+        console.error("خطا در اجرای صوت:", e);
       }
 
-      // انتقال به صفحه اصلی یا پنل بازی‌ها پس از مکث کوتاه برای شنیدن صوت
+      // مکث کوتاه برای شنیدن طنین زیبای بسم‌الله و سپس ورود به door.html
       setTimeout(() => {
-        // می‌توانید به door.html یا بخش دلخواه هدایت کنید
-        window.location.href = 'door.html'; 
+        window.location.href = 'door.html';
       }, 2500);
-    });
+    }
+
+    // اتصال رویداد به درب گرافیکی و دکمه ورود
+    document.getElementById('doorFrame').addEventListener('click', triggerEntry);
+    document.getElementById('enterButton').addEventListener('click', triggerEntry);
 
     // ثبت بازخورد
     document.getElementById('submitFeedback').addEventListener('click', function() {
