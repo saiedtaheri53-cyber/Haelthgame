@@ -33,8 +33,20 @@ function render(){
 }
 function choose(index){ if(answered)return; answered=true; const q=questions[current], buttons=[...$('options').children]; buttons.forEach(b=>b.disabled=true); buttons[q.answer].classList.add('correct');
  if(index===q.answer){score+=10;earned+=5;wallet+=5;try{localStorage.setItem(storageKey,String(wallet));}catch(_){} $('feedback').textContent='✅ پاسخ درست است. ۵ سکه دریافت کردید. '+q.exp;}
- else{$('feedback').textContent='❌ پاسخ درست مشخص شده است. '+q.exp;buttons[index].classList.add('wrong');}
- $('feedback').classList.add('visible'); $('next').disabled=false;paintStats();
+ else{} else {
+    document.querySelector('.container').innerHTML = `
+        <header><h1 style="text-align:center;">🎉 پایان بازی ۶</h1></header>
+        <p style="text-align:center; font-size: 1.2rem; line-height: 2;">
+            تبریک! شما ۱۰۰ پرسش تخصصی را با موفقیت به پایان رساندید.<br>
+            امتیاز نهایی شما: <strong style="color:#2e7d32;">${score}</strong><br>
+            مجموع سکه‌های طلای شما: <strong style="color:#b78103;">${globalCoins} 🪙</strong>
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:30px;">
+            <a href="index.html" class="btn" style="text-decoration:none; display:inline-block; background:#2e7d32; font-weight:bold;">بازی بعدی ←</a>
+            <a href="index.html" class="btn" style="text-decoration:none; display:inline-block;">بازگشت به پورتال اصلی</a>
+        </div>
+    `;
+}
 }
 function finish(){ $('game').style.display='none';$('end').style.display='block';$('summary').textContent='امتیاز شما: '+faNum(score)+' از '+faNum(questions.length*10)+'؛ سکهٔ کسب‌شده: '+faNum(earned)+'؛ مجموع سکه‌ها: '+faNum(wallet)+'.'; }
 function restart(){current=0;score=0;earned=0;wallet=readWallet();$('game').style.display='block';$('end').style.display='none';render();}
