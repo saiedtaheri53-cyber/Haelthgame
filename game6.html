@@ -33,7 +33,7 @@ function render(){
 }
 function choose(index){ if(answered)return; answered=true; const q=questions[current], buttons=[...$('options').children]; buttons.forEach(b=>b.disabled=true); buttons[q.answer].classList.add('correct');
  if(index===q.answer){score+=10;earned+=5;wallet+=5;try{localStorage.setItem(storageKey,String(wallet));}catch(_){} $('feedback').textContent='✅ پاسخ درست است. ۵ سکه دریافت کردید. '+q.exp;}
- else{} else {
+ else {
     document.querySelector('.container').innerHTML = `
         <header><h1 style="text-align:center;">🎉 پایان بازی ۶</h1></header>
         <p style="text-align:center; font-size: 1.2rem; line-height: 2;">
