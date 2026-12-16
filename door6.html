@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طب پلی - ورود</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #0a0a0a;
+        }
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; background-color: var(--dark-bg);
+            font-family: 'Tahoma', sans-serif; color: white;
+        }
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 1000; transition: opacity 1.5s ease-out;
+        }
+        .bismillah {
+            font-size: 2.5rem; color: var(--gold); margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            animation: fadeIn 3s ease-in;
+        }
+        .door-container {
+            width: 300px; height: 450px;
+            border: 4px solid var(--gold);
+            border-radius: 15px; position: relative;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            cursor: pointer; transition: transform 0.3s ease;
+            background: url('https://www.transparenttextures.com/patterns/dark-leather.png'), #1a1a1a;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .door-container:hover { transform: scale(1.05); }
+        .door-handle {
+            width: 20px; height: 20px; background: var(--gold);
+            border-radius: 50%; position: absolute; right: 20px;
+            box-shadow: 0 0 10px var(--gold);
+        }
+        .btn-enter {
+            margin-top: 40px; padding: 12px 40px;
+            background: transparent; border: 2px solid var(--gold);
+            color: var(--gold); font-size: 1.2rem; cursor: pointer;
+            border-radius: 25px; transition: all 0.3s;
+        }
+        .btn-enter:hover { background: var(--gold); color: black; }
+        .lang-switch {
+            position: absolute; top: 20px; right: 20px;
+            background: rgba(212, 175, 55, 0.1); border: 1px solid var(--gold);
+            color: var(--gold); padding: 5px 15px; border-radius: 15px; cursor: pointer;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* بخش‌های مربوط به انیمیشن باز شدن در ادامه می‌آید */
+        /* ادامه استایل‌ها */
+        .fade-out { opacity: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">English</button>
+        
+        <div class="bismillah" id="bismillahText">بسم الله الرحمن الرحیم</div>
+        
+        <div class="door-container" onclick="enterPortal()">
+            <div class="door-handle"></div>
+            <span id="doorLabel" style="color: var(--gold); font-weight: bold;">ورود به دنیای طب</span>
+        </div>
+
+        <button class="btn-enter" onclick="enterPortal()" id="enterBtn">شروع سفر</button>
+    </div>
+
+    <!-- فایل صوتی موسیقی نی -->
+    <audio id="bgMusic" loop>
+        <source src="ney_music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let currentLang = 'fa';
+        const audio = document.getElementById('bgMusic');
+        const overlay = document.getElementById('overlay');
+
+        const i18n = {
+            fa: {
+                bismillah: "بسم الله الرحمن الرحیم",
+                doorLabel: "ورود به دنیای طب",
+                enterBtn: "شروع سفر",
+                langBtn: "English",
+                alert: "برای شنیدن موسیقی، روی در کلیک کنید"
+            },
+            en: {
+                bismillah: "In the name of Allah",
+                doorLabel: "Enter the World of Tibb",
+                enterBtn: "Start Journey",
+                langBtn: "فارسی",
+                alert: "Click the door to play music"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fa' ? 'en' : 'fa';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+            
+            // به‌روزرسانی متن‌ها
+            document.getElementById('bismillahText').innerText = i18n[currentLang].bismillah;
+            document.getElementById('doorLabel').innerText = i18n[currentLang].doorLabel;
+            document.getElementById('enterBtn').innerText = i18n[currentLang].enterBtn;
+            document.getElementById('langBtn').innerText = i18n[currentLang].langBtn;
+        }
+
+        function enterPortal() {
+            // پخش موسیقی (به دلیل قوانین مرورگر باید با کلیک کاربر شروع شود)
+            audio.play().catch(e => console.log("Audio play prevented"));
+
+            // انیمیشن محو شدن و انتقال
+            overlay.classList.add('fade-out');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html'; // انتقال به صفحه اصلی پورتال
+            }, 1500);
+        }
+
+        // جلوگیری از بلاک شدن موسیقی در برخی مرورگرها
+        document.body.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+
+    </script>
+</body>
+</html>
