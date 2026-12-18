@@ -2,554 +2,221 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TibbPlay | طب پلی</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tibb Play | قدم به دنیای حکمت</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #2c5e4f;
-            --secondary-color: #d4af37;
-            --text-color: #333;
-            --bg-color: #f4f1ea;
-            --gold-gradient: linear-gradient(135deg, #d4af37 0%, #f9e29c 50%, #d4af37 100%);
+            --accent-color: #c5a059;
+            --gold-glow: rgba(197, 160, 89, 0.4);
         }
 
-        * {
+        body, html {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
+            height: 100%;
+            background-color: #050505;
+            font-family: 'Vazirmatn', sans-serif;
+            overflow: hidden;
         }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* بخش انیمیشن باز شدن در (Door Stage) */
-        #doorStage {
+        /* لایه پس‌زمینه که تصویر درب را نگه می‌دارد */
+        #gate-container {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #000;
-            transition: opacity 1s ease-in-out;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 4s ease-in-out;
+            background-color: #000;
         }
 
-        #doorStage.opening {
+        #gate-image {
+            width: 100%;
+            height: 100%;
+            /* من اینجا یک افکت بافت قدیمی و تیره اضافه کردم تا اگر عکسی نبود، فضا مرموز بماند */
+            background: radial-gradient(circle, transparent 20%, #000 80%), 
+                        url('https://images.unsplash.com/photo-1590050752117-23a9d7f66b64?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* لایه نوری برای ایجاد جلوه "نورانیت" */
+        #light-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.7) 100%);
             pointer-events: none;
         }
 
-        .door-container {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            perspective: 1200px;
-        }
-
-        .door {
-            position: absolute;
-            width: 50%;
-            height: 100%;
-            background: #3d2b1f;
-            border: 4px solid var(--secondary-color);
-            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 2;
-        }
-
-        .door-left {
+        /* لایه سیاه اولیه (پوشش کامل) */
+        #overlay {
+            position: fixed;
+            top: 0;
             left: 0;
-            transform-origin: left;
-            border-right: 2px solid var(--secondary-color);
-        }
-
-        .door-right {
-            right: 0;
-            transform-origin: right;
-            border-left: 2px solid var(--secondary-color);
-        }
-
-        .opening .door-left {
-            transform: rotateY(-110deg);
-        }
-
-        .opening .door-right {
-            transform: rotateY(110deg);
-        }
-
-        .door-knocker {
-            position: absolute;
-            top: 50%;
             width: 100%;
-            display: flex;
-            justify-content: center;
-            z-index: 3;
-        }
-
-        #enterButton {
-            width: 80px;
-            height: 80px;
-            background: var(--gold-gradient);
-            border-radius: 50%;
-            border: 4px solid #fff;
-            cursor: pointer;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 40px;
-            transition: transform 0.3s ease;
-        }
-
-        #enterButton:active {
-            transform: scale(0.9);
-        }
-
-        #redirectMessage {
-            position: absolute;
-            bottom: 20%;
-            width: 100%;
-            text-align: center;
-            color: white;
-            font-size: 1.2rem;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            z-index: 4;
-        }
-
-        .showing-message {
-            opacity: 1 !important;
-        }
-
-        /* بقیه استایل‌ها در بخش‌های بعدی ارسال می‌شود... */
-        /* استایل‌های اصلی محتوا */
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 20px;
-            min-height: 100vh;
+            height: 100%;
+            background: #000;
+            z-index: 10;
             display: flex;
             flex-direction: column;
-        }
-
-        header {
-            text-align: center;
-            padding: 30px 0;
-            background: var(--gold-gradient);
-            border-radius: 15px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
-        .logo-area h1 {
-            color: #2c5e4f;
-            font-size: 2rem;
-            margin-bottom: 5px;
-        }
-
-        .branding {
-            font-size: 0.9rem;
-            color: #555;
-            font-weight: bold;
-        }
-
-        .language-selector {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            z-index: 10;
-        }
-
-        select {
-            padding: 8px 12px;
-            border-radius: 20px;
-            border: 2px solid var(--secondary-color);
-            background: white;
-            font-family: inherit;
-            outline: none;
-        }
-
-        .stats-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 15px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            border-bottom: 3px solid var(--secondary-color);
-        }
-
-        .stat-value {
-            display: block;
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        .stat-label {
-            font-size: 0.8rem;
-            color: #777;
-        }
-
-        .chest-section {
-            margin-bottom: 25px;
-            text-align: center;
-        }
-
-        .chest-icon {
-            font-size: 50px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            display: inline-block;
-        }
-
-        .chest-icon:hover {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-        .feedback-section {
-            background: #fff;
-            padding: 20px;
-            border-radius: 15px;
-            margin-top: auto;
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
-        }
-
-        .feedback-title {
-            margin-bottom: 15px;
-            font-weight: bold;
-            color: var(--primary-color);
-            text-align: center;
-        }
-
-        .rating-stars {
-            display: flex;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 15px;
-            direction: ltr;
+            align-items: center;
+            transition: opacity 3s ease-in-out;
         }
 
-        .star {
-            font-size: 25px;
-            color: #ccc;
-            cursor: pointer;
-        }
-
-        .star.active {
-            color: var(--secondary-color);
-        }
-
-        textarea {
-            width: 100%;
-            height: 80px;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            resize: none;
-            font-family: inherit;
-            margin-bottom: 10px;
-        }
-
-        .btn-submit {
-            width: 100%;
-            padding: 12px;
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        footer {
+        .content-box {
             text-align: center;
-            padding: 20px;
+            z-index: 20;
+        }
+
+        .bismillah {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            opacity: 0;
+            text-shadow: 0 0 20px var(--gold-glow);
+            animation: fadeInText 3s forwards;
+        }
+
+        .start-btn {
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.5s;
+            font-family: 'Vazirmatn', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .start-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+            box-shadow: 0 0 30px var(--accent-color);
+        }
+
+        .lang-selector {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            z-index: 30;
+        }
+
+        .lang-btn {
+            background: rgba(197, 160, 89, 0.1);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 6px 12px;
+            margin-left: 8px;
+            cursor: pointer;
+            border-radius: 4px;
             font-size: 0.8rem;
-            color: #888;
+            transition: 0.3s;
         }
 
-        .eitaa-link {
-            display: block;
-            margin-top: 10px;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: bold;
+        .lang-btn:hover {
+            background: var(--accent-color);
+            color: #000;
         }
 
-        /* Toast Notification */
-        #toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-size: 0.9rem;
-            display: none;
-            z-index: 10000;
+        @keyframes fadeInText {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
         }
     </style>
 </head>
 <body>
 
-    <!-- Door Stage for Entry -->
-    <div id="doorStage">
-        <div class="door-container">
-            <div class="door door-left"></div>
-            <div class="door door-right"></div>
-            <div class="door-knocker">
-                <div id="enterButton">🚪</div>
-            </div>
-            <div id="redirectMessage">در حال ورود به طب پلی...</div>
+    <!-- بخش پس‌زمینه درب -->
+    <div id="gate-container">
+        <div id="gate-image"></div>
+        <div id="light-overlay"></div>
+    </div>
+
+    <!-- بخش سیاه پوششی -->
+    <div id="overlay">
+        <div class="lang-selector" id="langSelector">
+            <button class="lang-btn" onclick="changeLanguage('fa')">فارسی</button>
+            <button class="lang-btn" onclick="changeLanguage('en')">English</button>
+            <button class="lang-btn" onclick="changeLanguage('ar')">العربية</button>
+        </div>
+
+        <div class="content-box">
+            <div class="bismillah" id="bismillah-text">بسم الله الرحمن الرحیم</div>
+            <button class="start-btn" id="startBtn" onclick="startExperience()">شروع سفر</button>
         </div>
     </div>
 
-    <div class="language-selector">
-        <select id="langSelect" onchange="changeLanguage()">
-            <option value="fa">فارسی</option>
-            <option value="en">English</option>
-        </select>
-    </div>
+    <audio id="bismillahAudio" src="بسم الله الرحمن الرحیم.m4a"></audio>
 
-    <div class="container">
-        <header>
-            <div class="logo-area">
-                <h1>طب پلی</h1>
-                <p class="branding">طب، علم سلامتی؛ فعال‌سازی دانشنامه جامع</p>
-            </div>
-        </header>
-
-        <div class="stats-container">
-            <div class="stat-card">
-                <span class="stat-value" id="pointsDisplay">0</span>
-                <span class="stat-label" id="labelPoints">امتیازات</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-value" id="gamesPlayed">0</span>
-                <span class="stat-label" id="labelGames">بازی‌های انجام شده</span>
-            </div>
-        </div>
-
-        <div class="chest-section">
-            <div class="chest-icon" id="chestBtn">🎁</div>
-            <p id="chestMsg" style="font-size: 0.8rem; margin-top: 5px;">کلیک کنید تا امتیاز بگیرید!</p>
-        </div>
-
-        <div class="feedback-section">
-            <p class="feedback-title" id="labelFeedback">ارسال نظر و امتیاز</p>
-            <div class="rating-stars" id="starContainer">
-                <span class="star" data-value="1">★</span>
-                <span class="star" data-value="2">★</span>
-                <span class="star" data-value="3">★</span>
-                <span class="star" data-value="4">★</span>
-                <span class="star" data-value="5">★</span>
-            </div>
-            <textarea id="feedbackText" placeholder="نظر خود را بنویسید..."></textarea>
-            <button class="btn-submit" id="submitFeedback" onclick="submitFeedback()">ارسال</button>
-        </div>
-
-        <footer>
-            <p id="copyright">© 2026 TibbPlay. All rights reserved.</p>
-            <a href="https://eitaa.com/t/saiedtaheri53" class="eitaa-link">Join our Eitaa Channel</a>
-        </footer>
-    </div>
-
-    <div id="toast"></div>
     <script>
-        // --- CONFIGURATION & CONSTANTS ---
-        const CONFIG = {
-            bismillahAudio: 'بسم‌الله الرحمن الرحیم.m4a',
-            redirectUrl: 'door.html',
-            storageKeys: {
-                points: 'tibbplay_points',
-                games: 'tibbplay_games',
-                feedback: 'tibbplay_feedback',
-                lang: 'tibbplay_lang'
-            }
+        const translations = {
+            fa: { bismillah: "بسم الله الرحمن الرحیم", start: "شروع سفر", dir: "rtl" },
+            en: { bismillah: "In the name of Allah", start: "Begin Journey", dir: "ltr" },
+            ar: { bismillah: "بسم الله الرحمن الرحيم", start: "ابدأ الرحلة", dir: "rtl" }
         };
 
-        // --- INITIALIZATION ---
-        document.addEventListener('DOMContentLoaded', () => {
-            initDoor();
-            initStats();
-            initStars();
-            initLanguage();
-            initChest();
-        });
+        let currentLang = localStorage.getItem('tibbplay_lang') || 'fa';
+        applyLanguage(currentLang);
 
-        // --- DOOR & AUDIO LOGIC (The Core Update) ---
-        function initDoor() {
-            const enterBtn = document.getElementById('enterButton');
-            const doorStage = document.getElementById('doorStage');
-            const redirectMsg = document.getElementById('redirectMessage');
-
-            enterBtn.addEventListener('click', async () => {
-                // 1. Start Visual Animation
-                doorStage.classList.add('opening');
-                redirectMsg.classList.add('showing-message');
-                
-                // 2. Attempt to play Bismillah
-                try {
-                    await playBismillah();
-                } catch (e) {
-                    console.log("Audio blocked or failed, proceeding anyway.");
-                    playFallback();
-                }
-            });
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            document.documentElement.dir = t.dir;
+            document.getElementById('bismillah-text').innerText = t.bismillah;
+            document.getElementById('startBtn').innerText = t.start;
         }
 
-        function playBismillah() {
-            return new Promise((resolve, reject) => {
-                const audio = new Audio(CONFIG.bismillahAudio);
-                
-                audio.onended = () => {
-                    window.location.assign(CONFIG.redirectUrl);
-                    resolve();
-                };
-
-                audio.onerror = () => {
-                    console.error("Audio file error");
-                    playFallback();
-                    reject();
-                };
-
-                // Handle mobile auto-play restriction
-                audio.play().catch(err => {
-                    console.log("Auto-play prevented, using fallback");
-                    playFallback();
-                    reject(err);
-                });
-            });
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('tibbplay_lang', lang);
+            applyLanguage(lang);
         }
 
-        function playFallback() {
-            // Small delay to allow visual animation to feel smooth before redirect
+        function startExperience() {
+            const audio = document.getElementById('bismillahAudio');
+            const overlay = document.getElementById('overlay');
+            const gateContainer = document.getElementById('gate-container');
+            const startBtn = document.getElementById('startBtn');
+
+            startBtn.disabled = true;
+            startBtn.style.opacity = "0";
+
+            // ۱. پخش صدا
+            audio.play().catch(e => {
+                console.log("Audio error, proceeding...");
+                moveToGate();
+            });
+
+            // ۲. نمایش تدریجی درب (همزمان با شروع صدا)
+            gateContainer.style.opacity = "1";
+
+            // ۳. محو شدن لایه سیاه
+            overlay.style.opacity = "0";
             setTimeout(() => {
-                window.location.assign(CONFIG.redirectUrl);
-            }, 1500);
+                overlay.style.display = "none";
+            }, 3000);
+
+            // ۴. انتقال به درگاه پس از اتمام صدا
+            audio.onended = function() {
+                moveToGate();
+            };
+
+            // ایمنی
+            setTimeout(() => {
+                if (audio.paused) moveToGate();
+            }, 4500);
         }
 
-        // --- STATS & STORAGE ---
-        function initStats() {
-            const points = localStorage.getItem(CONFIG.storageKeys.points) || "0";
-            const games = localStorage.getItem(CONFIG.storageKeys.games) || "0";
-            
-            document.getElementById('pointsDisplay').textContent = points;
-            document.getElementById('gamesPlayed').textContent = games;
-        }
-
-        function updateStats(pointsToAdd = 0, gamePlayed = 0) {
-            let currentPoints = parseInt(localStorage.getItem(CONFIG.storageKeys.points) || "0");
-            let currentGames = parseInt(localStorage.getItem(CONFIG.storageKeys.games) || "0");
-
-            currentPoints += pointsToAdd;
-            currentGames += gamePlayed;
-
-            localStorage.setItem(CONFIG.storageKeys.points, currentPoints.toString());
-            localStorage.setItem(CONFIG.storageKeys.games, currentGames.toString());
-
-            document.getElementById('pointsDisplay').textContent = currentPoints;
-            document.getElementById('gamesPlayed').textContent = currentGames;
-        }
-
-        // --- CHEST LOGIC ---
-        function initChest() {
-            const chestBtn = document.getElementById('chestBtn');
-            const chestMsg = document.getElementById('chestMsg');
-            let lastClaim = localStorage.getItem('last_chest_claim') || 0;
-
-            chestBtn.addEventListener('click', () => {
-                const now = Date.now();
-                const oneHour = 60 * 60 * 1000;
-
-                if (now - lastClaim < oneHour) {
-                    showToast("باید کمی صبر کنید! (هر ساعت یکبار)");
-                    return;
-                }
-
-                updateStats(10, 0);
-                localStorage.setItem('last_chest_claim', now.toString());
-                showToast("تبریک! ۱۰ امتیاز دریافت کردید 🎉");
-                chestMsg.textContent = "امتیاز دریافت شد! دوباره یک ساعت دیگر.";
-            });
-        }
-
-        // --- FEEDBACK & STARS ---
-        function initStars() {
-            const stars = document.querySelectorAll('.star');
-            let selectedRating = 0;
-
-            stars.forEach(star => {
-                star.addEventListener('click', () => {
-                    selectedRating = parseInt(star.dataset.value);
-                    stars.forEach(s => {
-                        s.classList.toggle('active', parseInt(s.dataset.value) <= selectedRating);
-                    });
-                });
-            });
-
-            window.currentRating = () => selectedRating;
-        }
-
-        function submitFeedback() {
-            const text = document.getElementById('feedbackText').value;
-            const rating = window.currentRating();
-
-            if (rating === 0) {
-                showToast("لطفاً ابتدا امتیاز بدهید");
-                return;
-            }
-            if (!text.trim()) {
-                showToast("لطفاً نظر خود را بنویسید");
-                return;
-            }
-
-            const feedbackData = { rating, text, date: new Date().toISOString() };
-            localStorage.setItem(CONFIG.storageKeys.feedback, JSON.stringify(feedbackData));
-            
-            showToast("نظر شما با موفقیت ثبت شد ✨");
-            document.getElementById('feedbackText').value = '';
-            // Reset stars
-            document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
-        }
-
-        // --- UTILITIES ---
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.style.display = 'block';
-            setTimeout(() => { toast.style.display = 'none'; }, 3000);
-        }
-
-        function changeLanguage() {
-            const lang = document.getElementById('langSelect').value;
-            localStorage.setItem(CONFIG.storageKeys.lang, lang);
-            location.reload();
-        }
-
-        function initLanguage() {
-            const savedLang = localStorage.getItem(CONFIG.storageKeys.lang) || 'fa';
-            document.getElementById('langSelect').value = savedLang;
-            // In a production app, you would trigger translation functions here
+        function moveToGate() {
+            window.location.href = 'door.html';
         }
     </script>
 </body>
