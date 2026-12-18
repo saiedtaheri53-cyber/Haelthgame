@@ -29,7 +29,7 @@
             height: 100%;
             z-index: 1;
             opacity: 0;
-            transition: opacity 3s ease-in-out;
+            transition: opacity 1.5s ease-in-out;
             background-color: #000;
         }
 
@@ -42,7 +42,6 @@
             background-position: center;
         }
 
-        /* لایه نوری ملایم روی درب */
         #light-overlay {
             position: absolute;
             top: 0;
@@ -60,13 +59,13 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: #000;
+            background: #050505;
             z-index: 10;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: opacity 2s ease-in-out;
+            transition: opacity 1.5s ease-in-out;
         }
 
         .content-box {
@@ -75,13 +74,12 @@
             padding: 20px;
         }
 
+        /* بدون تاخیر و فوری ظاهر می‌شود */
         .bismillah {
             font-size: 2.8rem;
             color: var(--accent-color);
             margin-bottom: 30px;
-            opacity: 0;
             text-shadow: 0 0 25px var(--gold-glow);
-            animation: fadeInText 2.5s forwards;
         }
 
         .start-btn {
@@ -92,7 +90,7 @@
             border: 2px solid var(--accent-color);
             border-radius: 50px;
             cursor: pointer;
-            transition: all 0.4s ease;
+            transition: all 0.3s ease;
             font-family: 'Vazirmatn', sans-serif;
             letter-spacing: 1px;
             box-shadow: 0 0 15px rgba(197, 160, 89, 0.2);
@@ -128,11 +126,6 @@
             background: var(--accent-color);
             color: #000;
         }
-
-        @keyframes fadeInText {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
     </style>
 </head>
 <body>
@@ -143,7 +136,7 @@
         <div id="light-overlay"></div>
     </div>
 
-    <!-- لایه اولیه سیاه‌رنگ -->
+    <!-- لایه اولیه -->
     <div id="overlay">
         <div class="lang-selector" id="langSelector">
             <button class="lang-btn" onclick="changeLanguage('fa')">فارسی</button>
@@ -191,35 +184,29 @@
             const startBtn = document.getElementById('startBtn');
 
             startBtn.disabled = true;
-            startBtn.style.opacity = "0";
 
-            // ۱. نمایش تصویر درب باستانی در پس‌زمینه
+            // ۱. نمایان شدن آنی تصویر درب
             gateContainer.style.opacity = "1";
-
-            // ۲. محو کردن لایه سیاه اولیه
             overlay.style.opacity = "0";
+
             setTimeout(() => {
                 overlay.style.display = "none";
-            }, 2000);
+            }, 1000);
 
-            // ۳. پخش فایل صوتی
+            // ۲. پخش فایل صوتی
             audio.play().catch(error => {
-                console.log("Audio autoplay restricted or missing:", error);
+                console.log("Audio play error:", error);
             });
 
-            // ۴. انتقال به صفحه درگاه (door.html) پس از پایان صوت یا حداکثر ۴ ثانیه
-            let redirected = false;
+            // ۳. انتقال سریع‌تر به صفحه درگاه (door.html)
             function goToDoor() {
-                if (!redirected) {
-                    redirected = true;
-                    window.location.href = 'door.html';
-                }
+                window.location.href = 'door.html';
             }
 
             audio.onended = goToDoor;
             
-            // زمان‌سنج پشتیبان (اگر فایل صوتی کمی طولانی بود یا پخش نشد، سر موقع منتقل شود)
-            setTimeout(goToDoor, 4500);
+            // زمان‌سنج کوتاه برای جلوگیری از ماندن در صفحه
+            setTimeout(goToDoor, 3000);
         }
     </script>
 </body>
