@@ -9,64 +9,98 @@
         :root { --accent-color: #c5a059; --gold-glow: rgba(197, 160, 89, 0.5); }
         body, html { margin: 0; padding: 0; height: 100%; background-color: #000; font-family: 'Vazirmatn', sans-serif; overflow: hidden; }
 
-        /* پس‌زمینه درب - با اولویت بالا */
-        #gate-container {
+        /* لایه پس‌زمینه: تصویر درب */
+        #background-layer {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-        }
-        #gate-image {
-            width: 100%; height: 100%;
-            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.8) 90%), 
+            z-index: 1; /* لایه اول */
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.7) 90%), 
                         url('https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=2000&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
-        }
-        #light-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle, rgba(197,160,89,0.15) 0%, rgba(0,0,0,0.85) 100%);
-            pointer-events: none;
+            opacity: 0; /* در ابتدا مخفی است */
+            transition: opacity 2s ease-in-out;
         }
 
-        /* لایه سیاه اولیه */
-        #overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #000; z-index: 10;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 1s ease-in-out;
+        /* لایه محافظ (پرده سیاه) */
+        #black-curtain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 5; /* لایه بالاتر از درب */
+            transition: opacity 1.5s ease-in-out;
         }
 
-        .content-box { text-align: center; z-index: 20; }
-        .bismillah { font-size: 2.8rem; color: var(--accent-color); margin-bottom: 30px; text-shadow: 0 0 25px var(--gold-glow); }
+        /* محتوای متنی (بسم الله و دکمه) */
+        #ui-layer {
+            position: relative;
+            z-index: 10; /* لایه بالاتر از همه */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .bismillah {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px var(--gold-glow);
+        }
+
         .start-btn {
-            padding: 15px 50px; font-size: 1.3rem; background: transparent; color: var(--accent-color);
-            border: 2px solid var(--accent-color); border-radius: 50px; cursor: pointer;
-            transition: all 0.3s ease; font-family: 'Vazirmatn', sans-serif;
+            padding: 15px 50px;
+            font-size: 1.4rem;
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: 0.3s;
         }
-        .start-btn:hover { background: var(--accent-color); color: #000; box-shadow: 0 0 35px var(--accent-color); }
 
-        .lang-selector { position: absolute; top: 30px; right: 30px; z-index: 30; }
+        .start-btn:hover {
+            background: var(--accent-color);
+            color: #000;
+            box-shadow: 0 0 30px var(--accent-color);
+        }
+
+        .lang-selector {
+            position: absolute;
+            top: 30px; right: 30px;
+            z-index: 20;
+        }
+
         .lang-btn {
-            background: rgba(197, 160, 89, 0.1); border: 1px solid var(--accent-color);
-            color: var(--accent-color); padding: 6px 14px; margin-left: 8px; cursor: pointer; border-radius: 5px;
+            background: rgba(197, 160, 89, 0.1);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 6px 14px;
+            margin-left: 8px;
+            cursor: pointer;
+            border-radius: 5px;
         }
     </style>
 </head>
 <body>
 
-    <div id="gate-container">
-        <div id="gate-image"></div>
-        <div id="light-overlay"></div>
-    </div>
+    <!-- لایه ۱: تصویر درب -->
+    <div id="background-layer"></div>
 
-    <div id="overlay">
+    <!-- لایه ۲: پرده سیاه که باید کنار برود -->
+    <div id="black-curtain"></div>
+
+    <!-- لایه ۳: رابط کاربری (متن‌ها و دکمه) -->
+    <div id="ui-layer">
         <div class="lang-selector" id="langSelector">
             <button class="lang-btn" onclick="changeLanguage('fa')">فارسی</button>
             <button class="lang-btn" onclick="changeLanguage('en')">English</button>
             <button class="lang-btn" onclick="changeLanguage('ar')">العربية</button>
         </div>
+
         <div class="content-box">
             <div class="bismillah" id="bismillah-text">بسم الله الرحمن الرحیم</div>
             <button class="start-btn" id="startBtn" onclick="startExperience()">شروع سفر</button>
@@ -74,7 +108,7 @@
     </div>
 
     <audio id="bismillahAudio" preload="auto">
-        <source src="بسم الله الرحمن الرحیم.m4a?v=2" type="audio/mp4">
+        <source src="بسم الله الرحمن الرحیم.m4a?v=3" type="audio/mp4">
     </audio>
 
     <script>
@@ -103,32 +137,35 @@
 
         function startExperience() {
             const audio = document.getElementById('bismillahAudio');
-            const overlay = document.getElementById('overlay');
-            const gateContainer = document.getElementById('gate-container');
+            const curtain = document.getElementById('black-curtain');
+            const bg = document.getElementById('background-layer');
+            const ui = document.getElementById('ui-layer');
             const startBtn = document.getElementById('startBtn');
 
-            // ۱. تغییر وضعیت بصری بلافاصله
-            startBtn.style.display = 'none';
-            gateContainer.style.opacity = "1"; // نمایش فوری درب
-            overlay.style.opacity = "0";    // محو شدن فوری لایه سیاه
+            // ۱. غیرفعال کردن دکمه برای جلوگیری از کلیک مجدد
+            startBtn.disabled = true;
+            startBtn.style.opacity = "0";
 
-            // ۲. پخش صدا
-            audio.play().then(() => {
-                console.log("Audio playing...");
-            }).catch(e => console.error("Audio error:", e));
+            // ۲. نمایش فوری تصویر درب و محو کردن پرده سیاه
+            bg.style.opacity = "1";
+            curtain.style.opacity = "0";
 
-            // ۳. انتقال به درگاه
-            // منتظر می‌مانیم تا صدا تمام شود یا حداکثر ۳ ثانیه بگذرد (برای سرعت بیشتر)
-            let redirected = false;
+            // ۳. پخش صدا
+            audio.play().catch(e => console.log("Audio play error:", e));
+
+            // ۴. محو کردن تدریجی متن‌ها و دکمه‌ها
+            setTimeout(() => {
+                ui.style.transition = "opacity 1s";
+                ui.style.opacity = "0";
+            }, 500);
+
+            // ۵. انتقال به درگاه بعد از اتمام صدا (یا حداکثر ۳.۵ ثانیه)
             function goToDoor() {
-                if (!redirected) {
-                    redirected = true;
-                    window.location.href = 'door.html';
-                }
+                window.location.href = 'door.html';
             }
 
             audio.onended = goToDoor;
-            setTimeout(goToDoor, 3200); // زمان طلایی برای انتقال
+            setTimeout(goToDoor, 3500); 
         }
     </script>
 </body>
