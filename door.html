@@ -27,115 +27,105 @@
         }
 
         header {
-            padding: 20px;
+            padding: 15px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(0,0,0,0.8);
-            border-bottom: 1px solid var(--primary-gold);
+            background: rgba(0,0,0,0.9);
+            border-bottom: 2px solid var(--primary-gold);
             position: sticky; top: 0; z-index: 100;
             backdrop-filter: blur(10px);
         }
 
-        .logo { font-size: 1.3rem; font-weight: bold; color: var(--primary-gold); }
-        .stats-container { display: flex; gap: 15px; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: bold; color: var(--primary-gold); }
 
-        /* Display-only Chest/Points UI with i18n support */
+        .stats-container { display: flex; align-items: center; }
+
+        /* The Fixed Chest UI with i18n support */
         .points-display {
             background: linear-gradient(145deg, var(--primary-gold), var(--accent-gold));
             color: #000;
-            padding: 8px 18px;
-            border-radius: 25px;
-            font-weight: bold;
-            display: flex; align-items: center; gap: 8px;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 800;
+            display: flex; 
+            align-items: center; 
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
         }
 
         .section-title {
-            padding: 20px;
+            padding: 25px 20px 10px;
             text-align: center;
             color: var(--primary-gold);
             font-size: 1.3rem;
-            border-bottom: 1px solid #333;
-            margin: 20px 0 10px;
+            font-weight: bold;
         }
 
-        /* Grid System */
+        .search-box { padding: 20px; text-align: center; }
+        .search-input {
+            width: 85%; max-width: 450px; padding: 12px 20px;
+            border-radius: 30px; border: 1px solid var(--primary-gold);
+            background: rgba(255,255,255,0.05); color: inherit; outline: none;
+        }
+
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 20px;
-            padding: 20px;
+            gap: 20px; padding: 20px;
         }
 
-        /* Game Card */
+        /* Game Card Style */
         .game-card {
             background: var(--card-bg);
             border: 1px solid #333;
-            border-radius: 12px;
+            border-radius: 15px;
             aspect-ratio: 3/4;
             display: flex; flex-direction: column;
             align-items: center; justify-content: center;
             cursor: pointer; transition: 0.3s;
             text-align: center; padding: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
         }
-        .game-card:hover { transform: translateY(-5px); border-color: var(--primary-gold); box-shadow: 0 6px 15px rgba(212,175,55,0.2); }
-        .game-card i { font-size: 2rem; margin-bottom: 10px; color: var(--primary-gold); }
-        .game-card span { font-size: 0.9rem; font-weight: bold; }
+        .game-card:hover { transform: scale(1.05); border-color: var(--primary-gold); }
+        .game-card .icon { font-size: 2.2rem; margin-bottom: 10px; }
+        .game-card .title { font-size: 0.95rem; font-weight: bold; }
 
-        /* Reward/Book Card */
+        /* Rewards / Knowledge Vault */
         .reward-card {
-            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
-            border: 1px solid var(--primary-gold);
-            border-radius: 12px;
-            padding: 15px;
-            text-align: center;
-            position: relative;
-            display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            background: var(--card-bg);
+            border: 1.5px solid var(--primary-gold);
+            border-radius: 15px; padding: 15px;
+            text-align: center; position: relative;
         }
-        .reward-card.locked { opacity: 0.8; border-color: #555; }
-        .reward-card .price-tag {
-            font-size: 0.8rem; color: var(--primary-gold); margin: 10px 0;
-        }
+        .reward-card.locked { opacity: 0.7; border-color: #444; }
+        .reward-card .price-tag { color: var(--primary-gold); font-weight: bold; margin: 10px 0; }
         .btn-download {
-            margin-top: 10px; padding: 6px 15px;
-            background: var(--primary-gold); border: none;
-            border-radius: 5px; cursor: pointer; font-weight: bold; color: #000;
-            text-decoration: none; display: inline-block; transition: 0.2s;
+            display: inline-block; padding: 8px 18px;
+            background: var(--primary-gold); color: #000;
+            border-radius: 8px; text-decoration: none; font-weight: bold;
+            font-size: 0.85rem; transition: 0.2s;
         }
-        .btn-download:hover { opacity: 0.9; transform: scale(1.05); }
-        .btn-download.disabled { background: #555; color: #888; cursor: not-allowed; pointer-events: none; }
+        .btn-download.disabled { background: #444; color: #888; pointer-events: none; }
 
-        .search-box { padding: 20px; text-align: center; }
-        .search-input {
-            width: 80%; max-width: 400px; padding: 12px;
-            border-radius: 25px; border: 1px solid var(--primary-gold);
-            background: transparent; color: inherit; outline: none;
-        }
-
-        .controls { position: fixed; bottom: 20px; left: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 101; }
+        /* Controls & Modal */
+        .controls { position: fixed; bottom: 20px; left: 20px; display: flex; flex-direction: column; gap: 12px; }
         .btn-circle {
-            width: 50px; height: 50px; border-radius: 50%; border: none;
+            width: 48px; height: 48px; border-radius: 50%; border: none;
             background: var(--primary-gold); cursor: pointer; font-size: 1.2rem;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
         }
-        .btn-circle:hover { transform: scale(1.1); }
 
-        /* Settings Modal */
         #settingsModal {
             display: none; position: fixed; top: 50%; left: 50%;
             transform: translate(-50%,-50%); background: var(--card-bg);
-            padding: 30px; border: 1px solid var(--primary-gold);
-            z-index: 1000; border-radius: 15px; text-align: center; width: 300px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            padding: 25px; border: 1px solid var(--primary-gold);
+            z-index: 1000; border-radius: 15px; text-align: center; min-width: 280px;
         }
-        #settingsModal select { padding: 8px; width: 100%; border-radius: 5px; background: #222; color: #fff; border: 1px solid var(--primary-gold); outline: none; }
+        #settingsModal select { width: 100%; padding: 10px; border-radius: 5px; background: #222; color: #fff; margin-bottom: 15px; }
 
-        footer { text-align: center; padding: 40px; font-size: 0.8rem; opacity: 0.7; border-top: 1px solid #222; margin-top: 40px;}
+        footer { text-align: center; padding: 40px 20px; opacity: 0.6; font-size: 0.85rem; border-top: 1px solid #222; margin-top: 50px; }
         footer a { color: var(--primary-gold); text-decoration: none; margin: 0 10px; }
+
     </style>
 </head>
 <body>
@@ -143,8 +133,7 @@
 <header>
     <div class="logo" id="logoText">طب پلی</div>
     <div class="stats-container">
-        <!-- Display-only Chest UI with full i18n support -->
-        <div class="points-display" id="chestContainer">
+        <div class="points-display">
             <span id="chestIcon">🎁</span>
             <span id="chestLabel">امتیاز:</span>
             <span id="tibbplay_points">0</span>
@@ -153,25 +142,20 @@
 </header>
 
 <div class="search-box">
-    <input type="text" id="searchInput" class="search-input" placeholder="جستجو در بازی‌ها...">
+    <input type="text" id="searchInput" class="search-input" placeholder="جستجو...">
 </div>
 
-<div class="section-title" id="vaultTitle">📜 گنجینه دانش (پاداش‌های اساتید)</div>
-<div class="grid" id="rewardsGrid">
-    <!-- Rewards rendered via JS -->
-</div>
+<div class="section-title" id="vaultTitle">📜 گنجینه دانش (پاداش‌ها)</div>
+<div class="grid" id="rewardsGrid"></div>
 
-<div class="section-title" id="gamesTitle">🎮 بازی‌های طب و سلامتی (۱ تا ۱۰۰)</div>
-<div class="grid" id="gameGrid">
-    <!-- 100 Games rendered via JS -->
-</div>
+<div class="section-title" id="gamesTitle">🎮 بازی‌ها</div>
+<div class="grid" id="gameGrid"></div>
 
 <div class="controls">
-    <button class="btn-circle" onclick="toggleSound()" title="Sound">🎵</button>
+    <button class="btn-circle" onclick="toggleSound()" title="Music">🎵</button>
     <button class="btn-circle" onclick="toggleSettings()" title="Settings">⚙️</button>
 </div>
 
-<!-- Settings Modal -->
 <div id="settingsModal">
     <h3 id="modalTitle">تنظیمات</h3>
     <select id="langSelect" onchange="changeLanguage(this.value)">
@@ -181,51 +165,38 @@
         <option value="hi">हिन्दी</option>
         <option value="zh">中文</option>
     </select>
-    <br><br>
-    <button class="btn-download" onclick="toggleDarkMode()" style="width:100%;">🌓 تغییر حالت تیره/روشن</button>
-    <br><br>
-    <button class="btn-download" onclick="toggleSettings()" style="width:100%; background:#444; color:#fff;">بستن</button>
+    <button class="btn-download" onclick="toggleDarkMode()" style="width:100%; margin-bottom:10px;">🌓 Mode</button>
+    <button class="btn-download" onclick="toggleSettings()" style="width:100%; background:#444; color:#fff;">Close</button>
 </div>
 
 <footer>
-    <div>© <span id="year"></span> Tibb Play Portal</div>
-    <div style="margin-top: 10px;">
+    <div>© <span id="year"></span> Tibb Play</div>
+    <div style="margin-top:10px;">
         <a href="https://eitaa.com/pazashke">Eitaa</a> | 
         <a href="mailto:saiedtaheri53@gmail.com">Email</a>
     </div>
 </footer>
 
-<!-- Audio Element for Master Kasaei's Ney -->
-<audio id="neyAudio" src="ney_music.mp3" loop preload="auto"></audio>
+<audio id="neyAudio" src="ney_music.mp3" loop></audio>
 
 <script>
+    // Translation Dictionary - EVERYTHING is here now
     const i18n = {
-        fa: { logo: "طب پلی", search: "جستجو در بازی‌ها...", points: "امتیاز:", chest: "🎁", vault: "📜 گنجینه دانش (پاداش‌های اساتید)", games: "🎮 بازی‌های طب و سلامتی", settings: "تنظیمات", downloadBtn: "📥 دریافت فایل", lockedBtn: "🔒 قفل است", dir: "rtl" },
-        ar: { logo: "طب بلي", search: "بحث في الألعاب...", points: "النقاط:", chest: "🎁", vault: "📜 خزانة المعرفة (مکافآت الأساتذة)", games: "🎮 ألعاب الطب والصحة", settings: "الإعدادات", downloadBtn: "📥 تحميل الملف", lockedBtn: "🔒 مقفل", dir: "rtl" },
-        en: { logo: "Tibb Play", search: "Search games...", points: "Points:", chest: "🎁", vault: "📜 Knowledge Vault (Rewards)", games: "🎮 Health & Tibb Games", settings: "Settings", downloadBtn: "📥 Get File", lockedBtn: "🔒 Locked", dir: "ltr" },
-        hi: { logo: "तिब्ब प्ले", search: "खेल खोजें...", points: "अंक:", chest: "🎁", vault: "📜 ज्ञान तिजोरी (पुरस्कार)", games: "🎮 स्वास्थ्य खेल", settings: "सेटिंग्स", downloadBtn: "📥 फ़ाइल प्राप्त करें", lockedBtn: "🔒 बंद है", dir: "ltr" },
-        zh: { logo: "传统医学游戏", search: "搜索游戏...", points: "分数:", chest: "🎁", vault: "📜 知识宝库（奖励）", games: "🎮 健康与传统医学游戏", settings: "设置", downloadBtn: "📥 获取文件", lockedBtn: "🔒 已锁定", dir: "ltr" }
+        fa: { logo: "طب پلی", search: "جستجو در بازی‌ها...", points: "امتیاز:", chest: "🎁", vault: "📜 گنجینه دانش (پاداش‌ها)", games: "🎮 بازی‌ها", settings: "تنظیمات", download: "📥 دریافت", locked: "🔒 قفل", dir: "rtl" },
+        ar: { logo: "طب بلي", search: "بحث في الألعاب...", points: "النقاط:", chest: "🎁", vault: "📜 خزانة المعرفة", games: "🎮 الألعاب", settings: "الإعدادات", download: "📥 تحميل", locked: "🔒 مغلق", dir: "rtl" },
+        en: { logo: "Tibb Play", search: "Search games...", points: "Points:", chest: "🎁", vault: "📜 Knowledge Vault", games: "🎮 Games", settings: "Settings", download: "📥 Get", locked: "🔒 Locked", dir: "ltr" },
+        hi: { logo: "तिब्ब प्ले", search: "खेल खोजें...", points: "अंक:", chest: "🎁", vault: "📜 ज्ञान", games: "🎮 खेल", settings: "सेटिंग्स", download: "📥 प्राप्त करें", locked: "🔒 बंद", dir: "ltr" },
+        zh: { logo: "传统医学游戏", search: "搜索...", points: "分数:", chest: "🎁", vault: "📜 知识宝库", games: "🎮 游戏", settings: "设置", download: "📥 获取", locked: "🔒 锁定", dir: "ltr" }
     };
 
-    const games = Array.from({ length: 100 }, (_, i) => ({
-        id: i + 1,
-        title: `Game ${i + 1}`,
-        icon: '🌿'
-    }));
-
-    // Rewards List (Bagher's PDF)
     const rewards = [
-        {
-            title: "مجربات باقر",
-            desc: "تجربیات یک عطار (PDF)",
-            price: 100, // امتیاز مورد نیاز
-            file: "مجربات باقر.pdf",
-            icon: "📖"
-        }
+        { title: "مجربات باقر", desc: "تجربیات یک عطار (PDF)", price: 100, file: "مجربات باقر.pdf", icon: "📖" }
     ];
 
-    let isSoundPlaying = false;
+    const games = Array.from({ length: 100 }, (_, i) => ({ id: i + 1, title: `Game ${i + 1}`, icon: '🌿' }));
+
     let currentLang = localStorage.getItem('pref_lang') || 'fa';
+    let isSoundPlaying = false;
 
     window.onload = () => {
         document.getElementById('year').textContent = new Date().getFullYear();
@@ -236,12 +207,37 @@
         document.getElementById('langSelect').value = currentLang;
     };
 
+    function loadPoints() {
+        const pts = localStorage.getItem('tibbplay_points') || "0";
+        document.getElementById('tibbplay_points').textContent = pts;
+    }
+
+    function applyLanguage(lang) {
+        const d = i18n[lang];
+        document.documentElement.dir = d.dir;
+        document.getElementById('logoText').textContent = d.logo;
+        document.getElementById('searchInput').placeholder = d.search;
+        document.getElementById('chestLabel').textContent = d.points;
+        document.getElementById('chestIcon').textContent = d.chest;
+        document.getElementById('vaultTitle').textContent = d.vault;
+        document.getElementById('gamesTitle').textContent = d.games;
+        document.getElementById('modalTitle').textContent = d.settings;
+        localStorage.setItem('pref_lang', lang);
+    }
+
+    function changeLanguage(lang) {
+        currentLang = lang;
+        applyLanguage(lang);
+        renderRewards(); // Triggers text update for reward buttons
+        renderGames(games); // Ensure game titles/UI align if needed
+    }
+
     function renderGames(list) {
         const grid = document.getElementById('gameGrid');
-        grid.innerHTML = list.map(game => `
-            <div class="game-card" onclick="location.href='game${game.id}.html'">
-                <i>${game.icon}</i>
-                <span>${game.title}</span>
+        grid.innerHTML = list.map(g => `
+            <div class="game-card" onclick="location.href='game${g.id}.html'">
+                <div class="icon">${g.icon}</div>
+                <div class="title">${g.title}</div>
             </div>
         `).join('');
     }
@@ -249,80 +245,45 @@
     function renderRewards() {
         const grid = document.getElementById('rewardsGrid');
         const userPoints = parseInt(localStorage.getItem('tibbplay_points') || "0");
-        const data = i18n[currentLang] || i18n['fa'];
+        const d = i18n[currentLang];
 
-        grid.innerHTML = rewards.map(item => {
-            const unlocked = userPoints >= item.price;
+        grid.innerHTML = rewards.map(r => {
+            const isUnlocked = userPoints >= r.price;
             return `
-                <div class="reward-card ${unlocked ? '' : 'locked'}">
-                    <div>
-                        <div style="font-size:2rem; margin-bottom:5px;">${item.icon}</div>
-                        <strong>${item.title}</strong>
-                        <div style="font-size:0.8rem; opacity:0.8; margin-top:5px;">${item.desc}</div>
-                    </div>
-                    <div>
-                        <div class="price-tag">💎 ${item.price} امتیاز</div>
-                        <a href="${item.file}" target="_blank" class="btn-download ${unlocked ? '' : 'disabled'}">
-                            ${unlocked ? data.downloadBtn : data.lockedBtn}
-                        </a>
-                    </div>
+                <div class="reward-card ${isUnlocked ? '' : 'locked'}">
+                    <div style="font-size:2rem;">${r.icon}</div>
+                    <strong>${r.title}</strong>
+                    <div style="font-size:0.8rem; opacity:0.7; margin:5px 0;">${r.desc}</div>
+                    <div class="price-tag">💎 ${r.price}</div>
+                    <a href="${r.file}" target="_blank" class="btn-download ${isUnlocked ? '' : 'disabled'}">
+                        ${isUnlocked ? d.download : d.locked}
+                    </a>
                 </div>
             `;
         }).join('');
     }
 
-    function loadPoints() {
-        const pts = localStorage.getItem('tibbplay_points') || "0";
-        document.getElementById('tibbplay_points').textContent = pts;
-    }
-
     function toggleSound() {
         const audio = document.getElementById('neyAudio');
-        if (isSoundPlaying) {
-            audio.pause();
-            isSoundPlaying = false;
-        } else {
-            audio.play().then(() => {
-                isSoundPlaying = true;
-            }).catch(e => console.log("Audio play error:", e));
-        }
+        if (isSoundPlaying) { audio.pause(); isSoundPlaying = false; }
+        else { audio.play().then(() => { isSoundPlaying = true; }).catch(e => console.log(e)); }
     }
 
     function toggleSettings() {
-        const modal = document.getElementById('settingsModal');
-        modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        const m = document.getElementById('settingsModal');
+        m.style.display = m.style.display === 'block' ? 'none' : 'block';
     }
 
     function toggleDarkMode() {
         document.body.classList.toggle('light-mode');
     }
 
-    function changeLanguage(lang) {
-        currentLang = lang;
-        applyLanguage(lang);
-        renderRewards(); // Re-render rewards to update button texts based on language
-    }
-
-    function applyLanguage(lang) {
-        const data = i18n[lang] || i18n['fa'];
-        document.documentElement.dir = data.dir;
-        document.documentElement.lang = lang;
-        document.getElementById('logoText').textContent = data.logo;
-        document.getElementById('searchInput').placeholder = data.search;
-        document.getElementById('chestLabel').textContent = data.points;
-        document.getElementById('chestIcon').textContent = data.chest;
-        document.getElementById('vaultTitle').textContent = data.vault;
-        document.getElementById('gamesTitle').textContent = data.games;
-        document.getElementById('modalTitle').textContent = data.settings;
-        localStorage.setItem('pref_lang', lang);
-    }
-
-    // Search functionality
     document.getElementById('searchInput').addEventListener('input', (e) => {
         const term = e.target.value.toLowerCase();
         const filtered = games.filter(g => g.title.toLowerCase().includes(term));
         renderGames(filtered);
     });
 </script>
+
 </body>
 </html>
