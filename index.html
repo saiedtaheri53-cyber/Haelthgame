@@ -15,31 +15,33 @@
             margin: 0; 
             padding: 0; 
             height: 100%; 
-            background-color: #000; 
+            background-color: #050505; 
             font-family: 'Vazirmatn', sans-serif; 
             overflow: hidden; 
         }
 
-        /* پس‌زمینه تصویر درب چوبی باشکوه شما */
-        #gate-background {
+        /* تصویر درب به عنوان لایه پس‌زمینه فیکس و تمام‌صفحه */
+        .gate-bg {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('photo_1797649332711.webp');
-            background-size: cover;
-            background-position: center;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             z-index: 1;
+            filter: brightness(0.85);
         }
 
-        /* لایه تیره کننده ملایم روی تصویر برای خوانایی بهتر متن‌ها */
+        /* لایه تاریک‌کننده ملایم روی تصویر برای خوانایی متن‌ها */
         #dark-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(0, 0, 0, 0.5);
             z-index: 2;
             pointer-events: none;
         }
 
-        /* کانتینر محتوا */
+        /* کانتینر اصلی محتوا (بالا: زبان، وسط: بسم‌الله، پایین: کوبه) */
         .portal-container {
             position: relative;
             z-index: 10;
@@ -48,27 +50,28 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 40px 20px;
+            padding: 30px 20px;
             box-sizing: border-box;
-            transition: all 1.5s ease;
+            transition: opacity 1s ease, transform 1s ease;
         }
 
-        /* منوی انتخاب زبان */
+        /* ۱. بالای صفحه: منوی زبان */
         .lang-controls {
             display: flex;
             gap: 8px;
-            background: rgba(0, 0, 0, 0.65);
+            background: rgba(0, 0, 0, 0.7);
             padding: 6px 14px;
             border-radius: 20px;
             border: 1px solid rgba(223, 178, 94, 0.4);
             backdrop-filter: blur(5px);
+            margin-top: 10px;
         }
 
         .lang-controls button {
             background: transparent;
             border: 1px solid var(--gold);
             color: var(--gold);
-            padding: 4px 12px;
+            padding: 4px 14px;
             cursor: pointer;
             border-radius: 12px;
             font-size: 0.85rem;
@@ -81,24 +84,27 @@
             color: #000;
         }
 
-        /* بخش میانی (بسم الله و کوبه) */
+        /* ۲. وسط صفحه: متن بسم الله الرحمن الرحیم */
         .center-content {
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin-top: auto;
-            margin-bottom: auto;
         }
 
         .bismillah-text {
             font-size: 2.8rem;
             color: var(--gold);
             text-shadow: 0 0 20px var(--gold-glow), 0 0 10px rgba(0,0,0,0.9);
-            margin-bottom: 35px;
             font-weight: 700;
             letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        /* ۳. پایین صفحه: دکمه کوبه بزن */
+        .bottom-action {
+            margin-bottom: 30px;
         }
 
         .action-btn {
@@ -121,35 +127,39 @@
             box-shadow: 0 0 30px var(--gold);
             transform: scale(1.06);
         }
-
-        .footer-space { height: 30px; }
     </style>
 </head>
 <body>
 
-    <!-- تصویر درب به عنوان پس‌زمینه -->
-    <div id="gate-background"></div>
+    <!-- تصویر درب به عنوان تگ استاندارد (بدون خطای لودینگ) -->
+    <img src="photo_1797649332711.webp" class="gate-bg" alt="دروازه حکمت">
     <div id="dark-overlay"></div>
 
     <div class="portal-container" id="portalContainer">
-        <!-- منوی زبان -->
+        
+        <!-- بالای صفحه: ۳ زبان -->
         <div class="lang-controls">
             <button id="btn-fa" onclick="setLang('fa')">فارسی</button>
             <button id="btn-en" onclick="setLang('en')">EN</button>
             <button id="btn-ar" onclick="setLang('ar')">عربی</button>
         </div>
 
-        <!-- بخش مرکزی -->
+        <!-- وسط صفحه: بسم الله الرحمن الرحیم -->
         <div class="center-content">
             <div class="bismillah-text" id="txt-bismillah">بسم الله الرحمن الرحیم</div>
+        </div>
+
+        <!-- پایین صفحه: کوبه بزن -->
+        <div class="bottom-action">
             <button class="action-btn" id="btn-start" onclick="enterPortal()">کوبه بزن</button>
         </div>
 
-        <div class="footer-space"></div>
     </div>
 
+    <!-- فایل صوتی (پشتیبانی از نام فایل با فاصله و نام جایگزین) -->
     <audio id="bismillahAudio" preload="auto">
         <source src="بسم الله الرحمن الرحیم.m4a" type="audio/mp4">
+        <source src="بسم‌الله الرحمن الرحیم.m4a" type="audio/mp4">
     </audio>
 
     <script>
@@ -177,19 +187,30 @@
         function enterPortal() {
             const audio = document.getElementById('bismillahAudio');
             const container = document.getElementById('portalContainer');
-            const btn = document.getElementById('btn-start');
             
-            btn.style.opacity = '0';
-            container.style.transform = 'scale(1.1)';
-            container.style.opacity = '0.1';
+            container.style.opacity = '0.3';
+            container.style.transform = 'scale(1.03)';
 
-            // ۱. پخش صوت مرشد و سپس انتقال به درگاه
+            // پخش صدا و هدایت سریع و مطمئن به door.html
+            let navigated = false;
+            
+            const goNext = () => {
+                if (!navigated) {
+                    navigated = true;
+                    window.location.href = 'door.html';
+                }
+            };
+
             audio.play().then(() => {
-                setTimeout(() => { window.location.href = 'door.html'; }, 3000);
+                // بعد از اتمام صوت یا حداکثر ۲.۵ ثانیه به صفحه بعد برو
+                setTimeout(goNext, 2500);
             }).catch(e => {
-                // اگر مرورگر مانع اتوپلی شد، سریعاً هدایت کن
-                window.location.href = 'door.html';
+                // اگر مرورگر اتوپلی را بست، بلافاصله منتقل شو
+                goNext();
             });
+
+            // تایمر امنیتی در صورت عدم پخش صوت
+            setTimeout(goNext, 3000);
         }
     </script>
 </body>
