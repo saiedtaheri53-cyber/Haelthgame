@@ -9,25 +9,29 @@
         :root { --gold: #dfb25e; --gold-glow: rgba(223, 178, 94, 0.7); }
         body, html { margin: 0; padding: 0; height: 100%; background: #000; font-family: 'Vazirmatn', sans-serif; overflow: hidden; }
 
-        /* لایه اصلی تصویر درب */
+        /* لایه اصلی تصویر درب بسته */
         .main-gate-container {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             z-index: 0;
-            background: radial-gradient(circle, #2c2315 0%, #000 100%); /* جایگزین در صورت نبود تصویر */
+            background: radial-gradient(circle, #2c2315 0%, #000 100%);
         }
+        
         .main-gate-container img {
-            width: 100%; height: 100%;
+            width: 100%; 
+            height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 1.5s ease;
         }
 
         /* لایه تیره برای خوانایی متن */
         .overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.45);
             z-index: 1;
+            transition: opacity 1.5s ease;
         }
 
         /* کانتینر رابط کاربری */
@@ -41,7 +45,7 @@
             justify-content: space-between;
             padding: 40px 20px;
             box-sizing: border-box;
-            transition: opacity 1.5s ease;
+            transition: opacity 1s ease;
         }
 
         /* منوی زبان */
@@ -72,7 +76,7 @@
             margin: 0;
         }
 
-        /* دکمه ورود */
+        /* دکمه ورود (کوبه) */
         .enter-btn {
             background: rgba(0, 0, 0, 0.8);
             color: var(--gold);
@@ -92,13 +96,24 @@
             box-shadow: 0 0 30px var(--gold);
         }
         .enter-btn:disabled { opacity: 0.5; cursor: default; }
+
+        /* افکت باز شدن و ورود به درگاه */
+        .opening .main-gate-container img {
+            transform: scale(1.2);
+        }
+        .opening .overlay {
+            opacity: 0;
+        }
+        .opening .ui-layer {
+            opacity: 0;
+        }
     </style>
 </head>
 <body>
 
     <div class="main-gate-container">
-        <!-- تصویر درب با نام دقیق از لیست شما -->
-        <img src="photo_1797649332711.webp" alt="Gate" onerror="this.style.display='none';">
+        <!-- نام فایل تصویر را می‌توانید gate-bg.webp بگذارید یا نام اصلی آن را بنویسید -->
+        <img src="gate-bg.webp" alt="Gate" onerror="this.src='image_gen_c6937a4f-e9a3-4a7a-b5aa-10824b06ae5c_0.webp';">
     </div>
     <div class="overlay"></div>
 
@@ -116,6 +131,7 @@
         <button class="enter-btn" id="start-btn" onclick="startJourney()">کوبه بزن</button>
     </div>
 
+    <!-- فایل صوتی مرشد -->
     <audio id="audio-mershid">
         <source src="بسم الله الرحمن الرحیم.m4a" type="audio/mp4">
         <source src="بسم‌الله الرحمن الرحیم.m4a" type="audio/mp4">
@@ -144,30 +160,34 @@
 
         function startJourney() {
             const audio = document.getElementById('audio-mershid');
-            const ui = document.getElementById('ui');
             const btn = document.getElementById('start-btn');
 
             btn.disabled = true;
-            ui.style.opacity = '0.4';
 
-            // ذخیره فلگ برای اجازه ورود به درگاه
+            // ذخیره فلگ برای اجازه ورود به door.html
             localStorage.setItem('tibb_entered_through_door', 'true');
 
+            // پخش صوت مرشد
             audio.play().catch(err => {
-                console.log("Audio failed, direct nav");
-                goToDoor();
+                console.log("Audio autoplay restricted, navigating directly...");
+                triggerOpenAndGo();
             });
 
-            // ۱. اگر صدا تمام شد
-            audio.onended = goToDoor;
+            // وقتی صوت کامل تمام شد
+            audio.onended = triggerOpenAndGo;
 
-            // ۲. تضمین انتقال بعد از ۱۲.۵ ثانیه (حتی اگر صدا گیر کند)
-            setTimeout(goToDoor, 12500);
+            // تایمر امنیتی (۱۲.۵ ثانیه) برای زمان صوت
+            setTimeout(triggerOpenAndGo, 12500);
         }
 
-        function goToDoor() {
-            // من از door.html استفاده کردم چون در لیست فایل‌های شما وجود دارد
-            window.location.assign('door.html');
+        function triggerOpenAndGo() {
+            // اعمال افکت باز شدن بصری روی صفحه
+            document.body.classList.add('opening');
+
+            // انتقال به door.html پس از انیمیشن
+            setTimeout(() => {
+                window.location.assign('door.html');
+            }, 1200);
         }
     </script>
 </body>
