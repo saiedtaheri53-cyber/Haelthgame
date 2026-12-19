@@ -8,19 +8,19 @@
     <style>
         :root { 
             --gold: #dfb25e; 
-            --gold-glow: rgba(223, 178, 94, 0.6);
+            --gold-glow: rgba(223, 178, 94, 0.7);
         }
         
         body, html { 
             margin: 0; 
             padding: 0; 
             height: 100%; 
-            background-color: #050505; 
+            background-color: #000; 
             font-family: 'Vazirmatn', sans-serif; 
             overflow: hidden; 
         }
 
-        /* تصویر درب به عنوان لایه پس‌زمینه فیکس و تمام‌صفحه */
+        /* ۱. تصویر درب چوبی باشکوه به عنوان پس‌زمینه کامل */
         .gate-bg {
             position: fixed;
             top: 0;
@@ -29,19 +29,19 @@
             height: 100%;
             object-fit: cover;
             z-index: 1;
-            filter: brightness(0.85);
+            filter: brightness(0.9);
         }
 
-        /* لایه تاریک‌کننده ملایم روی تصویر برای خوانایی متن‌ها */
+        /* ۲. لایه تاریک‌کننده ملایم برای خوانایی عالی متن‌ها */
         #dark-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.45);
             z-index: 2;
             pointer-events: none;
         }
 
-        /* کانتینر اصلی محتوا (بالا: زبان، وسط: بسم‌الله، پایین: کوبه) */
+        /* ۳. کانتینر اصلی رابط کاربری */
         .portal-container {
             position: relative;
             z-index: 10;
@@ -52,18 +52,18 @@
             justify-content: space-between;
             padding: 30px 20px;
             box-sizing: border-box;
-            transition: opacity 1s ease, transform 1s ease;
+            transition: opacity 1.5s ease, transform 1.5s ease;
         }
 
-        /* ۱. بالای صفحه: منوی زبان */
+        /* بالای صفحه: منوی زبان‌ها */
         .lang-controls {
             display: flex;
             gap: 8px;
-            background: rgba(0, 0, 0, 0.7);
-            padding: 6px 14px;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 6px 16px;
             border-radius: 20px;
-            border: 1px solid rgba(223, 178, 94, 0.4);
-            backdrop-filter: blur(5px);
+            border: 1px solid rgba(223, 178, 94, 0.5);
+            backdrop-filter: blur(8px);
             margin-top: 10px;
         }
 
@@ -71,10 +71,10 @@
             background: transparent;
             border: 1px solid var(--gold);
             color: var(--gold);
-            padding: 4px 14px;
+            padding: 5px 14px;
             cursor: pointer;
             border-radius: 12px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-family: 'Vazirmatn', sans-serif;
             transition: 0.3s;
         }
@@ -84,7 +84,7 @@
             color: #000;
         }
 
-        /* ۲. وسط صفحه: متن بسم الله الرحمن الرحیم */
+        /* وسط صفحه: متن بسم الله الرحمن الرحیم */
         .center-content {
             text-align: center;
             display: flex;
@@ -96,20 +96,20 @@
         .bismillah-text {
             font-size: 2.8rem;
             color: var(--gold);
-            text-shadow: 0 0 20px var(--gold-glow), 0 0 10px rgba(0,0,0,0.9);
+            text-shadow: 0 0 25px var(--gold-glow), 0 0 12px rgba(0,0,0,0.95);
             font-weight: 700;
             letter-spacing: 0.5px;
             margin: 0;
         }
 
-        /* ۳. پایین صفحه: دکمه کوبه بزن */
+        /* پایین صفحه: دکمه کوبه بزن */
         .bottom-action {
             margin-bottom: 30px;
         }
 
         .action-btn {
             padding: 14px 50px;
-            background: rgba(10, 8, 5, 0.85);
+            background: rgba(10, 8, 5, 0.9);
             color: var(--gold);
             border: 2px solid var(--gold);
             border-radius: 35px;
@@ -117,22 +117,22 @@
             cursor: pointer;
             transition: all 0.3s ease;
             font-family: 'Vazirmatn', sans-serif;
-            box-shadow: 0 0 20px rgba(0,0,0,0.8), 0 0 15px rgba(223, 178, 94, 0.3);
+            box-shadow: 0 0 25px rgba(0,0,0,0.8), 0 0 15px rgba(223, 178, 94, 0.4);
             backdrop-filter: blur(5px);
         }
 
         .action-btn:hover {
             background: var(--gold);
             color: #000;
-            box-shadow: 0 0 30px var(--gold);
+            box-shadow: 0 0 35px var(--gold);
             transform: scale(1.06);
         }
     </style>
 </head>
 <body>
 
-    <!-- تصویر درب به عنوان تگ استاندارد (بدون خطای لودینگ) -->
-    <img src="photo_1797649332711.webp" class="gate-bg" alt="دروازه حکمت">
+    <!-- تصویر درب باشکوه چوبی -->
+    <img src="photo_1797649332711.webp" class="gate-bg" alt="دروازه حکمت و طب">
     <div id="dark-overlay"></div>
 
     <div class="portal-container" id="portalContainer">
@@ -156,7 +156,7 @@
 
     </div>
 
-    <!-- فایل صوتی (پشتیبانی از نام فایل با فاصله و نام جایگزین) -->
+    <!-- فایل صوتی مرشد -->
     <audio id="bismillahAudio" preload="auto">
         <source src="بسم الله الرحمن الرحیم.m4a" type="audio/mp4">
         <source src="بسم‌الله الرحمن الرحیم.m4a" type="audio/mp4">
@@ -187,30 +187,37 @@
         function enterPortal() {
             const audio = document.getElementById('bismillahAudio');
             const container = document.getElementById('portalContainer');
+            const btn = document.getElementById('btn-start');
             
-            container.style.opacity = '0.3';
-            container.style.transform = 'scale(1.03)';
+            btn.disabled = true;
+            container.style.opacity = '0.4';
+            container.style.transform = 'scale(1.02)';
 
-            // پخش صدا و هدایت سریع و مطمئن به door.html
+            // ثبت فلگ ورود موفق برای درگاه (door.html)
+            localStorage.setItem('tibb_entered_through_door', 'true');
+
             let navigated = false;
-            
-            const goNext = () => {
+            const goToDoor = () => {
                 if (!navigated) {
                     navigated = true;
                     window.location.href = 'door.html';
                 }
             };
 
+            // وقتی صوت تمام شد، به درگاه برو
+            audio.onended = goToDoor;
+
+            // تلاش برای پخش صوت با فرصت کامل ۵ ثانیه‌ای
             audio.play().then(() => {
-                // بعد از اتمام صوت یا حداکثر ۲.۵ ثانیه به صفحه بعد برو
-                setTimeout(goNext, 2500);
+                // اگر صوت طولانی‌تر بود، حداکثر پس از ۵.۵ ثانیه به صفحه بعد منتقل شو
+                setTimeout(goToDoor, 5500);
             }).catch(e => {
-                // اگر مرورگر اتوپلی را بست، بلافاصله منتقل شو
-                goNext();
+                // اگر مرورگر اتوپلی را مسدود کرد، سریعاً منتقل شو
+                goToDoor();
             });
 
-            // تایمر امنیتی در صورت عدم پخش صوت
-            setTimeout(goNext, 3000);
+            // تایمر پشتیبان مطمئن
+            setTimeout(goToDoor, 6000);
         }
     </script>
 </body>
