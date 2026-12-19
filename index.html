@@ -9,15 +9,16 @@
         :root { --gold: #dfb25e; --gold-glow: rgba(223, 178, 94, 0.7); }
         body, html { margin: 0; padding: 0; height: 100%; background: #000; font-family: 'Vazirmatn', sans-serif; overflow: hidden; }
 
-        /* لایه اصلی تصویر درب که تمام صفحه را می‌پوشاند */
+        /* لایه اصلی تصویر درب */
         .main-gate-container {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             z-index: 0;
+            background: radial-gradient(circle, #2c2315 0%, #000 100%); /* جایگزین در صورت نبود تصویر */
         }
         .main-gate-container img {
             width: 100%; height: 100%;
-            object-fit: cover; /* تضمین پوشش کامل تصویر */
+            object-fit: cover;
             display: block;
         }
 
@@ -25,7 +26,7 @@
         .overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.5);
             z-index: 1;
         }
 
@@ -82,6 +83,7 @@
             cursor: pointer;
             transition: 0.4s;
             box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
         }
         .enter-btn:hover {
             background: var(--gold);
@@ -95,8 +97,8 @@
 <body>
 
     <div class="main-gate-container">
-        <!-- تصویر درب شما -->
-        <img src="photo_1797649332711.webp" alt="Gate">
+        <!-- تصویر درب با نام دقیق از لیست شما -->
+        <img src="photo_1797649332711.webp" alt="Gate" onerror="this.style.display='none';">
     </div>
     <div class="overlay"></div>
 
@@ -137,7 +139,6 @@
             localStorage.setItem('tibbplay_lang', lang);
         }
 
-        // تنظیم زبان اولیه
         const currentLang = localStorage.getItem('tibbplay_lang') || 'fa';
         changeLang(currentLang);
 
@@ -149,24 +150,24 @@
             btn.disabled = true;
             ui.style.opacity = '0.4';
 
-            // بسیار مهم: ذخیره فلگ برای جلوگیری از بازگشت خودکار توسط درگاه
+            // ذخیره فلگ برای اجازه ورود به درگاه
             localStorage.setItem('tibb_entered_through_door', 'true');
 
             audio.play().catch(err => {
-                console.log("Autoplay prevented, navigating...");
+                console.log("Audio failed, direct nav");
                 goToDoor();
             });
 
-            // ۱. اگر صدا تمام شد، برو به درگاه
+            // ۱. اگر صدا تمام شد
             audio.onended = goToDoor;
 
-            // ۲. اگر صدا خیلی طولانی شد، باز هم حتماً بعد از ۱۲ ثانیه برو (بسیار امن)
+            // ۲. تضمین انتقال بعد از ۱۲.۵ ثانیه (حتی اگر صدا گیر کند)
             setTimeout(goToDoor, 12500);
         }
 
         function goToDoor() {
-            // انتقال به فایل اصلی درگاه (door-(3).html برای اطمینان از آخرین نسخه)
-            window.location.assign('door-(3).html');
+            // من از door.html استفاده کردم چون در لیست فایل‌های شما وجود دارد
+            window.location.assign('door.html');
         }
     </script>
 </body>
