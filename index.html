@@ -6,10 +6,10 @@
     <title>Tibb Play | دروازه حکمت و طب</title>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root { --gold: #dfb25e; --gold-glow: rgba(223, 178, 94, 0.6); }
+        :root { --gold: #dfb25e; --gold-glow: rgba(223, 178, 94, 0.5); }
         body, html { margin: 0; padding: 0; height: 100%; background: #000; font-family: 'Vazirmatn', sans-serif; overflow: hidden; }
 
-        /* پس‌زمینه اصلی: تصویر درب که تمام صفحه را می‌پوشاند */
+        /* پس‌زمینه اصلی */
         .main-gate-container {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -19,21 +19,21 @@
         .main-gate-container img {
             width: 100%; 
             height: 100%;
-            object-fit: cover; /* این باعث می‌شود تصویر تمام صفحه را پر کند بدون تغییر نسبت */
+            object-fit: cover;
             display: block;
             transition: transform 2s ease;
         }
 
-        /* لایه تیره برای ایجاد عمق و خوانایی */
+        /* لایه تیره برای عمق */
         .overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%);
+            background: radial-gradient(circle, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
             z-index: 1;
             transition: opacity 1.5s ease;
         }
 
-        /* کانتینر اصلی برای قرار دادن همه چیز در مرکز */
+        /* لایه رابط کاربری */
         .ui-layer {
             position: relative;
             z-index: 10;
@@ -41,20 +41,20 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center; /* همه چیز را در مرکز عمودی می‌آورد */
+            justify-content: center;
             padding: 20px;
             box-sizing: border-box;
             transition: opacity 1s ease;
         }
 
-        /* استایل زبان در گوشه بالا */
+        /* انتخاب زبان در بالا */
         .lang-selector {
             position: absolute;
-            top: 30px;
-            background: rgba(0, 0, 0, 0.6);
+            top: 20px;
+            background: rgba(0, 0, 0, 0.5);
             padding: 5px 15px;
             border-radius: 20px;
-            border: 1px solid var(--gold);
+            border: 1px solid rgba(223, 178, 94, 0.3);
             backdrop-filter: blur(5px);
         }
         .lang-selector button {
@@ -63,31 +63,34 @@
             color: var(--gold);
             margin: 0 5px;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
         }
         .lang-selector button.active { font-weight: bold; text-decoration: underline; }
 
-        /* بخش مرکزی: بسم الله و دکمه */
+        /* بخش مرکزی */
         .center-content {
             text-align: center;
-            max-width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .bismillah {
-            font-size: clamp(2rem, 8vw, 3.5rem); /* اندازه ریسپانسیو: وابسته به عرض صفحه */
+            /* سایز فونت را کوچک‌تر و کنترل‌شده‌تر کردیم */
+            font-size: clamp(1.5rem, 5vw, 2.5rem); 
             color: var(--gold);
-            text-shadow: 0 0 20px var(--gold-glow);
-            margin-bottom: 40px;
-            line-height: 1.4;
+            text-shadow: 0 0 15px var(--gold-glow);
+            margin-bottom: 30px;
+            opacity: 0.9;
         }
 
         .enter-btn {
             background: rgba(0, 0, 0, 0.7);
             color: var(--gold);
             border: 2px solid var(--gold);
-            padding: 12px 50px;
+            padding: 10px 40px;
             border-radius: 30px;
-            font-size: clamp(1rem, 4vw, 1.3rem);
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
             cursor: pointer;
             transition: 0.4s;
             box-shadow: 0 0 15px rgba(0,0,0,0.5);
@@ -97,11 +100,15 @@
             background: var(--gold);
             color: #000;
             transform: scale(1.05);
-            box-shadow: 0 0 25px var(--gold);
         }
 
-        /* انیمیشن باز شدن درب */
-        .opening .main-gate-container img { transform: scale(1.15); }
+        /* پنهان کردن کامل عنصر صوتی برای حذف آیکون‌های مزاحم */
+        #audio-mershid {
+            display: none;
+        }
+
+        /* انیمیشن خروج */
+        .opening .main-gate-container img { transform: scale(1.1); }
         .opening .overlay { opacity: 0; }
         .opening .ui-layer { opacity: 0; }
 
@@ -110,7 +117,6 @@
 <body>
 
     <div class="main-gate-container">
-        <!-- استفاده از نام صحیح فایل شما -->
         <img src="gate-bg.webp" alt="Gate" onerror="this.src='image_gen_c6937a4f-e9a3-4a7a-b5aa-10824b06ae5c_0.webp';">
     </div>
     <div class="overlay"></div>
@@ -128,8 +134,10 @@
         </div>
     </div>
 
-    <audio id="audio-mershid">
+    <!-- صوت مرشد - با display:none پنهان شده است -->
+    <audio id="audio-mershid" preload="auto">
         <source src="بسم الله الرحمن الرحیم.m4a" type="audio/mp4">
+        <source src="بسم‌الله الرحمن الرحیم.m4a" type="audio/mp4">
     </audio>
 
     <script>
@@ -149,27 +157,43 @@
             localStorage.setItem('tibbplay_lang', lang);
         }
 
-        const currentLang = localStorage.getItem('tibbplay_lang') || 'fa';
-        changeLang(currentLang);
+        // مقداردهی اولیه زبان
+        const savedLang = localStorage.getItem('tibbplay_lang') || 'fa';
+        changeLang(savedLang);
 
         function startJourney() {
             const audio = document.getElementById('audio-mershid');
             const btn = document.getElementById('start-btn');
 
+            // غیرفعال کردن دکمه برای جلوگیری از کلیک چندباره
             btn.disabled = true;
+            btn.style.opacity = "0.5";
+
+            // ذخیره فلگ ورود
             localStorage.setItem('tibb_entered_through_door', 'true');
 
-            audio.play().catch(err => {
-                console.log("Audio autoplay blocked, navigating...");
+            // تلاش برای پخش صدا بلافاصله بعد از کلیک کاربر
+            audio.play().then(() => {
+                console.log("Audio playing successfully");
+                // اگر صدا پخش شد، منتظر پایان آن می‌مانیم
+                audio.onended = triggerOpenAndGo;
+            }).catch(err => {
+                console.error("Audio play failed:", err);
+                // اگر به هر دلیلی صدا پخش نشد، مستقیماً وارد می‌شود تا کاربر معطل نماند
                 triggerOpenAndGo();
             });
 
-            audio.onended = triggerOpenAndGo;
-            setTimeout(triggerOpenAndGo, 12500);
+            // یک تایمر رزرو (Safety Timeout) - اگر صدا به هر دلیلی طول کشید یا گیر کرد
+            // حدود 13 ثانیه بعد از کلیک، صفحه حتماً تغییر می‌کند
+            setTimeout(triggerOpenAndGo, 13500);
         }
 
         function triggerOpenAndGo() {
+            // بررسی اینکه آیا قبلاً عملیات شروع شده یا خیر (جلوگیری از اجرای دوبار)
+            if(document.body.classList.contains('opening')) return;
+
             document.body.classList.add('opening');
+
             setTimeout(() => {
                 window.location.assign('door.html');
             }, 1200);
