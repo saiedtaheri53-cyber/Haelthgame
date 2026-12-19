@@ -6,43 +6,31 @@
     <title>Tibb Play | دروازه حکمت و طب</title>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root { 
-            --gold: #dfb25e; 
-            --gold-glow: rgba(223, 178, 94, 0.7);
-        }
-        
-        body, html { 
-            margin: 0; 
-            padding: 0; 
-            height: 100%; 
-            background-color: #000; 
-            font-family: 'Vazirmatn', sans-serif; 
-            overflow: hidden; 
-        }
+        :root { --gold: #dfb25e; --gold-glow: rgba(223, 178, 94, 0.7); }
+        body, html { margin: 0; padding: 0; height: 100%; background: #000; font-family: 'Vazirmatn', sans-serif; overflow: hidden; }
 
-        /* ۱. تصویر درب چوبی باشکوه به عنوان پس‌زمینه فیکس و تضمین‌شده */
-        .gate-bg {
+        /* لایه اصلی تصویر درب که تمام صفحه را می‌پوشاند */
+        .main-gate-container {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            object-fit: cover;
+            top: 0; left: 0; width: 100%; height: 100%;
             z-index: 0;
+        }
+        .main-gate-container img {
+            width: 100%; height: 100%;
+            object-fit: cover; /* تضمین پوشش کامل تصویر */
             display: block;
         }
 
-        /* ۲. لایه تاریک‌کننده ملایم برای خوانایی بی‌نقص متن‌ها روی درب */
-        #dark-overlay {
+        /* لایه تیره برای خوانایی متن */
+        .overlay {
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.4);
             z-index: 1;
-            pointer-events: none;
         }
 
-        /* ۳. کانتینر اصلی رابط کاربری روی لایه بالایی */
-        .portal-container {
+        /* کانتینر رابط کاربری */
+        .ui-layer {
             position: relative;
             z-index: 10;
             height: 100%;
@@ -50,173 +38,135 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 30px 20px;
+            padding: 40px 20px;
             box-sizing: border-box;
-            transition: opacity 1.5s ease, transform 1.5s ease;
+            transition: opacity 1.5s ease;
         }
 
-        /* بالای صفحه: منوی زبان‌ها */
-        .lang-controls {
-            display: flex;
-            gap: 8px;
-            background: rgba(0, 0, 0, 0.75);
-            padding: 6px 16px;
-            border-radius: 20px;
-            border: 1px solid rgba(223, 178, 94, 0.5);
-            backdrop-filter: blur(8px);
-            margin-top: 10px;
-        }
-
-        .lang-controls button {
-            background: transparent;
+        /* منوی زبان */
+        .lang-selector {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 15px;
+            border-radius: 25px;
             border: 1px solid var(--gold);
+            backdrop-filter: blur(10px);
+        }
+        .lang-selector button {
+            background: transparent;
+            border: none;
             color: var(--gold);
-            padding: 5px 14px;
+            margin: 0 5px;
             cursor: pointer;
-            border-radius: 12px;
-            font-size: 0.9rem;
             font-family: 'Vazirmatn', sans-serif;
-            transition: 0.3s;
+            font-size: 0.9rem;
         }
+        .lang-selector button.active { text-decoration: underline; font-weight: bold; }
 
-        .lang-controls button:hover, .lang-controls button.active {
-            background: var(--gold);
-            color: #000;
-        }
-
-        /* وسط صفحه: متن بسم الله الرحمن الرحیم */
-        .center-content {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .bismillah-text {
-            font-size: 2.8rem;
+        /* متن بسم الله */
+        .center-content { text-align: center; }
+        .bismillah {
+            font-size: 3rem;
             color: var(--gold);
-            text-shadow: 0 0 25px var(--gold-glow), 0 0 12px rgba(0,0,0,0.95);
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            text-shadow: 0 0 30px var(--gold-glow);
             margin: 0;
         }
 
-        /* پایین صفحه: دکمه کوبه بزن */
-        .bottom-action {
-            margin-bottom: 30px;
-        }
-
-        .action-btn {
-            padding: 14px 50px;
-            background: rgba(10, 8, 5, 0.9);
+        /* دکمه ورود */
+        .enter-btn {
+            background: rgba(0, 0, 0, 0.8);
             color: var(--gold);
             border: 2px solid var(--gold);
-            border-radius: 35px;
-            font-size: 1.3rem;
+            padding: 15px 60px;
+            border-radius: 40px;
+            font-size: 1.4rem;
             cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'Vazirmatn', sans-serif;
-            box-shadow: 0 0 25px rgba(0,0,0,0.8), 0 0 15px rgba(223, 178, 94, 0.4);
-            backdrop-filter: blur(5px);
+            transition: 0.4s;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
         }
-
-        .action-btn:hover {
+        .enter-btn:hover {
             background: var(--gold);
             color: #000;
-            box-shadow: 0 0 35px var(--gold);
-            transform: scale(1.06);
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--gold);
         }
+        .enter-btn:disabled { opacity: 0.5; cursor: default; }
     </style>
 </head>
 <body>
 
-    <!-- تصویر درب باشکوه چوبی با تگ مستقیم و مسیر استاندارد -->
-    <img src="photo_1797649332711.webp" class="gate-bg" alt="دروازه حکمت و طب" onerror="this.style.display='none'; console.log('Gate image load failed');">
-    <div id="dark-overlay"></div>
+    <div class="main-gate-container">
+        <!-- تصویر درب شما -->
+        <img src="photo_1797649332711.webp" alt="Gate">
+    </div>
+    <div class="overlay"></div>
 
-    <div class="portal-container" id="portalContainer">
-        
-        <!-- بالای صفحه: ۳ زبان -->
-        <div class="lang-controls">
-            <button id="btn-fa" onclick="setLang('fa')">فارسی</button>
-            <button id="btn-en" onclick="setLang('en')">EN</button>
-            <button id="btn-ar" onclick="setLang('ar')">عربی</button>
+    <div class="ui-layer" id="ui">
+        <div class="lang-selector">
+            <button id="l-fa" onclick="changeLang('fa')">فارسی</button>
+            <button id="l-en" onclick="changeLang('en')">EN</button>
+            <button id="l-ar" onclick="changeLang('ar')">عربی</button>
         </div>
 
-        <!-- وسط صفحه: بسم الله الرحمن الرحیم -->
         <div class="center-content">
-            <div class="bismillah-text" id="txt-bismillah">بسم الله الرحمن الرحیم</div>
+            <h1 class="bismillah" id="bismillah-text">بسم الله الرحمن الرحیم</h1>
         </div>
 
-        <!-- پایین صفحه: کوبه بزن -->
-        <div class="bottom-action">
-            <button class="action-btn" id="btn-start" onclick="enterPortal()">کوبه بزن</button>
-        </div>
-
+        <button class="enter-btn" id="start-btn" onclick="startJourney()">کوبه بزن</button>
     </div>
 
-    <!-- فایل صوتی مرشد -->
-    <audio id="bismillahAudio" preload="auto">
+    <audio id="audio-mershid">
         <source src="بسم الله الرحمن الرحیم.m4a" type="audio/mp4">
         <source src="بسم‌الله الرحمن الرحیم.m4a" type="audio/mp4">
     </audio>
 
     <script>
-        const texts = {
+        const content = {
             fa: { b: "بسم الله الرحمن الرحیم", s: "کوبه بزن", dir: "rtl" },
             en: { b: "In the name of Allah", s: "Knock & Enter", dir: "ltr" },
             ar: { b: "بسم الله الرحمن الرحيم", s: "اضرب الباب", dir: "rtl" }
         };
 
-        function setLang(lang) {
-            const t = texts[lang];
+        function changeLang(lang) {
+            const t = content[lang];
             document.documentElement.dir = t.dir;
-            document.getElementById('txt-bismillah').innerText = t.b;
-            document.getElementById('btn-start').innerText = t.s;
+            document.getElementById('bismillah-text').innerText = t.b;
+            document.getElementById('start-btn').innerText = t.s;
             
-            document.querySelectorAll('.lang-controls button').forEach(b => b.classList.remove('active'));
-            document.getElementById('btn-' + lang).classList.add('active');
-
+            document.querySelectorAll('.lang-selector button').forEach(b => b.classList.remove('active'));
+            document.getElementById('l-' + lang).classList.add('active');
             localStorage.setItem('tibbplay_lang', lang);
         }
 
-        let savedLang = localStorage.getItem('tibbplay_lang') || 'fa';
-        setLang(savedLang);
+        // تنظیم زبان اولیه
+        const currentLang = localStorage.getItem('tibbplay_lang') || 'fa';
+        changeLang(currentLang);
 
-        function enterPortal() {
-            const audio = document.getElementById('bismillahAudio');
-            const container = document.getElementById('portalContainer');
-            const btn = document.getElementById('btn-start');
-            
+        function startJourney() {
+            const audio = document.getElementById('audio-mershid');
+            const ui = document.getElementById('ui');
+            const btn = document.getElementById('start-btn');
+
             btn.disabled = true;
-            container.style.opacity = '0.3';
-            container.style.transform = 'scale(1.02)';
+            ui.style.opacity = '0.4';
 
-            // ثبت فلگ ورود موفق برای درگاه (door.html)
+            // بسیار مهم: ذخیره فلگ برای جلوگیری از بازگشت خودکار توسط درگاه
             localStorage.setItem('tibb_entered_through_door', 'true');
 
-            let navigated = false;
-            const goToDoor = () => {
-                if (!navigated) {
-                    navigated = true;
-                    window.location.href = 'door.html';
-                }
-            };
-
-            // وقتی کلام مرشد تمام شد، بلافاصله وارد درگاه شو
-            audio.onended = goToDoor;
-
-            // تلاش برای پخش صوت با زمان‌بندی کافی ۸ ثانیه‌ای (برای صداهای طولانی‌تر)
-            audio.play().then(() => {
-                setTimeout(goToDoor, 8500);
-            }).catch(e => {
-                // اگر مرورگر اتوپلی را مسدود کرد، سریعاً منتقل شو
+            audio.play().catch(err => {
+                console.log("Autoplay prevented, navigating...");
                 goToDoor();
             });
 
-            // تایمر امنیتی پشتیبان
-            setTimeout(goToDoor, 9000);
+            // ۱. اگر صدا تمام شد، برو به درگاه
+            audio.onended = goToDoor;
+
+            // ۲. اگر صدا خیلی طولانی شد، باز هم حتماً بعد از ۱۲ ثانیه برو (بسیار امن)
+            setTimeout(goToDoor, 12500);
+        }
+
+        function goToDoor() {
+            // انتقال به فایل اصلی درگاه (door-(3).html برای اطمینان از آخرین نسخه)
+            window.location.assign('door-(3).html');
         }
     </script>
 </body>
