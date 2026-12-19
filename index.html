@@ -20,28 +20,28 @@
             overflow: hidden; 
         }
 
-        /* ۱. تصویر درب چوبی باشکوه به عنوان پس‌زمینه کامل */
+        /* ۱. تصویر درب چوبی باشکوه به عنوان پس‌زمینه فیکس و تضمین‌شده */
         .gate-bg {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             object-fit: cover;
-            z-index: 1;
-            filter: brightness(0.9);
+            z-index: 0;
+            display: block;
         }
 
-        /* ۲. لایه تاریک‌کننده ملایم برای خوانایی عالی متن‌ها */
+        /* ۲. لایه تاریک‌کننده ملایم برای خوانایی بی‌نقص متن‌ها روی درب */
         #dark-overlay {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.45);
-            z-index: 2;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
             pointer-events: none;
         }
 
-        /* ۳. کانتینر اصلی رابط کاربری */
+        /* ۳. کانتینر اصلی رابط کاربری روی لایه بالایی */
         .portal-container {
             position: relative;
             z-index: 10;
@@ -131,8 +131,8 @@
 </head>
 <body>
 
-    <!-- تصویر درب باشکوه چوبی -->
-    <img src="photo_1797649332711.webp" class="gate-bg" alt="دروازه حکمت و طب">
+    <!-- تصویر درب باشکوه چوبی با تگ مستقیم و مسیر استاندارد -->
+    <img src="photo_1797649332711.webp" class="gate-bg" alt="دروازه حکمت و طب" onerror="this.style.display='none'; console.log('Gate image load failed');">
     <div id="dark-overlay"></div>
 
     <div class="portal-container" id="portalContainer">
@@ -190,7 +190,7 @@
             const btn = document.getElementById('btn-start');
             
             btn.disabled = true;
-            container.style.opacity = '0.4';
+            container.style.opacity = '0.3';
             container.style.transform = 'scale(1.02)';
 
             // ثبت فلگ ورود موفق برای درگاه (door.html)
@@ -204,20 +204,19 @@
                 }
             };
 
-            // وقتی صوت تمام شد، به درگاه برو
+            // وقتی کلام مرشد تمام شد، بلافاصله وارد درگاه شو
             audio.onended = goToDoor;
 
-            // تلاش برای پخش صوت با فرصت کامل ۵ ثانیه‌ای
+            // تلاش برای پخش صوت با زمان‌بندی کافی ۸ ثانیه‌ای (برای صداهای طولانی‌تر)
             audio.play().then(() => {
-                // اگر صوت طولانی‌تر بود، حداکثر پس از ۵.۵ ثانیه به صفحه بعد منتقل شو
-                setTimeout(goToDoor, 5500);
+                setTimeout(goToDoor, 8500);
             }).catch(e => {
                 // اگر مرورگر اتوپلی را مسدود کرد، سریعاً منتقل شو
                 goToDoor();
             });
 
-            // تایمر پشتیبان مطمئن
-            setTimeout(goToDoor, 6000);
+            // تایمر امنیتی پشتیبان
+            setTimeout(goToDoor, 9000);
         }
     </script>
 </body>
