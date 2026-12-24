@@ -42,16 +42,24 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
+        .settings-panel select, .settings-panel button {
+            padding: 5px; border-radius: 5px; border: 1px solid var(--accent-color);
+            background: var(--card-bg); color: var(--text-color);
+        }
+
         #games-container {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 10px; margin-bottom: 30px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px; margin-bottom: 30px;
         }
 
         .btn-game {
             padding: 15px 10px; border: none; border-radius: 12px;
             background: var(--accent-color); color: white;
             font-size: 0.9rem; cursor: pointer; transition: transform 0.2s;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
         }
+
+        .btn-game:active { transform: scale(0.95); }
 
         #rewards-section {
             margin-top: 30px; padding: 20px; background: var(--card-bg);
@@ -76,9 +84,9 @@
         .control-btn { width: 50px; height: 50px; border-radius: 50%; border: none; background: var(--accent-color); color: white; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
     </style>
 </head>
-<body>
+<body id="body">
 
-    <audio id="bgMusic" loop><source src="ney_music.mp3" type="audio/mpeg"></audio>
+    <audio id="neyAudio" src="ney_music.mp3" loop></audio>
 
     <header>
         <div class="bismillah" id="txt-bismillah">بسم الله الرحمن الرحیم</div>
@@ -118,7 +126,7 @@
     <footer>
         <div class="contact-links">
             <span id="txt-contact">ارتباط با ما:</span>
-            <a href="https://eitaa.com/my.eitaa.com" id="link-eita">ایتا</a> | 
+            <a href="https://eitaa.com/joinchat/2436892440C8d43b3908a" id="link-eita">ایتا</a> | 
             <a href="mailto:saiedtaheri@example.com" id="link-email">ایمیل</a>
         </div>
         <p id="txt-copyright" style="margin-top:10px; opacity:0.6;">© طب پلی</p>
@@ -129,91 +137,10 @@
     </div>
 
     <script>
-        const TOTAL_GAMES = 100; 
+        const TOTAL_GAMES = 100;
         let currentLang = localStorage.getItem('tibbplay_lang') || 'fa';
-        let userPoints = parseInt(localStorage.getItem('tibbplay_points')) || 0;
+        let isSoundPlaying = false;
 
         const translations = {
-            fa: { bismillah: "بسم الله الرحمن الرحیم", welcome: "دروازه طب پلی", lang: "زبان:", theme: "رنگ:", font: "قلم:", rewards: "🎁 صندوقچه و جوایز", points: "امتیاز شما: ", contact: "ارتباط با ما:", copyright: "© طب پلی", eita: "ایتا", email: "ایمیل", start: "شروع بازی" },
-            en: { bismillah: "In the name of Allah", welcome: "Tibb Play Portal", lang: "Lang:", theme: "Color:", font: "Font:", rewards: "🎁 Treasure Chest", points: "Your Points: ", contact: "Contact Us:", copyright: "© Tibb Play", eita: "Eitaa", email: "Email", start: "Start" },
-            ar: { bismillah: "بسم الله الرحمن الرحیم", welcome: "بوابة طب پلی", lang: "اللغة:", theme: "اللون:", font: "الخط:", rewards: "🎁 صندوق الكنوز", points: "نقاطك: ", contact: "اتصل بنا:", copyright: "© طب پلی", eita: "إيتا", email: "البريد", start: "ابدأ" },
-            hi: { bismillah: "बिस्मिल्लाह", welcome: "तिब्ब प्ले पोर्टल", lang: "भाषा:", theme: "रंग:", font: "फ़ॉन्ट:", rewards: "🎁 खजाना", points: "आपके अंक: ", contact: "संपर्क करें:", copyright: "© तिब्ब प्ले", eita: "ईटा", email: "ईमेल", start: "शुरू करें" },
-            zh: { bismillah: "奉真主之名", welcome: "Tibb Play 门户", lang: "语言:", theme: "颜色:", font: "字体:", rewards: "🎁 宝箱", points: "您的分数: ", contact: "联系我们:", copyright: "© طب پلی", eita: "Eitaa", email: "电子邮件", start: "开始" }
-        };
-
-        const rewardsList = [
-            { id: 1, name_fa: 'مجربات باقر', name_en: 'Baqir Remedies', name_ar: 'مجربات باقر', name_hi: 'बाकिर उपचार', name_zh: '巴基尔治疗', file: '2_1152921504662734235.pdf', threshold: 50 },
-            { id: 2, name_fa: 'زالودرمانی', name_en: 'Zalo Treatment', name_ar: 'علاج زالو', name_hi: 'जोंक उपचार', name_zh: '水蛭治疗', file: 'zalo-darmani.pdf', threshold: 100 }
-        ];
-
-        function updateUI() {
-            const t = translations[currentLang];
-            document.getElementById('txt-bismillah').innerText = t.bismillah;
-            document.getElementById('welcome-title').innerText = t.welcome;
-            document.getElementById('lbl-lang').innerText = t.lang;
-            document.getElementById('lbl-theme').innerText = t.theme;
-            document.getElementById('lbl-font').innerText = t.font;
-            document.getElementById('txt-rewards-title').innerText = t.rewards;
-            document.getElementById('txt-points-label').childNodes[0].textContent = t.points;
-            document.getElementById('txt-contact').innerText = t.contact;
-            document.getElementById('txt-copyright').innerText = t.copyright;
-            document.getElementById('link-eita').innerText = t.eita;
-            document.getElementById('link-email').innerText = t.email;
-            document.getElementById('user-points').innerText = userPoints;
-
-            const gameContainer = document.getElementById('games-container');
-            gameContainer.innerHTML = '';
-            for(let i=1; i <= TOTAL_GAMES; i++) {
-                const btn = document.createElement('button');
-                btn.className = 'btn-game';
-                btn.innerText = `${t.start} ${i}`;
-                btn.onclick = () => window.location.href = `game${i}.html`;
-                gameContainer.appendChild(btn);
-            }
-
-            const rewardsGrid = document.getElementById('rewardsGrid');
-            rewardsGrid.innerHTML = '';
-            rewardsList.forEach(r => {
-                const div = document.createElement('div');
-                div.className = 'reward-item' + (userPoints >= r.threshold ? ' unlocked' : '');
-                let rName = r.name_fa;
-                if(currentLang === 'en') rName = r.name_en;
-                else if(currentLang === 'ar') rName = r.name_ar;
-                else if(currentLang === 'hi') rName = r.name_hi;
-                else if(currentLang === 'zh') rName = r.name_zh;
-                div.innerHTML = `<strong>${rName}</strong><br>${userPoints >= r.threshold ? '✅' : '🔒 ' + r.threshold}`;
-                if(userPoints >= r.threshold) { div.onclick = () => window.open(r.file, '_blank'); }
-                rewardsGrid.appendChild(div);
-            });
-        }
-
-        function changeLanguage() {
-            currentLang = document.getElementById('langSelect').value;
-            localStorage.setItem('tibbplay_lang', currentLang);
-            updateUI();
-        }
-
-        function toggleTheme() { document.body.classList.toggle('dark-mode'); }
-        function changeFont() {
-            const font = document.getElementById('fontSelect').value;
-            document.body.style.setProperty('--font-main', font);
-            localStorage.setItem('tibbplay_font', font);
-        }
-
-        function toggleSound() {
-            const music = document.getElementById('bgMusic');
-            const btn = document.getElementById('soundBtn');
-            if (music.paused) { music.play(); btn.innerText = '⏸'; } 
-            else { music.pause(); btn.innerText = '🔊'; }
-        }
-
-        window.onload = () => {
-            document.getElementById('langSelect').value = currentLang;
-            const savedFont = localStorage.getItem('tibbplay_font') || 'Tahoma';
-            document.getElementById('fontSelect').value = savedFont;
-            document.body.style.setProperty('--font-main', savedFont);
-            updateUI();
-        };
-    </script>
-</body>
-</html>
+            fa: { bismillah: "بسم الله الرحمن الرحیم", welcome: "دروازه طب پلی", lang: "زبان:", theme: "رنگ:", font: "قلم:", rewards: "🎁 صندوقچه و جوایز", points: "امتیاز شما: ", contact: "ارتباط با ما:", copyright: "© طب پلی", eita: "ایتا", email: "ایمیل", start: "بازی شماره" },
+            en: { bismillah: "In the name of Allah", welcome: "Tibb Play Portal", lang: "Lang:", theme: "Color:", font: "Font:", rewards: "🎁 Treasure Chest", points: "Your Points: ", contact: "Contact Us:", copyright: "© Tibb Play", eita: "Eitaa
