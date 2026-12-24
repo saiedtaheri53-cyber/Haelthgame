@@ -12,14 +12,12 @@
             --card-bg: #ffffff;
             --font-main: 'Tahoma', sans-serif;
         }
-
         body.dark-mode {
             --bg-color: #2c2c2c;
             --text-color: #f4f1ea;
             --accent-color: #d7ccc8;
             --card-bg: #3e2723;
         }
-
         body {
             margin: 0; padding: 0;
             background-color: var(--bg-color);
@@ -29,55 +27,43 @@
             display: flex; flex-direction: column; align-items: center;
             min-height: 100vh;
         }
-
         header { text-align: center; padding: 30px 10px; width: 100%; }
         .bismillah { font-size: 1.6rem; margin-bottom: 10px; font-weight: bold; }
-
         .container { width: 90%; max-width: 600px; text-align: center; }
-
         .settings-panel {
             background: var(--card-bg); padding: 15px; border-radius: 15px;
             margin-bottom: 20px; display: flex; flex-wrap: wrap;
             justify-content: center; gap: 10px; font-size: 0.85rem;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-
         .settings-panel select, .settings-panel button {
             padding: 5px; border-radius: 5px; border: 1px solid var(--accent-color);
             background: var(--card-bg); color: var(--text-color);
         }
-
         #games-container {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
             gap: 12px; margin-bottom: 30px;
         }
-
         .btn-game {
-            padding: 15px 10px; border: none; border-radius: 12px;
+            padding: 15px 5px; border: none; border-radius: 12px;
             background: var(--accent-color); color: white;
-            font-size: 0.9rem; cursor: pointer; transition: transform 0.2s;
+            font-size: 0.85rem; cursor: pointer; transition: transform 0.2s;
             box-shadow: 0 3px 6px rgba(0,0,0,0.1);
         }
-
         .btn-game:active { transform: scale(0.95); }
-
         #rewards-section {
             margin-top: 30px; padding: 20px; background: var(--card-bg);
             border: 2px solid var(--accent-color); border-radius: 20px;
         }
-
         .rewards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
-
         .reward-item {
-            padding: 15px; border-radius: 12px; font-size: 0.8rem;
+            padding: 15px; border-radius: 12px; font-size: 0.75rem;
             background: #eee; opacity: 0.4; transition: 0.3s;
         }
-
         .reward-item.unlocked {
             opacity: 1; background: #e8f5e9; color: #2e7d32;
             border: 1px solid #4caf50; cursor: pointer;
         }
-
         footer { margin-top: auto; padding: 20px; width: 100%; text-align: center; font-size: 0.8rem; background: var(--card-bg); }
         .contact-links a { color: var(--accent-color); text-decoration: none; font-weight: bold; margin: 0 5px; }
         .controls { position: fixed; bottom: 20px; left: 20px; }
@@ -137,6 +123,17 @@
     </div>
 
     <script>
+        // --- بخش تنظیمات فایل‌ها (اینجا نام فایل‌های خود را وارد کنید) ---
+        const gameMap = {
+            1: "game1.html",
+            2: "game2.html",
+            4: "game4.html",
+            5: "game5.html",
+            6: "game6.html"
+            // اگر فایل‌های دیگر مثل game1-(2).html دارید، اینجا اضافه کنید:
+            // "1-alt": "game1-(2).html" 
+        };
+
         const translations = {
             fa: { bismillah: "بسم الله الرحمن الرحیم", welcome: "دروازه طب پلی", lang: "زبان:", theme: "رنگ:", font: "قلم:", rewards: "🎁 صندوقچه و جوایز", points: "امتیاز شما: ", contact: "ارتباط با ما:", copyright: "© طب پلی", eita: "ایتا", email: "ایمیل", start: "بازی شماره" },
             ar: { bismillah: "بسم الله الرحمن الرحيم", welcome: "بوابة طب پلی", lang: "اللغة:", theme: "اللون:", font: "الخط:", rewards: "🎁 صندوق الجوائز", points: "نقاطك: ", contact: "اتصل بنا:", copyright: "© طب پلی", eita: "إيتا", email: "البريد", start: "لعبة رقم" },
@@ -168,11 +165,20 @@
             const container = document.getElementById('games-container');
             const lang = localStorage.getItem('tibbplay_lang') || 'fa';
             container.innerHTML = '';
+            
             for (let i = 1; i <= 100; i++) {
                 const btn = document.createElement('button');
                 btn.className = 'btn-game';
                 btn.textContent = `${translations[lang].start} ${i}`;
-                btn.onclick = () => window.location.href = `game${i}.html`;
+                
+                // بررسی می‌کنیم آیا برای این شماره بازی، فایلی در لیست ما هست یا خیر
+                if (gameMap[i]) {
+                    btn.onclick = () => window.location.href = gameMap[i];
+                } else {
+                    // اگر در لیست نبود، یک تلاش ساده انجام می‌دهد (برای بازی‌های استاندارد)
+                    btn.onclick = () => window.location.href = `game${i}.html`;
+                }
+                
                 container.appendChild(btn);
             }
         }
