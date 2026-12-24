@@ -41,13 +41,13 @@
             background: var(--card-bg); color: var(--text-color);
         }
         #games-container {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 12px; margin-bottom: 30px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px; margin-bottom: 30px;
         }
         .btn-game {
-            padding: 15px 5px; border: none; border-radius: 12px;
+            padding: 12px 5px; border: none; border-radius: 10px;
             background: var(--accent-color); color: white;
-            font-size: 0.85rem; cursor: pointer; transition: transform 0.2s;
+            font-size: 0.8rem; cursor: pointer; transition: transform 0.2s;
             box-shadow: 0 3px 6px rgba(0,0,0,0.1);
         }
         .btn-game:active { transform: scale(0.95); }
@@ -100,6 +100,7 @@
             </div>
         </div>
 
+        <!-- دکمه‌های بازی‌ها به صورت خودکار اینجا ساخته می‌شوند -->
         <div id="games-container"></div>
 
         <div id="rewards-section">
@@ -123,22 +124,11 @@
     </div>
 
     <script>
-        // --- بخش تنظیمات فایل‌ها (اینجا نام فایل‌های خود را وارد کنید) ---
-        const gameMap = {
-            1: "game1.html",
-            2: "game2.html",
-            4: "game4.html",
-            5: "game5.html",
-            6: "game6.html"
-            // اگر فایل‌های دیگر مثل game1-(2).html دارید، اینجا اضافه کنید:
-            // "1-alt": "game1-(2).html" 
-        };
-
         const translations = {
             fa: { bismillah: "بسم الله الرحمن الرحیم", welcome: "دروازه طب پلی", lang: "زبان:", theme: "رنگ:", font: "قلم:", rewards: "🎁 صندوقچه و جوایز", points: "امتیاز شما: ", contact: "ارتباط با ما:", copyright: "© طب پلی", eita: "ایتا", email: "ایمیل", start: "بازی شماره" },
             ar: { bismillah: "بسم الله الرحمن الرحيم", welcome: "بوابة طب پلی", lang: "اللغة:", theme: "اللون:", font: "الخط:", rewards: "🎁 صندوق الجوائز", points: "نقاطك: ", contact: "اتصل بنا:", copyright: "© طب پلی", eita: "إيتا", email: "البريد", start: "لعبة رقم" },
             en: { bismillah: "In the name of Allah", welcome: "Tibb Play Portal", lang: "Lang:", theme: "Color:", font: "Font:", rewards: "🎁 Rewards Chest", points: "Your Points: ", contact: "Contact:", copyright: "© Tibb Play", eita: "Eitaa", email: "Email", start: "Game No." },
-            hi: { bismillah: "बिस्मिल्लाह", welcome: "तिब्ब प्ले पोर्टल", lang: "भाषा:", theme: "रंग:", font: "फ़ॉन्ट:", rewards: "🎁 पुरस्कार", points: "आपके अंक: ", contact: "संपर्क:", copyright: "© तिब्ब प्ले", eita: "ईता", email: "ईमेल", start: "खेल संख्या" },
+            hi: { bismillah: "बिस्मिल्लाह", welcome: "तिब्ब प्ले पोर्टल", lang: "भाषा:", theme: "रنگ:", font: "फ़ॉन्ट:", rewards: "🎁 पुरस्कार", points: "आपके अंक: ", contact: "संपर्क:", copyright: "© तिब्ब प्ले", eita: "ईता", email: "ईमेल", start: "खेल संख्या" },
             zh: { bismillah: "奉真主之名", welcome: "Tibb Play 门户", lang: "语言:", theme: "颜色:", font: "字体:", rewards: "🎁 奖品箱", points: "您的分数: ", contact: "联系我们:", copyright: "© Tibb Play", eita: "Eitaa", email: "电子邮件", start: "游戏编号" }
         };
 
@@ -155,7 +145,7 @@
                 if (typeof parsed === 'object' && parsed !== null) {
                     return Object.values(parsed).reduce((a, b) => a + (parseInt(b) || 0), 0);
                 }
-                return parseInt(parsed) || 0;
+                return parseInt(raw) || 0;
             } catch (e) {
                 return parseInt(raw) || 0;
             }
@@ -166,18 +156,16 @@
             const lang = localStorage.getItem('tibbplay_lang') || 'fa';
             container.innerHTML = '';
             
+            // ایجاد ۱۰۰ دکمه به صورت خودکار
             for (let i = 1; i <= 100; i++) {
                 const btn = document.createElement('button');
                 btn.className = 'btn-game';
                 btn.textContent = `${translations[lang].start} ${i}`;
                 
-                // بررسی می‌کنیم آیا برای این شماره بازی، فایلی در لیست ما هست یا خیر
-                if (gameMap[i]) {
-                    btn.onclick = () => window.location.href = gameMap[i];
-                } else {
-                    // اگر در لیست نبود، یک تلاش ساده انجام می‌دهد (برای بازی‌های استاندارد)
-                    btn.onclick = () => window.location.href = `game${i}.html`;
-                }
+                // اتصال مستقیم به نام فایل استاندارد شما
+                btn.onclick = () => {
+                    window.location.href = `game${i}.html`;
+                };
                 
                 container.appendChild(btn);
             }
