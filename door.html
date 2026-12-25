@@ -25,7 +25,7 @@
             color: var(--text-color);
             margin: 0;
             padding: 0;
-            transition: all 0.3s ease;
+            transition: background 0.3s, color 0.3s;
         }
 
         header {
@@ -69,6 +69,7 @@
             border: 1px solid #ddd;
             font-size: 14px;
             outline: none;
+            cursor: pointer;
         }
 
         #search { width: 100%; max-width: 250px; }
@@ -91,7 +92,6 @@
             text-align: center;
             transition: transform 0.2s, box-shadow 0.2s;
             box-shadow: 0 4px 6px rgba(0,0,0,0.08);
-            border: 1px solid rgba(0,0,0,0.05);
         }
 
         .card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.15); }
@@ -168,7 +168,6 @@
 <script>
 'use strict';
 
-// --- Data Configuration ---
 const GAMES_DATA = [
     { id: 1, title: "ارکان اربعه", icon: "🏛️", link: "game1.html", type: "encyclopedia" },
     { id: 2, title: "سته ضروریه", icon: "⚖️", link: "game2.html", type: "encyclopedia" },
@@ -176,7 +175,7 @@ const GAMES_DATA = [
     { id: 4, title: "مزاج‌سنج اختصاصی", icon: "🧪", link: "game4.html", type: "game" },
     { id: 5, title: "امزجه و اخلاط", icon: "💧", link: "game5.html", type: "encyclopedia" },
     { id: 6, title: "اعضای بدن و مزاج", icon: "🦴", link: "game6.html", type: "game" },
-    { id: 7, title: "دانشنامه اول", icon: "📖", link: "2_1152921504662734235.pdf", type: "pdf" },
+    { id: 7, title: "دانشنامه اول", icon: "📄", link: "2_1152921504662734235.pdf", type: "pdf" },
     { id: 8, title: "دانشنامه دوم", icon: "📚", link: "zalo-darmani.pdf", type: "pdf" }
 ];
 
@@ -234,12 +233,10 @@ const translations = {
     }
 };
 
-// --- State Management ---
 let currentLang = localStorage.getItem('tibbplay_lang') || 'fa';
 let isSoundOn = true;
 let filteredGames = [...GAMES_DATA];
 
-// --- Elements ---
 const el = {
     brand: document.getElementById('brand'),
     tagline: document.getElementById('tagline'),
@@ -256,94 +253,11 @@ const el = {
     bgMusic: document.getElementById('bgMusic')
 };
 
-// --- Core Functions ---
-
-function init() {
-    // Setup Language
-    el.langSel.value = currentLang;
-    el.langSel.addEventListener('change', (e) => {
-        currentLang = e.target.value;
-        localStorage.setItem('tibbplay_lang', currentLang);
-        render();
-    });
-
-    // Setup Theme
-    const savedTheme = localStorage.getItem('tibbplay_theme') || 'light';
-    el.themeSel.value = savedTheme;
-    applyTheme(savedTheme);
-    el.themeSel.addEventListener('change', (e) => applyTheme(e.target.value));
-
-    // Setup Font
-    const savedFont = localStorage.getItem('tibbplay_font') || 'medium';
-    el.fontSel.value = savedFont;
-    applyFont(savedFont);
-    el.fontSel.addEventListener('change', (e) => applyFont(e.target.value));
-
-    // Setup Search
-    el.search.addEventListener('input', () => {
-        const term = el.search.value.toLowerCase();
-        filteredGames = GAMES_DATA.filter(g => 
-            g.title.toLowerCase().includes(term) || g.id.toString().includes(term)
-        );
-        renderGames();
-    });
-
-    // Setup Sound
-    el.soundBtn.addEventListener('click', toggleSound);
-    document.body.addEventListener('click', () => {
-        if (isSoundOn && el.bgMusic.paused) el.bgMusic.play().catch(()=>{});
-    }, { once: true });
-
-    // Update Points (Crucial: checks both old and new keys)
-    updatePoints();
-    setInterval(updatePoints, 2000);
-
-    render();
-}
-
-function applyTheme(t) {
-    document.body.className = t === 'dark' ? 'dark' : '';
-    localStorage.setItem('tibbplay_theme', t);
-}
-
-function applyFont(s) {
-    const sizes = { small: '14px', medium: '16px', large: '20px' };
-    document.body.style.fontSize = sizes[s];
-    localStorage.setItem('tibbplay_font', s);
-}
-
-function toggleSound() {
-    isSoundOn = !isSoundOn;
-    el.bgMusic.muted = !isSoundOn;
-    el.soundBtn.innerText = isSoundOn ? 
-        translations[currentLang].soundOn.replace('🔊', '🔊').replace('🔇', '🔇') : 
-        translations[currentLang].soundOff;
-    
-    // Real-time UI Update for sound button text
-    const t = translations[currentLang];
-    el.soundBtn.innerText = isSoundOn ? (t.soundOn) : (t.soundOff);
-}
-
 function updatePoints() {
-    // Check both potential keys to ensure compatibility with all game versions
     const p1 = localStorage.getItem('tibbplay_score') || 0;
     const p2 = localStorage.getItem('tibbplay_points') || 0;
     const total = Math.max(parseInt(p1) || 0, parseInt(p2) || 0);
     el.pointsVal.innerText = total;
-}
-
-function render() {
-    const t = translations[currentLang];
-    el.brand.innerText = t.brand;
-    el.tagline.innerText = t.tagline;
-    el.pointsLbl.innerText = t.points;
-    el.caption.innerText = t.caption;
-    el.countTxt.innerText = t.count(0, GAMES_DATA.length);
-    
-    // Set Sound Button Text
-    el.soundBtn.innerText = isSoundOn ? t.soundOn : t.soundOff;
-
-    renderGames();
 }
 
 function renderGames() {
@@ -371,8 +285,75 @@ function renderGames() {
     el.countTxt.innerText = t.count(filteredGames.length, GAMES_DATA.length);
 }
 
-init();
-})();
+function render() {
+    const t = translations[currentLang];
+    el.brand.innerText = t.brand;
+    el.tagline.innerText = t.tagline;
+    el.pointsLbl.innerText = t.points;
+    el.caption.innerText = t.caption;
+    
+    el.soundBtn.innerText = isSoundOn ? t.soundOn : t.soundOff;
+    renderGames();
+}
+
+function toggleSound() {
+    isSoundOn = !isSoundOn;
+    el.bgMusic.muted = !isSoundOn;
+    if(isSoundOn) el.bgMusic.play().catch(()=>{});
+    const t = translations[currentLang];
+    el.soundBtn.innerText = isSoundOn ? t.soundOn : t.soundOff;
+}
+
+function applyTheme(t) {
+    document.body.className = t === 'dark' ? 'dark' : '';
+    localStorage.setItem('tibbplay_theme', t);
+}
+
+function applyFont(s) {
+    const sizes = { small: '14px', medium: '16px', large: '20px' };
+    document.body.style.fontSize = sizes[s];
+    localStorage.setItem('tibbplay_font', s);
+}
+
+// --- Initialization ---
+el.langSel.addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    localStorage.setItem('tibbplay_lang', currentLang);
+    render();
+});
+
+el.themeSel.addEventListener('change', (e) => applyTheme(e.target.value));
+el.fontSel.addEventListener('change', (e) => applyFont(e.target.value));
+el.soundBtn.addEventListener('click', toggleSound);
+
+el.search.addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    filteredGames = GAMES_DATA.filter(g => 
+        g.title.toLowerCase().includes(term) || g.id.toString().includes(term)
+    );
+    renderGames();
+});
+
+// Start the app
+document.body.addEventListener('click', () => {
+    if (isSoundOn && el.bgMusic.paused) {
+        el.bgMusic.play().catch(err => console.log("Audio play prevented"));
+    }
+}, { once: true });
+
+// Init settings
+const savedTheme = localStorage.getItem('tibbplay_theme') || 'light';
+applyTheme(savedTheme);
+el.themeSel.value = savedTheme;
+
+const savedFont = localStorage.getItem('tibbplay_font') || 'medium';
+applyFont(savedFont);
+el.fontSel.value = savedFont;
+
+updatePoints();
+setInterval(updatePoints, 2000);
+render();
+
 </script>
 </body>
 </html>
