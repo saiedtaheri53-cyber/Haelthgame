@@ -270,9 +270,32 @@
         });
     }
     function restartQuiz() { current = 0; score = 0; coins = 0; goldenScore = 0; updateStats(); render(); }
-    function goBack() { window.location.href = 'door.html'; }
-    function nextQ() { if(current < questions.length) { current++; updateStats(); render(); } }
-    function prevQ() { if(current > 0) { current--; updateStats(); render(); } }
+   function getStoredPoints() {
+    // ۱. اول تلاش می‌کنیم از کلید جدید (tibbplay_points) بخوانیم
+    const rawPoints = localStorage.getItem('tibbplay_points');
+    if (rawPoints) {
+        try {
+            const parsed = JSON.parse(rawPoints);
+            if (parsed && typeof parsed === 'object' && typeof parsed.total === 'number') {
+                return Math.max(0, parsed.total);
+            }
+        } catch (e) { /* ادامه به کلید قدیمی */ }
+    }
+    
+    // ۲. اگر کلید جدید نبود، از کلید قدیمی (tibbplay_score) بخوانیم
+    const rawScore = localStorage.getItem('tibbplay_score');
+    if (!rawScore) return 0;
+    try {
+        const parsed = JSON.parse(rawScore);
+        if (typeof parsed === 'object' && parsed !== null) {
+            return Object.values(parsed).reduce((a, b) => a + (parseInt(b) || 0), 0);
+        }
+        return parseInt(rawScore) || 0;
+    } catch (e) {
+        return parseInt(rawScore) || 0;
+    }
+}
+ 
     
     render();
 </script>
