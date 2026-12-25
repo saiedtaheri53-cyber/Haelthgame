@@ -5,119 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>درگاه بازی‌های طب‌پلی</title>
     <style>
-        :root {
-            --primary-color: #2d5a27;
-            --accent-color: #d4af37;
-            --bg-color: #f4f4f4;
-            --text-color: #333;
-            --card-bg: #ffffff;
-        }
-
-        body.dark {
-            --bg-color: #1a1a1a;
-            --text-color: #f4f4f4;
-            --card-bg: #2d2d2d;
-        }
-
-        body {
-            font-family: 'Tahoma', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 25px 15px;
-            text-align: center;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
-        }
-
-        .container { max-width: 900px; margin: 0 auto; padding: 15px; }
-
-        .stats-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 15px 0;
-            padding: 12px 25px;
-            background: var(--accent-color);
-            color: #000;
-            border-radius: 50px;
-            font-weight: bold;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-            justify-content: center;
-            background: var(--card-bg);
-            padding: 15px;
-            border-radius: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-
-        select, input, button {
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            font-size: 14px;
-            outline: none;
-            cursor: pointer;
-        }
-
-        #search { width: 100%; max-width: 250px; }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 15px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            padding: 15px;
-            border-radius: 15px;
-            text-decoration: none;
-            color: var(--text-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.08);
-        }
-
+        :root { --primary-color: #2d5a27; --accent-color: #d4af37; --bg-color: #f4f4f4; --text-color: #333; --card-bg: #ffffff; }
+        body.dark { --bg-color: #1a1a1a; --text-color: #f4f4f4; --card-bg: #2d2d2d; }
+        body { font-family: 'Tahoma', sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; transition: all 0.3s; }
+        header { background-color: var(--primary-color); color: white; padding: 25px 15px; text-align: center; box-shadow: 0 2px 15px rgba(0,0,0,0.2); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 15px; }
+        .stats-bar { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; padding: 12px 25px; background: var(--accent-color); color: #000; border-radius: 50px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; justify-content: center; background: var(--card-bg); padding: 15px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        select, input, button { padding: 10px; border-radius: 8px; border: 1px solid #ddd; font-size: 14px; outline: none; cursor: pointer; }
+        #search { width: 100%; max-width: 280px; }
+        .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+        .card { background: var(--card-bg); padding: 15px; border-radius: 15px; text-decoration: none; color: var(--text-color); display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.05); }
         .card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.15); }
         .card .icon { font-size: 2.5rem; margin-bottom: 8px; }
         .card .title { font-weight: bold; font-size: 0.9rem; }
-        .card .meta { font-size: 0.75rem; opacity: 0.7; margin-top: 5px; }
-
         footer { text-align: center; padding: 40px 20px; opacity: 0.7; font-size: 0.85rem; }
         .contact-links a { color: var(--accent-color); text-decoration: none; margin: 0 10px; font-weight: bold; }
-
-        @media (max-width: 480px) {
-            .games-grid { grid-template-columns: repeat(2, 1fr); }
-            .controls { flex-direction: column; }
-            #search { max-width: 100%; }
-        }
+        @media (max-width: 480px) { .games-grid { grid-template-columns: repeat(2, 1fr); } .controls { flex-direction: column; } }
     </style>
 </head>
 <body>
 
-<audio id="bgMusic" loop>
-    <source src="ney_music.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgMusic" loop><source src="ney_music.mp3" type="audio/mpeg"></audio>
 
 <header>
     <h1 id="brand">طب‌پلی</h1>
-    <p id="tagline">در حال بارگذاری دانشنامه...</p>
+    <p id="tagline">در حال بارگذاری...</p>
 </header>
 
 <div class="container">
@@ -135,29 +48,16 @@
             <option value="hi">🇮🇳 हिन्दी</option>
             <option value="zh">🇨🇳 中文</option>
         </select>
-        <select id="fontSize">
-            <option value="small">کوچک</option>
-            <option value="medium" selected>متوسط</option>
-            <option value="large">بزرگ</option>
-        </select>
-        <select id="theme">
-            <option value="light">☀️ روشن</option>
-            <option value="dark">🌙 تاریک</option>
-        </select>
+        <select id="fontSize"><option value="small">کوچک</option><option value="medium" selected>متوسط</option><option value="large">بزرگ</option></select>
+        <select id="theme"><option value="light">☀️ روشن</option><option value="dark">🌙 تاریک</option></select>
         <button id="soundBtn">🔊 صدا: روشن</button>
     </div>
 
-    <div class="controls" style="background:transparent; box-shadow:none; padding:0;">
-        <span id="countText" style="font-size: 0.85rem; opacity:0.8;">0 از 0 بازی</span>
-    </div>
-
+    <div id="countText" style="text-align:center; margin-bottom:10px; font-size:0.85rem; opacity:0.8;"></div>
     <div id="games" class="games-grid"></div>
-
-    <div id="sectionCaption" style="text-align:center; margin-top:30px; opacity:0.7; font-size:0.9rem;"></div>
 </div>
 
 <footer>
-    <div id="sectionTitle" style="font-weight:bold; margin-bottom:10px;"></div>
     <div class="contact-links">
         <a id="contactLink" href="https://eitaa.com/joinchat/2436892440C8d43b3908a">ایتا</a>
         <a id="emailLink" href="mailto:support@tibbplay.ir">ایمیل</a>
@@ -168,69 +68,24 @@
 <script>
 'use strict';
 
-const GAMES_DATA = [
-    { id: 1, title: "ارکان اربعه", icon: "🏛️", link: "game1.html", type: "encyclopedia" },
-    { id: 2, title: "سته ضروریه", icon: "⚖️", link: "game2.html", type: "encyclopedia" },
-    { id: 3, title: "مزاج‌شناسی پایه", icon: "🌡️", link: "game3.html", type: "encyclopedia" },
-    { id: 4, title: "مزاج‌سنج اختصاصی", icon: "🧪", link: "game4.html", type: "game" },
-    { id: 5, title: "امزجه و اخلاط", icon: "💧", link: "game5.html", type: "encyclopedia" },
-    { id: 6, title: "اعضای بدن و مزاج", icon: "🦴", link: "game6.html", type: "game" },
-    { id: 7, title: "دانشنامه اول", icon: "📄", link: "2_1152921504662734235.pdf", type: "pdf" },
-    { id: 8, title: "دانشنامه دوم", icon: "📚", link: "zalo-darmani.pdf", type: "pdf" }
-];
+// ۱. ساخت ۱۰۰ بازی به صورت خودکار (از game1.html تا game100.html)
+const GAMES_DATA = [];
+for (let i = 1; i <= 100; i++) {
+    GAMES_DATA.push({
+        id: i,
+        title: `بازی شماره ${i}`,
+        icon: "🎮",
+        link: `game${i}.html`,
+        type: "game"
+    });
+}
 
 const translations = {
-    fa: {
-        brand: 'طب‌پلی', tagline: 'در حال بارگذاری دانشنامه...', section: 'درگاه بازی‌ها',
-        caption: 'بازی موردنظر خود را انتخاب کنید و یادگیری را آغاز کنید.',
-        search: 'جستجو بر اساس نام یا شماره...', searchLabel: 'جستجو',
-        points: 'امتیاز صندوق:', count: (n, t) => `${n} از ${t} بازی`,
-        empty: 'بازی‌ای پیدا نشد.', game: 'بازی', small: 'کوچک', medium: 'متوسط', large: 'بزرگ',
-        light: 'روشن', dark: 'تاریک', soundOn: '🔊 صدا: روشن', soundOff: '🔇 صدا: خاموش',
-        contact: 'ایتا', email: 'ایمیل', footer: '© تمامی حقوق برای طب‌پلی محفوظ است.',
-        titles: ['ارکان اربعه', 'سته ضروریه', 'مزاج‌شناسی پایه', 'مزاج‌سنج اختصاصی', 'امزجه و اخلاط', 'اعضای بدن و مزاج'],
-        encyclopedia: 'دانشنامه جامع', generic: n => `دانش سلامت ${n}`
-    },
-    ar: {
-        brand: 'طب‌پلی', tagline: 'الطب، علم الصحة؛ تفعيل الموسوعة الشاملة', section: 'بوابة الألعاب',
-        caption: 'اختر لعبتك وابدأ رحلة التعلّم.', search: 'بحث...', searchLabel: 'بحث',
-        points: 'نقاط الصندوق:', count: (n, t) => `${n} من ${t} لعبة`,
-        empty: 'لم يتم العثور على شيء.', game: 'لعبة', small: 'صغير', medium: 'متوسط', large: 'كبير',
-        light: 'فاتح', dark: 'داكن', soundOn: '🔊 الصوت: مفعّل', soundOff: '🔇 الصوت: متوقف',
-        contact: 'إيتا', email: 'البريد', footer: '© جميع الحقوق محفوظة.',
-        titles: ['الأركان الأربعة', 'الستة الضرورية', 'أساسيات الأمزجة', 'اختبار المزاج', 'الأمزجة والأخلاط', 'أعضاء الجسم'],
-        encyclopedia: 'الموسوعة', generic: n => `معرفة ${n}`
-    },
-    en: {
-        brand: 'TibbPlay', tagline: 'Medicine & Health Science', section: 'Game Library',
-        caption: 'Choose a game and start learning.', search: 'Search...', searchLabel: 'Search',
-        points: 'Chest Points:', count: (n, t) => `${n} of ${t} games`,
-        empty: 'No games found.', game: 'Game', small: 'Small', medium: 'Medium', large: 'Large',
-        light: 'Light', dark: 'Dark', soundOn: '🔊 Sound: ON', soundOff: '🔇 Sound: OFF',
-        contact: 'Eitaa', email: 'Email', footer: '© All rights reserved.',
-        titles: ['4 Pillars', '6 Essentials', 'Basic Temperament', 'Temperament Test', 'Humors', 'Body Organs'],
-        encyclopedia: 'Encyclopedia', generic: n => `Health ${n}`
-    },
-    hi: {
-        brand: 'तिब्बप्ले', tagline: 'स्वास्थ्य विज्ञान', section: 'खेल पुस्तकालय',
-        caption: 'एक खेल चुनें और सीखना शुरू करें।', search: 'खोजें...', searchLabel: 'खोजें',
-        points: 'चेस्ट अंक:', count: (n, t) => `${t} में से ${n}`,
-        empty: 'कोई खेल नहीं मिला।', game: 'खेल', small: 'छोटा', medium: 'मध्यम', large: 'बड़ा',
-        light: 'हल्का', dark: 'गहरा', soundOn: '🔊 ध्वनि: चालू', soundOff: '🔇 ध्वनि: बंद',
-        contact: 'इता', email: 'ईमेल', footer: '© सर्वाधिकार सुरक्षित।',
-        titles: ['चार स्तंभ', 'छह आवश्यक', 'तापमान आधार', 'तापमान परीक्षण', 'वात पित्त कफ', 'शरीर अंग'],
-        encyclopedia: 'विश्वकोश', generic: n => `स्वास्थ्य ${n}`
-    },
-    zh: {
-        brand: 'TibbPlay', tagline: '医学与健康科学', section: '游戏库',
-        caption: '选择一个游戏并开始学习。', search: '搜索...', searchLabel: '搜索',
-        points: '宝箱积分:', count: (n, t) => `${t} 个游戏中的 ${n} 个`,
-        empty: '未找到游戏。', game: '游戏', small: '小', medium: '中', large: '大',
-        light: '浅色', dark: '深色', soundOn: '🔊 音量: 开', soundOff: '🔇 音量: 关',
-        contact: 'Eitaa', email: '电子邮件', footer: '© 版权所有。',
-        titles: ['四大支柱', '六要素', '基本体质', '体质测试', '体液学', '身体器官'],
-        encyclopedia: '百科全书', generic: n => `健康 ${n}`
-    }
+    fa: { brand: 'طب‌پلی', tagline: 'در حال بارگذاری...', search: 'جستجو...', points: 'امتیاز صندوق:', count: (n, t) => `${n} از ${t} بازی`, empty: 'بازی‌ای پیدا نشد.', game: 'بازی', small: 'کوچک', medium: 'متوسط', large: 'بزرگ', light: 'روشن', dark: 'تاریک', soundOn: '🔊 صدا: روشن', soundOff: '🔇 صدا: خاموش', contact: 'ایتا', email: 'ایمیل', footer: '© تمامی حقوق برای طب‌پلی محفوظ است.' },
+    ar: { brand: 'طب‌پلی', tagline: 'الطب، علم الصحة', search: 'بحث...', points: 'نقاط الصندوق:', count: (n, t) => `${n} من ${t}`, empty: 'لم يتم العثور على شيء.', game: 'لعبة', small: 'صغير', medium: 'متوسط', large: 'كبير', light: 'فاتح', dark: 'داكن', soundOn: '🔊 الصوت: مفعّل', soundOff: '🔇 الصوت: متوقف', contact: 'إيتا', email: 'البريد', footer: '© جميع الحقوق محفوظة.' },
+    en: { brand: 'TibbPlay', tagline: 'Medicine & Health Science', search: 'Search...', points: 'Chest Points:', count: (n, t) => `${n} of ${t}`, empty: 'No games found.', game: 'Game', small: 'Small', medium: 'Medium', large: 'Large', light: 'Light', dark: 'Dark', soundOn: '🔊 Sound: ON', soundOff: '🔇 Sound: OFF', contact: 'Eitaa', email: 'Email', footer: '© All rights reserved.' },
+    hi: { brand: 'तिब्बप्ले', tagline: 'स्वास्थ्य विज्ञान', search: 'खोजें...', points: 'चेस्ट अंक:', count: (n, t) => `${t} में से ${n}`, empty: 'कोई खेल नहीं मिला।', game: 'खेल', small: 'छोटा', medium: 'मध्यम', large: 'बड़ा', light: 'हल्का', dark: 'गहरा', soundOn: '🔊 ध्वनि: चालू', soundOff: '🔇 ध्वनि: बंद', contact: 'इता', email: 'ईमेल', footer: '© सर्वाधिकार सुरक्षित।' },
+    zh: { brand: 'TibbPlay', tagline: '医学与健康科学', search: '搜索...', points: '宝箱积分:', count: (n, t) => `${t} 个游戏中的 ${n} 个`, empty: '未找到游戏。', game: '游戏', small: '小', medium: '中', large: '大', light: '浅色', dark: '深色', soundOn: '🔊 音量: 开', soundOff: '🔇 音量: 关', contact: 'Eitaa', email: '电子邮件', footer: '© 版权所有。' }
 };
 
 let currentLang = localStorage.getItem('tibbplay_lang') || 'fa';
@@ -238,19 +93,12 @@ let isSoundOn = true;
 let filteredGames = [...GAMES_DATA];
 
 const el = {
-    brand: document.getElementById('brand'),
-    tagline: document.getElementById('tagline'),
-    pointsVal: document.getElementById('pointsValue'),
-    pointsLbl: document.getElementById('pointsLabel'),
-    gamesGrid: document.getElementById('games'),
-    search: document.getElementById('search'),
-    langSel: document.getElementById('language'),
-    fontSel: document.getElementById('fontSize'),
-    themeSel: document.getElementById('theme'),
-    soundBtn: document.getElementById('soundBtn'),
-    countTxt: document.getElementById('countText'),
-    caption: document.getElementById('sectionCaption'),
-    bgMusic: document.getElementById('bgMusic')
+    brand: document.getElementById('brand'), tagline: document.getElementById('tagline'),
+    pointsVal: document.getElementById('pointsValue'), pointsLbl: document.getElementById('pointsLabel'),
+    gamesGrid: document.getElementById('games'), search: document.getElementById('search'),
+    langSel: document.getElementById('language'), fontSel: document.getElementById('fontSize'),
+    themeSel: document.getElementById('theme'), soundBtn: document.getElementById('soundBtn'),
+    countTxt: document.getElementById('countText'), bgMusic: document.getElementById('bgMusic')
 };
 
 function updatePoints() {
@@ -263,25 +111,18 @@ function updatePoints() {
 function renderGames() {
     const t = translations[currentLang];
     el.gamesGrid.innerHTML = '';
-    
     if (filteredGames.length === 0) {
-        el.gamesGrid.innerHTML = `<div class="empty">${t.empty}</div>`;
+        el.gamesGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:20px;">${t.empty}</div>`;
         el.countTxt.innerText = t.count(0, GAMES_DATA.length);
         return;
     }
-
     filteredGames.forEach(game => {
         const card = document.createElement('a');
         card.className = 'card';
         card.href = game.link;
-        card.innerHTML = `
-            <div class="icon">${game.icon}</div>
-            <div class="title">${game.title}</div>
-            <div class="meta">${game.type === 'pdf' ? '📄 PDF' : t.game}</div>
-        `;
+        card.innerHTML = `<div class="icon">${game.icon}</div><div class="title">${game.title}</div><div class="meta">${t.game}</div>`;
         el.gamesGrid.appendChild(card);
     });
-
     el.countTxt.innerText = t.count(filteredGames.length, GAMES_DATA.length);
 }
 
@@ -290,69 +131,55 @@ function render() {
     el.brand.innerText = t.brand;
     el.tagline.innerText = t.tagline;
     el.pointsLbl.innerText = t.points;
-    el.caption.innerText = t.caption;
-    
     el.soundBtn.innerText = isSoundOn ? t.soundOn : t.soundOff;
     renderGames();
 }
 
-function toggleSound() {
-    isSoundOn = !isSoundOn;
-    el.bgMusic.muted = !isSoundOn;
-    if(isSoundOn) el.bgMusic.play().catch(()=>{});
-    const t = translations[currentLang];
-    el.soundBtn.innerText = isSoundOn ? t.soundOn : t.soundOff;
-}
-
-function applyTheme(t) {
-    document.body.className = t === 'dark' ? 'dark' : '';
-    localStorage.setItem('tibbplay_theme', t);
-}
-
-function applyFont(s) {
-    const sizes = { small: '14px', medium: '16px', large: '20px' };
-    document.body.style.fontSize = sizes[s];
-    localStorage.setItem('tibbplay_font', s);
-}
-
-// --- Initialization ---
 el.langSel.addEventListener('change', (e) => {
     currentLang = e.target.value;
     localStorage.setItem('tibbplay_lang', currentLang);
     render();
 });
 
-el.themeSel.addEventListener('change', (e) => applyTheme(e.target.value));
-el.fontSel.addEventListener('change', (e) => applyFont(e.target.value));
-el.soundBtn.addEventListener('click', toggleSound);
-
 el.search.addEventListener('input', (e) => {
     const term = e.target.value.toLowerCase();
-    filteredGames = GAMES_DATA.filter(g => 
-        g.title.toLowerCase().includes(term) || g.id.toString().includes(term)
-    );
+    filteredGames = GAMES_DATA.filter(g => g.title.toLowerCase().includes(term));
     renderGames();
 });
 
-// Start the app
-document.body.addEventListener('click', () => {
-    if (isSoundOn && el.bgMusic.paused) {
-        el.bgMusic.play().catch(err => console.log("Audio play prevented"));
-    }
-}, { once: true });
+el.themeSel.addEventListener('change', (e) => {
+    document.body.className = e.target.value === 'dark' ? 'dark' : '';
+    localStorage.setItem('tibbplay_theme', e.target.value);
+});
 
-// Init settings
+el.fontSel.addEventListener('change', (e) => {
+    const sizes = { small: '14px', medium: '16px', large: '20px' };
+    document.body.style.fontSize = sizes[e.target.value];
+    localStorage.setItem('tibbplay_font', e.target.value);
+});
+
+el.soundBtn.addEventListener('click', () => {
+    isSoundOn = !isSoundOn;
+    el.bgMusic.muted = !isSoundOn;
+    if(isSoundOn) el.bgMusic.play().catch(()=>{});
+    render();
+});
+
+// Init
+updatePoints();
+render();
+// Load saved settings
 const savedTheme = localStorage.getItem('tibbplay_theme') || 'light';
-applyTheme(savedTheme);
+document.body.className = savedTheme === 'dark' ? 'dark' : '';
 el.themeSel.value = savedTheme;
 
 const savedFont = localStorage.getItem('tibbplay_font') || 'medium';
-applyFont(savedFont);
+document.body.style.fontSize = (savedFont === 'small' ? '14px' : savedFont === 'large' ? '20px' : '16px');
 el.fontSel.value = savedFont;
 
-updatePoints();
-setInterval(updatePoints, 2000);
-render();
+document.body.addEventListener('click', () => {
+    if (isSoundOn && el.bgMusic.paused) el.bgMusic.play().catch(()=>{});
+}, { once: true });
 
 </script>
 </body>
