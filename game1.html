@@ -269,19 +269,39 @@
             if(n.innerText === questions[current].answer) n.className = 'btn correct';
         });
     }
-    function restartQuiz() { current = 0; score = 0; coins = 0; goldenScore = 0; updateStats(); render(); }
+        function restartQuiz() { 
+        current = 0; 
+        score = 0; 
+        coins = 0; 
+        goldenScore = 0; 
+        updateStats(); 
+        render(); 
+    }
+
     function goBack() { 
-    let allScores = JSON.parse(localStorage.getItem('tibbplay_score') || '{}');
-    if(typeof allScores !== 'object') allScores = { total: Number(allScores) || 0 };
-    allScores['game1'] = (Number(score) || 0) + (Number(coins) || 0);
-    localStorage.setItem('tibbplay_score', JSON.stringify(allScores));
-    window.location.href = 'door.html'; 
-}
-}
-    function nextQ() { if(current < questions.length) { current++; updateStats(); render(); } }
-    function prevQ() { if(current > 0) { current--; updateStats(); render(); } }
+        let allScores = JSON.parse(localStorage.getItem('tibbplay_score') || '{}');
+        if(typeof allScores !== 'object') allScores = { total: Number(allScores) || 0 };
+        allScores['game1'] = (Number(score) || 0) + (Number(coins) || 0);
+        localStorage.setItem('tibbplay_score', JSON.stringify(allScores));
+        window.location.href = 'door.html'; 
+    }
+
+    function nextQ() { 
+        if(current < questions.length) { 
+            current++; 
+            updateStats(); 
+            render(); 
+        } 
+    }
+
+    function prevQ() { 
+        if(current > 0) { 
+            current--; 
+            updateStats(); 
+            render(); 
+        } 
+    }
     
     render();
 </script>
-</body>
-</html>
+
