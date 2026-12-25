@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>درگاه بازی‌های طب‌پلی</title>
     <style>
-        /* حفظ دقیق استایل‌های شما */
         :root {
             --primary-color: #2d5a27;
             --accent-color: #d4af37;
             --bg-color: #f4f4f4;
             --text-color: #333;
             --card-bg: #ffffff;
-            --font-size: 16px;
         }
 
         body.dark {
@@ -27,22 +25,30 @@
             color: var(--text-color);
             margin: 0;
             padding: 0;
-            font-size: var(--font-size);
-            transition: background 0.3s, color 0.3s;
+            transition: all 0.3s ease;
         }
 
         header {
             background-color: var(--primary-color);
             color: white;
-            padding: 20px;
+            padding: 25px 15px;
             text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
+        .container { max-width: 900px; margin: 0 auto; padding: 15px; }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            padding: 12px 25px;
+            background: var(--accent-color);
+            color: #000;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
         .controls {
@@ -53,41 +59,30 @@
             justify-content: center;
             background: var(--card-bg);
             padding: 15px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
         select, input, button {
             padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            font-family: inherit;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            outline: none;
         }
 
-        #search { width: 100%; max-width: 300px; }
-
-        .stats-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding: 10px 20px;
-            background: var(--accent-color);
-            color: #000;
-            border-radius: 50px;
-            font-weight: bold;
-        }
+        #search { width: 100%; max-width: 250px; }
 
         .games-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 15px;
         }
 
         .card {
             background: var(--card-bg);
             padding: 15px;
-            border-radius: 12px;
+            border-radius: 15px;
             text-decoration: none;
             color: var(--text-color);
             display: flex;
@@ -95,42 +90,34 @@
             align-items: center;
             text-align: center;
             transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-        }
-
-        .card .icon { font-size: 2rem; margin-bottom: 10px; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.15); }
+        .card .icon { font-size: 2.5rem; margin-bottom: 8px; }
         .card .title { font-weight: bold; font-size: 0.9rem; }
-        .card .meta { font-size: 0.75rem; opacity: 0.7; }
+        .card .meta { font-size: 0.75rem; opacity: 0.7; margin-top: 5px; }
 
-        .empty { text-align: center; padding: 40px; opacity: 0.6; }
+        footer { text-align: center; padding: 40px 20px; opacity: 0.7; font-size: 0.85rem; }
+        .contact-links a { color: var(--accent-color); text-decoration: none; margin: 0 10px; font-weight: bold; }
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            font-size: 0.8rem;
-            opacity: 0.7;
-        }
-
-        .contact-links { margin-top: 10px; }
-        .contact-links a { color: var(--accent-color); text-decoration: none; margin: 0 10px; }
-
-        /* Mobile adjustments */
         @media (max-width: 480px) {
             .games-grid { grid-template-columns: repeat(2, 1fr); }
-            .controls { flex-direction: column; align-items: stretch; }
+            .controls { flex-direction: column; }
+            #search { max-width: 100%; }
         }
     </style>
 </head>
 <body>
 
+<audio id="bgMusic" loop>
+    <source src="ney_music.mp3" type="audio/mpeg">
+</audio>
+
 <header>
     <h1 id="brand">طب‌پلی</h1>
-    <p id="tagline">در حال بارگذاری...</p>
+    <p id="tagline">در حال بارگذاری دانشنامه...</p>
 </header>
 
 <div class="container">
@@ -142,11 +129,11 @@
     <div class="controls">
         <input type="text" id="search" placeholder="جستجو...">
         <select id="language">
-            <option value="fa">فارسی</option>
-            <option value="ar">العربية</option>
-            <option value="en">English</option>
-            <option value="hi">हिन्दी</option>
-            <option value="zh">中文</option>
+            <option value="fa">🇮🇷 فارسی</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="zh">🇨🇳 中文</option>
         </select>
         <select id="fontSize">
             <option value="small">کوچک</option>
@@ -154,22 +141,19 @@
             <option value="large">بزرگ</option>
         </select>
         <select id="theme">
-            <option value="light">روشن</option>
-            <option value="dark">تاریک</option>
+            <option value="light">☀️ روشن</option>
+            <option value="dark">🌙 تاریک</option>
         </select>
-        <button id="sound">🔊 صدا: روشن</button>
+        <button id="soundBtn">🔊 صدا: روشن</button>
     </div>
 
-    <div class="controls">
-        <label id="searchLabel">جستجوی بازی</label>
-        <span id="count">0 از 0 بازی</span>
+    <div class="controls" style="background:transparent; box-shadow:none; padding:0;">
+        <span id="countText" style="font-size: 0.85rem; opacity:0.8;">0 از 0 بازی</span>
     </div>
 
-    <div id="games" class="games-grid">
-        <!-- بازی‌ها اینجا قرار می‌گیرند -->
-    </div>
+    <div id="games" class="games-grid"></div>
 
-    <div id="sectionCaption" style="text-align:center; margin-top:30px; opacity:0.7;"></div>
+    <div id="sectionCaption" style="text-align:center; margin-top:30px; opacity:0.7; font-size:0.9rem;"></div>
 </div>
 
 <footer>
@@ -182,352 +166,212 @@
 </footer>
 
 <script>
-/* --- بخش منطق برنامه (اصلاح شده و کامل) --- */
-(function gateGuard(){
-    try {
-        if(localStorage.getItem('tibb_entered_through_door') !== 'true'){
-            localStorage.setItem('tibb_entered_through_door','true');
-            window.location.replace('index.html');
-        }
-    } catch(e) {}
-})();
-
-(function(){
 'use strict';
-const $ = id => document.getElementById(id);
-const storage = {
-    get(k) { try { return localStorage.getItem(k); } catch(_) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch(_) { } }
-};
+
+// --- Data Configuration ---
+const GAMES_DATA = [
+    { id: 1, title: "ارکان اربعه", icon: "🏛️", link: "game1.html", type: "encyclopedia" },
+    { id: 2, title: "سته ضروریه", icon: "⚖️", link: "game2.html", type: "encyclopedia" },
+    { id: 3, title: "مزاج‌شناسی پایه", icon: "🌡️", link: "game3.html", type: "encyclopedia" },
+    { id: 4, title: "مزاج‌سنج اختصاصی", icon: "🧪", link: "game4.html", type: "game" },
+    { id: 5, title: "امزجه و اخلاط", icon: "💧", link: "game5.html", type: "encyclopedia" },
+    { id: 6, title: "اعضای بدن و مزاج", icon: "🦴", link: "game6.html", type: "game" },
+    { id: 7, title: "دانشنامه اول", icon: "📖", link: "2_1152921504662734235.pdf", type: "pdf" },
+    { id: 8, title: "دانشنامه دوم", icon: "📚", link: "zalo-darmani.pdf", type: "pdf" }
+];
 
 const translations = {
     fa: {
-        brand: 'طب‌پلی',
-        tagline: 'طب، علم سلامتی؛ فعال‌سازی دانشنامه جامع',
-        section: 'درگاه بازی‌ها',
+        brand: 'طب‌پلی', tagline: 'در حال بارگذاری دانشنامه...', section: 'درگاه بازی‌ها',
         caption: 'بازی موردنظر خود را انتخاب کنید و یادگیری را آغاز کنید.',
-        search: 'جستجو بر اساس نام یا شمارهٔ بازی…',
-        searchLabel: 'جستجوی بازی',
-        points: 'امتیاز صندوق',
-        count: (n, total) => `${n} بازی از ${total} بازی`,
-        empty: 'بازی‌ای با این عبارت پیدا نشد.',
-        game: 'بازی',
-        small: 'کوچک',
-        medium: 'متوسط',
-        large: 'بزرگ',
-        light: 'حالت روشن',
-        dark: 'حالت تاریک',
-        soundOn: '🔊 صدا: روشن',
-        soundOff: '🔇 صدا: خاموش',
-        contact: 'ارتباط با ما (ایتا)',
-        email: 'ایمیل پشتیبانی',
-        footer: '© تمامی حقوق برای طب‌پلی محفوظ است.',
-        titles: ['ارکان اربعه', 'ستهٔ ضروریه', 'مزاج‌شناسی پایه', 'مزاج‌سنج اختصاصی', 'امزجه و اخلاط', 'اعضای بدن و مزاج'],
-        encyclopedia: 'دانشنامه جامع',
-        generic: n => `دانش سلامت ${n}`
+        search: 'جستجو بر اساس نام یا شماره...', searchLabel: 'جستجو',
+        points: 'امتیاز صندوق:', count: (n, t) => `${n} از ${t} بازی`,
+        empty: 'بازی‌ای پیدا نشد.', game: 'بازی', small: 'کوچک', medium: 'متوسط', large: 'بزرگ',
+        light: 'روشن', dark: 'تاریک', soundOn: '🔊 صدا: روشن', soundOff: '🔇 صدا: خاموش',
+        contact: 'ایتا', email: 'ایمیل', footer: '© تمامی حقوق برای طب‌پلی محفوظ است.',
+        titles: ['ارکان اربعه', 'سته ضروریه', 'مزاج‌شناسی پایه', 'مزاج‌سنج اختصاصی', 'امزجه و اخلاط', 'اعضای بدن و مزاج'],
+        encyclopedia: 'دانشنامه جامع', generic: n => `دانش سلامت ${n}`
     },
     ar: {
-        brand: 'طب‌پلی',
-        tagline: 'الطب، علم الصحة؛ تفعيل الموسوعة الشاملة',
-        section: 'بوابة الألعاب',
-        caption: 'اختر لعبتك وابدأ رحلة التعلّم.',
-        search: 'ابحث باسم اللعبة أو رقمها…',
-        searchLabel: 'البحث عن لعبة',
-        points: 'نقاط الصندوق',
-        count: (n, total) => `${n} من ${total} لعبة`,
-        empty: 'لم يتم العثور على ألعاب مطابقة.',
-        game: 'اللعبة',
-        small: 'صغير',
-        medium: 'متوسط',
-        large: 'كبير',
-        light: 'الوضع الفاتح',
-        dark: 'الوضع الداكن',
-        soundOn: '🔊 الصوت: مفعّل',
-        soundOff: '🔇 الصوت: متوقف',
-        contact: 'تواصل معنا (إيتا)',
-        email: 'البريد الإلكتروني للدعم',
-        footer: '© جميع الحقوق محفوظة لطب‌پلی.',
-        titles: ['الأركان الأربعة', 'الستة الضرورية', 'أساسيات الأمزجة', 'اختبار المزاج الشخصي', 'الأمزجة والأخلاط', 'أعضاء الجسم والمزاج'],
-        encyclopedia: 'الموسوعة الشاملة',
-        generic: n => `معارف الصحة ${n}`
+        brand: 'طب‌پلی', tagline: 'الطب، علم الصحة؛ تفعيل الموسوعة الشاملة', section: 'بوابة الألعاب',
+        caption: 'اختر لعبتك وابدأ رحلة التعلّم.', search: 'بحث...', searchLabel: 'بحث',
+        points: 'نقاط الصندوق:', count: (n, t) => `${n} من ${t} لعبة`,
+        empty: 'لم يتم العثور على شيء.', game: 'لعبة', small: 'صغير', medium: 'متوسط', large: 'كبير',
+        light: 'فاتح', dark: 'داكن', soundOn: '🔊 الصوت: مفعّل', soundOff: '🔇 الصوت: متوقف',
+        contact: 'إيتا', email: 'البريد', footer: '© جميع الحقوق محفوظة.',
+        titles: ['الأركان الأربعة', 'الستة الضرورية', 'أساسيات الأمزجة', 'اختبار المزاج', 'الأمزجة والأخلاط', 'أعضاء الجسم'],
+        encyclopedia: 'الموسوعة', generic: n => `معرفة ${n}`
     },
     en: {
-        brand: 'TibbPlay',
-        tagline: 'Medicine, health science; activating the comprehensive encyclopedia',
-        section: 'Game library',
-        caption: 'Choose a game and begin your learning journey.',
-        search: 'Search by game name or number…',
-        searchLabel: 'Search games',
-        points: 'Chest points',
-        count: (n, total) => `${n} of ${total} games`,
-        empty: 'No matching games found.',
-        game: 'Game',
-        small: 'Small',
-        medium: 'Medium',
-        large: 'Large',
-        light: 'Light mode',
-        dark: 'Dark mode',
-        soundOn: '🔊 Sound: on',
-        soundOff: '🔇 Sound: off',
-        contact: 'Contact us (Eitaa)',
-        email: 'Support email',
-        footer: '© All rights reserved by TibbPlay.',
-        titles: ['Four Pillars', 'Six Essentials', 'Basic Temperament', 'Personal Temperament Test', 'Temperaments & Humors', 'Body Organs & Temperament'],
-        encyclopedia: 'Comprehensive Encyclopedia',
-        generic: n => `Health knowledge ${n}`
+        brand: 'TibbPlay', tagline: 'Medicine & Health Science', section: 'Game Library',
+        caption: 'Choose a game and start learning.', search: 'Search...', searchLabel: 'Search',
+        points: 'Chest Points:', count: (n, t) => `${n} of ${t} games`,
+        empty: 'No games found.', game: 'Game', small: 'Small', medium: 'Medium', large: 'Large',
+        light: 'Light', dark: 'Dark', soundOn: '🔊 Sound: ON', soundOff: '🔇 Sound: OFF',
+        contact: 'Eitaa', email: 'Email', footer: '© All rights reserved.',
+        titles: ['4 Pillars', '6 Essentials', 'Basic Temperament', 'Temperament Test', 'Humors', 'Body Organs'],
+        encyclopedia: 'Encyclopedia', generic: n => `Health ${n}`
     },
     hi: {
-        brand: 'तिब्बप्ले',
-        tagline: 'चिकित्सा, स्वास्थ्य विज्ञान; व्यापक विश्वकोश सक्रिय करें',
-        section: 'खेल सूची',
-        caption: 'एक खेल चुनें और सीखना शुरू करें।',
-        search: 'खेल के नाम या नंबर से खोजें…',
-        searchLabel: 'खेल खोजें',
-        points: 'चेस्ट अंक',
-        count: (n, total) => `${total} में से ${n} खेल`,
-        empty: 'कोई मेल खाता खेल नहीं मिला।',
-        game: 'खेल',
-        small: 'छोटा',
-        medium: 'मध्यम',
-        large: 'बड़ा',
-        light: 'लाइट मोड',
-        dark: 'डार्क मोड',
-        soundOn: '🔊 ध्वनि: चालू',
-        soundOff: '🔇 ध्वनि: बंद',
-        contact: 'संपर्क करें (ईता)',
-        email: 'सहायता ईमेल',
-        footer: '© तिब्बप्ले सर्वाधिकार सुरक्षित।',
-        titles: ['चार स्तंभ', 'छह आवश्यक सिद्धांत', 'मूल स्वभाव', 'व्यक्तिगत स्वभाव परीक्षण', 'स्वभाव और रस', 'शरीर के अंग और स्वभाव'],
-        encyclopedia: 'व्यापक विश्वकोश',
-        generic: n => `स्वास्थ्य ज्ञान ${n}`
+        brand: 'तिब्बप्ले', tagline: 'स्वास्थ्य विज्ञान', section: 'खेल पुस्तकालय',
+        caption: 'एक खेल चुनें और सीखना शुरू करें।', search: 'खोजें...', searchLabel: 'खोजें',
+        points: 'चेस्ट अंक:', count: (n, t) => `${t} में से ${n}`,
+        empty: 'कोई खेल नहीं मिला।', game: 'खेल', small: 'छोटा', medium: 'मध्यम', large: 'बड़ा',
+        light: 'हल्का', dark: 'गहरा', soundOn: '🔊 ध्वनि: चालू', soundOff: '🔇 ध्वनि: बंद',
+        contact: 'इता', email: 'ईमेल', footer: '© सर्वाधिकार सुरक्षित।',
+        titles: ['चार स्तंभ', 'छह आवश्यक', 'तापमान आधार', 'तापमान परीक्षण', 'वात पित्त कफ', 'शरीर अंग'],
+        encyclopedia: 'विश्वकोश', generic: n => `स्वास्थ्य ${n}`
     },
     zh: {
-        brand: 'TibbPlay',
-        tagline: '医学与健康科学；开启综合百科全书',
-        section: '游戏中心',
-        caption: '选择一款游戏，开始学习之旅。',
-        search: '按游戏名称或编号搜索…',
-        searchLabel: '搜索游戏',
-        points: '宝箱积分',
-        count: (n, total) => `共 ${total} 款中的 ${n} 款`,
-        empty: '没有找到符合条件的游戏。',
-        game: '游戏',
-        small: '小',
-        medium: '中',
-        large: '大',
-        light: '浅色模式',
-        dark: '深色模式',
-        soundOn: '🔊 声音：开',
-        soundOff: '🔇 声音：关',
-        contact: '联系我们（Eitaa）',
-        email: '支持邮箱',
-        footer: '© TibbPlay 版权所有。',
-        titles: ['四大支柱', '六项要则', '基础体质学', '个人体质测试', '体质与体液', '身体器官与体质'],
-        encyclopedia: '综合百科全书',
-        generic: n => `健康知识 ${n}`
+        brand: 'TibbPlay', tagline: '医学与健康科学', section: '游戏库',
+        caption: '选择一个游戏并开始学习。', search: '搜索...', searchLabel: '搜索',
+        points: '宝箱积分:', count: (n, t) => `${t} 个游戏中的 ${n} 个`,
+        empty: '未找到游戏。', game: '游戏', small: '小', medium: '中', large: '大',
+        light: '浅色', dark: '深色', soundOn: '🔊 音量: 开', soundOff: '🔇 音量: 关',
+        contact: 'Eitaa', email: '电子邮件', footer: '© 版权所有。',
+        titles: ['四大支柱', '六要素', '基本体质', '体质测试', '体液学', '身体器官'],
+        encyclopedia: '百科全书', generic: n => `健康 ${n}`
     }
 };
 
-const icons = ['🌿', '🌡️', '🔥', '🧭', '⚖️', '🧬', '🍃', '💧', '🌙', '☀️', '🫀', '🧠', '🥗', '🏃', '🌼', '📖'];
+// --- State Management ---
+let currentLang = localStorage.getItem('tibbplay_lang') || 'fa';
+let isSoundOn = true;
+let filteredGames = [...GAMES_DATA];
 
-function langSafe(value) { return Object.hasOwn(translations, value) ? value : 'fa'; }
+// --- Elements ---
+const el = {
+    brand: document.getElementById('brand'),
+    tagline: document.getElementById('tagline'),
+    pointsVal: document.getElementById('pointsValue'),
+    pointsLbl: document.getElementById('pointsLabel'),
+    gamesGrid: document.getElementById('games'),
+    search: document.getElementById('search'),
+    langSel: document.getElementById('language'),
+    fontSel: document.getElementById('fontSize'),
+    themeSel: document.getElementById('theme'),
+    soundBtn: document.getElementById('soundBtn'),
+    countTxt: document.getElementById('countText'),
+    caption: document.getElementById('sectionCaption'),
+    bgMusic: document.getElementById('bgMusic')
+};
 
-let lang = langSafe(storage.get('userLang') || storage.get('tibbplay_language') || 'fa');
-let query = '';
+// --- Core Functions ---
 
-function titleFor(n, t) {
-    if (n <= 6) return t.titles[n - 1];
-    if (n === 100) return t.encyclopedia;
-    return t.generic(n);
+function init() {
+    // Setup Language
+    el.langSel.value = currentLang;
+    el.langSel.addEventListener('change', (e) => {
+        currentLang = e.target.value;
+        localStorage.setItem('tibbplay_lang', currentLang);
+        render();
+    });
+
+    // Setup Theme
+    const savedTheme = localStorage.getItem('tibbplay_theme') || 'light';
+    el.themeSel.value = savedTheme;
+    applyTheme(savedTheme);
+    el.themeSel.addEventListener('change', (e) => applyTheme(e.target.value));
+
+    // Setup Font
+    const savedFont = localStorage.getItem('tibbplay_font') || 'medium';
+    el.fontSel.value = savedFont;
+    applyFont(savedFont);
+    el.fontSel.addEventListener('change', (e) => applyFont(e.target.value));
+
+    // Setup Search
+    el.search.addEventListener('input', () => {
+        const term = el.search.value.toLowerCase();
+        filteredGames = GAMES_DATA.filter(g => 
+            g.title.toLowerCase().includes(term) || g.id.toString().includes(term)
+        );
+        renderGames();
+    });
+
+    // Setup Sound
+    el.soundBtn.addEventListener('click', toggleSound);
+    document.body.addEventListener('click', () => {
+        if (isSoundOn && el.bgMusic.paused) el.bgMusic.play().catch(()=>{});
+    }, { once: true });
+
+    // Update Points (Crucial: checks both old and new keys)
+    updatePoints();
+    setInterval(updatePoints, 2000);
+
+    render();
 }
 
-function numberText(n) {
-    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0, useGrouping: false }).format(n);
+function applyTheme(t) {
+    document.body.className = t === 'dark' ? 'dark' : '';
+    localStorage.setItem('tibbplay_theme', t);
 }
 
-function render() {
-    const t = translations[lang];
-    const fragment = document.createDocumentFragment();
-    const needle = query.trim().toLocaleLowerCase();
-    let visible = 0;
-
-    for (let n = 1; n <= 100; n++) {
-        const title = titleFor(n, t);
-        const idText = String(n);
-        const href = `game${n}.html`;
-        const searchable = `${title} ${n} ${idText} ${href}`.toLocaleLowerCase();
-
-        if (needle && !searchable.includes(needle)) continue;
-        visible++;
-
-        const a = document.createElement('a');
-        a.className = 'card';
-        a.href = href;
-        a.setAttribute('aria-label', `${title} — ${t.game} ${numberText(n)}`);
-
-        const icon = document.createElement('span');
-        icon.className = 'icon';
-        icon.setAttribute('aria-hidden', 'true');
-        icon.textContent = n === 100 ? '📚' : icons[(n - 1) % icons.length];
-
-        const info = document.createElement('span');
-        info.className = 'card-info';
-
-        const titleEl = document.createElement('span');
-        titleEl.className = 'title';
-        titleEl.textContent = title;
-
-        const meta = document.createElement('span');
-        meta.className = 'meta';
-        meta.textContent = `${t.game} ${numberText(n)}`;
-
-        info.append(titleEl, meta);
-        a.append(icon, info);
-        fragment.append(a);
-    }
-
-    if (!visible) {
-        const msg = document.createElement('div');
-        msg.className = 'empty';
-        msg.textContent = t.empty;
-        fragment.append(msg);
-    }
-    const container = $('games');
-    if (container) container.replaceChildren(fragment);
+function applyFont(s) {
+    const sizes = { small: '14px', medium: '16px', large: '20px' };
+    document.body.style.fontSize = sizes[s];
+    localStorage.setItem('tibbplay_font', s);
 }
 
-function getTotalPointsFromStorage() {
-    const raw = storage.get('tibbplay_points');
-    if (raw) {
-        try {
-            const parsed = JSON.parse(raw);
-            if (typeof parsed === 'object') return parsed.total || 0;
-            return Number(raw) || 0;
-        } catch (e) { return Number(raw) || 0; }
-    }
-    const oldRaw = storage.get('tibbplay_score');
-    return oldRaw ? Number(oldRaw) : 0;
+function toggleSound() {
+    isSoundOn = !isSoundOn;
+    el.bgMusic.muted = !isSoundOn;
+    el.soundBtn.innerText = isSoundOn ? 
+        translations[currentLang].soundOn.replace('🔊', '🔊').replace('🔇', '🔇') : 
+        translations[currentLang].soundOff;
+    
+    // Real-time UI Update for sound button text
+    const t = translations[currentLang];
+    el.soundBtn.innerText = isSoundOn ? (t.soundOn) : (t.soundOff);
 }
 
 function updatePoints() {
-    const t = translations[lang];
-    const val = getTotalPointsFromStorage();
-    const valEl = $('pointsValue');
-    if(valEl) valEl.textContent = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(val);
-    const lblEl = $('pointsLabel');
-    if(lblEl) lblEl.textContent = t.points;
+    // Check both potential keys to ensure compatibility with all game versions
+    const p1 = localStorage.getItem('tibbplay_score') || 0;
+    const p2 = localStorage.getItem('tibbplay_points') || 0;
+    const total = Math.max(parseInt(p1) || 0, parseInt(p2) || 0);
+    el.pointsVal.innerText = total;
 }
 
-function applyLanguage() {
-    const t = translations[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr';
-    document.title = `${t.brand} | ${t.section}`;
+function render() {
+    const t = translations[currentLang];
+    el.brand.innerText = t.brand;
+    el.tagline.innerText = t.tagline;
+    el.pointsLbl.innerText = t.points;
+    el.caption.innerText = t.caption;
+    el.countTxt.innerText = t.count(0, GAMES_DATA.length);
     
-    if($('brand')) $('brand').textContent = t.brand;
-    if($('tagline')) $('tagline').textContent = t.tagline;
-    if($('sectionTitle')) $('sectionTitle').textContent = t.section;
-    if($('sectionCaption')) $('sectionCaption').textContent = t.caption;
-    if($('search')) $('search').placeholder = t.search;
-    if($('searchLabel')) $('searchLabel').textContent = t.searchLabel;
-    if($('contactLink')) $('contactLink').textContent = t.contact;
-    if($('emailLink')) $('emailLink').textContent = t.email;
-    if($('footerText')) $('footerText').textContent = t.footer;
+    // Set Sound Button Text
+    el.soundBtn.innerText = isSoundOn ? t.soundOn : t.soundOff;
+
+    renderGames();
+}
+
+function renderGames() {
+    const t = translations[currentLang];
+    el.gamesGrid.innerHTML = '';
     
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        if(t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
-    });
-
-    if(window.tibbSoundEnabled !== undefined) {
-        if($('sound')) $('sound').textContent = window.tibbSoundEnabled ? t.soundOn : t.soundOff;
+    if (filteredGames.length === 0) {
+        el.gamesGrid.innerHTML = `<div class="empty">${t.empty}</div>`;
+        el.countTxt.innerText = t.count(0, GAMES_DATA.length);
+        return;
     }
-    render();
-    updatePoints();
-}
 
-function updateSoundButton() {
-    const t = translations[lang];
-    const btn = $('sound');
-    if(btn) {
-        btn.textContent = window.tibbSoundEnabled ? t.soundOn : t.soundOff;
-    }
-}
-
-function setSize(value, persist = true) {
-    const v = Object.hasOwn(sizes, value) ? value : 'medium';
-    if($('fontSize')) $('fontSize').value = v;
-    document.documentElement.style.setProperty('--font-size', sizes[v]);
-    if (persist) storage.set('tibbplay_font_size', v);
-}
-
-function setTheme(value, persist = true) {
-    const v = value === 'dark' ? 'dark' : 'light';
-    if($('theme')) $('theme').value = v;
-    document.body.classList.toggle('dark', v === 'dark');
-    if (persist) storage.set('tibbplay_theme', v);
-}
-
-// Listeners
-if($('language')) {
-    $('language').addEventListener('change', e => {
-        lang = langSafe(e.target.value);
-        storage.set('userLang', lang);
-        storage.set('tibbplay_language', lang);
-        applyLanguage();
+    filteredGames.forEach(game => {
+        const card = document.createElement('a');
+        card.className = 'card';
+        card.href = game.link;
+        card.innerHTML = `
+            <div class="icon">${game.icon}</div>
+            <div class="title">${game.title}</div>
+            <div class="meta">${game.type === 'pdf' ? '📄 PDF' : t.game}</div>
+        `;
+        el.gamesGrid.appendChild(card);
     });
+
+    el.countTxt.innerText = t.count(filteredGames.length, GAMES_DATA.length);
 }
 
-if($('search')) {
-    $('search').addEventListener('input', e => {
-        query = e.target.value;
-        render();
-    });
-}
-
-if($('fontSize')) $('fontSize').addEventListener('change', e => setSize(e.target.value));
-if($('theme')) $('theme').addEventListener('change', e => setTheme(e.target.value));
-
-if($('sound')) {
-    $('sound').addEventListener('click', () => {
-        window.tibbSoundEnabled = !window.tibbSoundEnabled;
-        storage.set('sound', String(window.tibbSoundEnabled));
-        storage.set('tibbplay_sound', String(window.tibbSoundEnabled));
-        updateSoundButton();
-    });
-}
-
-// Initialization
-window.tibbSoundEnabled = storage.get('sound') !== 'false' && storage.get('tibbplay_sound') !== 'false';
-setSize(storage.get('tibbplay_font_size') || 'medium', false);
-setTheme(storage.get('tibbplay_theme') || storage.get('userTheme') || 'light', false);
-applyLanguage();
-updateSoundButton();
-
-// Sync across tabs
-window.addEventListener('storage', e => {
-    if (!e.key) return;
-    const keys = ['tibbplay_points', 'userLang', 'tibbplay_language', 'sound', 'tibbplay_sound', 'tibbplay_theme', 'userTheme', 'tibbplay_font_size'];
-    if (keys.includes(e.key)) {
-        if (e.key === 'sound' || e.key === 'tibbplay_sound') {
-            window.tibbSoundEnabled = storage.get('sound') !== 'false' && storage.get('tibbplay_sound') !== 'false';
-            updateSoundButton();
-        }
-        if (e.key === 'tibbplay_theme' || e.key === 'userTheme') setTheme(storage.get('tibbplay_theme') || storage.get('userTheme') || 'light', false);
-        if (e.key === 'tibbplay_font_size') setSize(storage.get('tibbplay_font_size') || 'medium', false);
-        
-        const storedLang = storage.get('userLang') || storage.get('tibbplay_language');
-        if (storedLang) {
-            const next = langSafe(storedLang);
-            if (next !== lang) {
-                lang = next;
-                if($('language')) $('language').value = next;
-                applyLanguage();
-            }
-        }
-        updatePoints();
-        render();
-    }
-});
+init();
 })();
 </script>
 </body>
