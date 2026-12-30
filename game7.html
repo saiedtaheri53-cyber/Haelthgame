@@ -193,7 +193,7 @@
 
             if (isAdjacent) {
                 // جابجایی
-                [tiles[index], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[index]];
+                [tiles[index], tiles[emptyIndex]] = [tiles[emptyIndex], tiles[door]];
                 renderBoard();
                 checkWin();
             }
