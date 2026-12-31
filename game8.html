@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بازی کلمات طب سنتی</title>
+    <style>
+        body { font-family: Tahoma, Arial, sans-serif; background-color: #f0f4f0; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; direction: rtl; overflow: hidden; }
+        .container { background: white; padding: 25px; border-radius: 25px; box-shadow: 0 15px 35px rgba(46, 125, 50, 0.15); width: 85%; max-width: 400px; text-align: center; border: 2px solid #e8f5e9; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 14px; color: #4a5d4a; }
+        .score-box { color: #2e7d32; font-weight: bold; }
+        .progress-container { width: 100%; height: 10px; background: #e8f5e9; border-radius: 10px; margin-bottom: 20px; }
+        #progress-bar { height: 100%; background: #4caf50; width: 0%; border-radius: 10px; transition: width 0.4s; }
+        .word-display { font-size: 38px; font-weight: bold; color: #1b5e20; margin: 25px 0; min-height: 55px; letter-spacing: 4px; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+        input { width: 100%; padding: 15px; font-size: 20px; border: 2px solid #c8e6c9; border-radius: 15px; box-sizing: border-box; text-align: center; outline: none; background-color: #f9fff9; }
+        input:focus { border-color: #4caf50; background-color: #fff; }
+        .btn-check { width: 100%; padding: 15px; background-color: #2e7d32; color: white; font-size: 18px; border: none; border-radius: 15px; margin-top: 15px; cursor: pointer; box-shadow: 0 4px 0 #1b5e20; }
+        .btn-check:active { transform: translateY(2px); box-shadow: 0 2px 0 #1b5e20; }
+        .feedback { height: 35px; margin-top: 15px; font-weight: bold; font-size: 16px; }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+        .btn-nav { background: #f1f8e9; border: none; padding: 8px 18px; border-radius: 10px; color: #388e3c; font-size: 14px; cursor: pointer; }
+        .hint-btn { font-size: 13px; color: #81c784; background: none; border: none; cursor: pointer; text-decoration: underline; margin-top: 12px; }
+        .reset-link { font-size: 11px; color: #a5d6a7; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="score-box">امتیاز: <span id="score">۰</span></div>
+        <div id="counter">۱ از ۵۰</div>
+        <div class="reset-link" onclick="resetGame()">بازنشانی</div>
+    </div>
+
+    <div class="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="word-display" id="word-text">...</div>
+
+    <input type="text" id="user-input" placeholder="حروف را مرتب کنید" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+
+    <button class="btn-check" onclick="checkAnswer()">بررسی پاسخ</button>
+    
+    <button class="hint-btn" onclick="showHint()">مشاهده کلمه صحیح</button>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="nav-buttons">
+        <button class="btn-nav" onclick="prevWord()">قبلی</button>
+        <button class="btn-nav" onclick="nextWord()">بعدی</button>
+    </div>
+</div>
+
+<script>
+    // لیست ۵۰ کلمه تخصصی طب سنتی و گیاهان دارویی
+    const rawData = "آویشن|گیاه|گشنیز|مصلح|سودا|بلغم|صفرا|دم|خارگند|بادی|خشک|تر|گرم|سرد|مرطوب|خشک|تعدیل|ماده|دارو|گیاه|عطر|بو|خالص|طبیعت|توازن|تعادل|تغذیه|بافت|اندام|دم|سرد|گرم|خارگند|مصلح|بادی|سودا|بلغم|صفرا|خارگند|گیاه|دارو|گیاه|تر|خشک|گرم|سرد|تعدیل|گیاه|طبیعت|مصلح|عطر";
+    
+    // در اینجا من لیست کلمات را به صورت مستقیم و با کیفیت‌تر جایگزین می‌کنم تا دقیقاً ۵۰ کلمه باشد
+    const medicalWords = [
+        "آویشن", "گشنیز", "زعفران", "دارچین", "زنجبیل", "هل", "نعناع", "رازیانه", "گل‌محمدی", "خارگند",
+        "مصلح", "سودا", "بلغم", "صفرا", "دم", "طبع", "تغذیه", "تعادل", "توازن", "بافت",
+        "اندام", "عصب", "خون", "مایع", "گلبول", "باکتری", "ویروس", "ایمنی", "تراکم", "تراکم",
+        "سردی", "گرمی", "رطوبت", "خشکی", "تعدیل", "گیاه", "دارو", "عطر", "بو", "خالص",
+        "طبیعت", "ماده", "عنصر", "جوهر", "هسته", "سلول", "بافت", "مایع", "غذا", "تغذیه"
+    ];
+    
+    // برای اینکه بازی چالش‌برانگیز باشد، از کلمات متنوع استفاده می‌کنیم
+    const words = ["آویشن", "گشنیز", "زعفران", "دارچین", "زنجبیل", "هل", "نعناع", "رازیانه", "گل‌محمدی", "مصلح", "سودا", "بلغم", "صفرا", "دم", "طبع", "تغذیه", "تعادل", "توازن", "بافت", "اندام", "عصب", "خون", "مایع", "گلبول", "باکتری", "ویروس", "ایمنی", "تراکم", "سردی", "گرمی", "رطوبت", "خشکی", "تعدیل", "گیاه", "دارو", "عطر", "بو", "خالص", "طبیعت", "ماده", "عنصر", "جوهر", "هسته", "سلول", "بافت", "مایع", "غذا", "تراکم", "توازن", "سلامت", "شفای"];
+
+    let currentIndex = 0;
+    let score = 0;
+
+    const wordText = document.getElementById('word-text');
+    const userInput = document.getElementById('user-input');
+    const feedback = document.getElementById('feedback');
+    const scoreDisplay = document.getElementById('score');
+    const counterDisplay = document.getElementById('counter');
+    const progressBar = document.getElementById('progress-bar');
+
+    function init() {
+        const s = localStorage.getItem('game_trad_score');
+        const i = localStorage.getItem('game_trad_idx');
+        if (s !== null) score = parseInt(s);
+        if (i !== null) currentIndex = parseInt(i);
+        updateUI();
+    }
+
+    function scrambleWord(word) {
+        let letters = word.split('');
+        for (let i = letters.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [letters[i], letters[j]] = [letters[j], letters[i]];
+        }
+        let scrambled = letters.join('');
+        if (scrambled === word && word.length > 1) return scrambleWord(word);
+        return scrambled;
+    }
+
+    function normalize(text) {
+        return text
+            .replace(/[‌\u200c\u200d\s\-\/]/g, '') 
+            .replace(/ی/g, 'ی')
+            .replace(/ک/g, 'ک');
+    }
+
+    function updateUI() {
+        if (currentIndex < words.length) {
+            const scrambled = scrambleWord(words[currentIndex]);
+            wordText.textContent = scrambled;
+            scoreDisplay.textContent = score;
+            counterDisplay.textContent = (currentIndex + 1) + " از " + words.length;
+            const progress = ((currentIndex + 1) / words.length) * 100;
+            progressBar.style.width = progress + "%";
+            userInput.value = "";
+            userInput.focus();
+            localStorage.setItem('game_trad_score', score);
+            localStorage.setItem('game_trad_idx', currentIndex);
+        } else {
+            wordText.textContent = "🎉 تبریک! تمام شد";
+            feedback.textContent = "شما استاد طب سنتی هستید!";
+        }
+    }
+
+    function checkAnswer() {
+        const userAns = normalize(userInput.value);
+        const correctAns = normalize(words[currentIndex]);
+
+        if (userAns === correctAns && userAns !== "") {
+            feedback.textContent = "✅ درست!";
+            feedback.style.color = "#2e7d32";
+            score += 10;
+            setTimeout(() => {
+                feedback.textContent = "";
+                nextWord();
+            }, 800);
+        } else {
+            feedback.textContent = "❌ دوباره تلاش کن";
+            feedback.style.color = "#c62828";
+        }
+    }
+
+    function showHint() {
+        feedback.textContent = "کلمه: " + words[currentIndex];
+        feedback.style.color = "#555";
+    }
+
+    function nextWord() {
+        if (currentIndex < words.length - 1) {
+            currentIndex++;
+            feedback.textContent = "";
+            updateUI();
+        } else {
+            wordText.textContent = "🎉 پیروز شدید!";
+        }
+    }
+
+    function prevWord() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            feedback.textContent = "";
+            updateUI();
+        }
+    }
+
+    function resetGame() {
+        if(confirm("آیا می‌خواهید از ابتدا شروع کنید؟")) {
+            score = 0;
+            currentIndex = 0;
+            localStorage.clear();
+            location.reload();
+        }
+    }
+
+    userInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") checkAnswer();
+    });
+
+    init();
+</script>
+</body>
+</html>
